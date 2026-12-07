@@ -1,5 +1,12 @@
 # Changelog
 
+## here 1.0.2.9025 (2026-12-03)
+
+### Chore
+
+- Auto-update from GitHub Actions
+  ([\#210](https://github.com/r-lib/here/issues/210)).
+
 ## here 1.0.2.9024 (2026-10-11)
 
 ### Chore
