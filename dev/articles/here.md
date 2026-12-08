@@ -228,11 +228,11 @@ withr::with_dir(tempdir(), {
   print(getwd())
   here::i_am("prepare/penguins.R")
 })
-#> [1] "/tmp/RtmpBNrlkW"
+#> [1] "/tmp/RtmpEKKMUb"
 #> Error:
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: prepare/penguins.R
-#> - Current working directory: /tmp/RtmpBNrlkW
+#> - Current working directory: /tmp/RtmpEKKMUb
 #> Please open the project associated with this file and try again.
 ```
 
@@ -333,7 +333,7 @@ to create universally unique identifiers:
 ``` r
 
 uuid::UUIDgenerate()
-#> [1] "0767fd68-085e-4095-8935-a67b79a08f06"
+#> [1] "0aadd4f4-bc7c-4a02-aaa5-112b0307a0c1"
 ```
 
 Ensure that the `uuid` arguments are actually unique across your files!
@@ -368,7 +368,7 @@ writeLines(
   script_path
 )
 fs::dir_tree(temp_project_path)
-#> /tmp/RtmpBNrlkW/file2c226236cd20
+#> /tmp/RtmpEKKMUb/file2cc741ac57db
 #> └── scripts
 #>     └── script.R
 writeLines(readLines(script_path))
@@ -408,7 +408,7 @@ setwd(temp_project_path)
 source(script_path, echo = TRUE)
 #> 
 #> > here::i_am("scripts/script.R")
-#> here() starts at /tmp/RtmpBNrlkW/file2c226236cd20
+#> here() starts at /tmp/RtmpEKKMUb/file2cc741ac57db
 #> 
 #> > print("Hello, world!")
 #> [1] "Hello, world!"
