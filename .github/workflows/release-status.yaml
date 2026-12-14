@@ -3,7 +3,6 @@
 # and takes the remaining steps that the README there describes.
 # A run without a draft release does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo r-lib/here [-f dry-run=true]`.
-# Only on r-lib/here: in a fork, the job is skipped.
 on:
   schedule:
     - cron: "43 5 * * *"
@@ -20,7 +19,6 @@ permissions: {}
 
 jobs:
   release-status:
-    if: github.repository == 'r-lib/here'
     uses: krlmlr/r-release-actions/.github/workflows/release-status.yaml@main
     permissions:
       contents: write
