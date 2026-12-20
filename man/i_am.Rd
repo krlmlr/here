@@ -15,7 +15,7 @@ The components are joined with \code{\link[=file.path]{file.path()}} and taken a
 Passing an absolute path raises an error.
 A single argument named \code{path} is still accepted,
 for compatibility with calls written for earlier versions.
-Any other named argument raises an error.}
+Arguments must otherwise be unnamed.}
 
 \item{uuid}{\verb{[character(1)]}\cr
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}

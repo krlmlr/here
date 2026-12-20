@@ -27,7 +27,7 @@
 #'   Passing an absolute path raises an error.
 #'   A single argument named `path` is still accepted,
 #'   for compatibility with calls written for earlier versions.
-#'   Any other named argument raises an error.
+#'   Arguments must otherwise be unnamed.
 #' @param uuid `[character(1)]`\cr
 #'   `r lifecycle::badge("experimental")`
 #'
