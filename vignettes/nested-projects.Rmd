@@ -3,7 +3,7 @@ title: "Projects inside other projects"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Projects inside other projects}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{knitr::rmarkdown_notangle}
   %\VignetteEncoding{UTF-8}
 ---
 
