@@ -29,6 +29,7 @@ The section "Project root" in \code{\link[=here]{here()}} says how the \code{.he
 The search runs only once, and \code{set_here()} does not change the project root of the running session.
 To use the file, start a new R session in its directory,
 or call \code{here::i_am(".here")} as the message of \code{set_here()} describes.
+The message says so if that directory is the project root of the running session already.
 
 Call \code{\link[=i_am]{i_am()}} at the top of a script or report to declare the root there instead,
 whatever the markers say.

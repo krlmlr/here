@@ -11,6 +11,7 @@
 #' The search runs only once, and `set_here()` does not change the project root of the running session.
 #' To use the file, start a new R session in its directory,
 #' or call `here::i_am(".here")` as the message of `set_here()` describes.
+#' The message says so if that directory is the project root of the running session already.
 #'
 #' Call [i_am()] at the top of a script or report to declare the root there instead,
 #' whatever the markers say.
@@ -58,21 +59,27 @@ set_here <- function(path = ".", verbose = TRUE) {
 }
 
 set_here_hint <- function(path) {
+  dir <- normalize_dir(path)
+
+  if (identical(normalize_dir(here()), dir)) {
+    return("This directory is already the project root of this session.")
+  }
+
   # `here::i_am(".here")` finds the nearest `.here` file at or above the working directory.
   nearest <- tryCatch(find_root(is_here), error = function(e) NULL)
-
-  if (!is.null(nearest) && identical(normalize_dir(nearest), normalize_dir(path))) {
-    "To use it in this session, call `here::i_am(\".here\")`."
+  if (!is.null(nearest) && identical(normalize_dir(nearest), dir)) {
+    go_there <- ""
   } else {
-    paste0(
-      "To use it, start a new R session in that directory, ",
-      "or call `setwd(", encodeString(normalize_dir(path), quote = "\""), ")` ",
-      "and then `here::i_am(\".here\")` in this session."
-    )
+    go_there <- paste0("`setwd(", encodeString(dir, quote = "\""), ")` and then ")
   }
+
+  paste0(
+    "To use it, start a new R session in that directory, ",
+    "or call ", go_there, "`here::i_am(\".here\")` in this session."
+  )
 }
 
-# The same form on both sides of the comparison: symbolic links resolved, forward slashes on Windows.
+# The same form on both sides of a comparison: symbolic links resolved, forward slashes on Windows.
 normalize_dir <- function(path) {
   normalizePath(path, winslash = "/", mustWork = FALSE)
 }

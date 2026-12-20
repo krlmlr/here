@@ -18,7 +18,8 @@ test_that("set_here() in the working directory hints at i_am()", {
     capture_messages(set_here()),
     paste0(
       "Created file .here in ", normalizePath(dir), ". ",
-      "To use it in this session, call `here::i_am(\".here\")`.\n"
+      "To use it, start a new R session in that directory, ",
+      "or call `here::i_am(\".here\")` in this session.\n"
     )
   )
 
@@ -42,7 +43,8 @@ test_that("set_here() in a parent of the working directory hints at i_am()", {
     capture_messages(set_here("..")),
     paste0(
       "Created file .here in ", normalizePath(dir), ". ",
-      "To use it in this session, call `here::i_am(\".here\")`.\n"
+      "To use it, start a new R session in that directory, ",
+      "or call `here::i_am(\".here\")` in this session.\n"
     )
   )
 
@@ -125,7 +127,8 @@ test_that("set_here() gives the hint for an existing file", {
     capture_messages(set_here()),
     paste0(
       "File .here already exists in ", normalizePath(dir), ". ",
-      "To use it in this session, call `here::i_am(\".here\")`.\n"
+      "To use it, start a new R session in that directory, ",
+      "or call `here::i_am(\".here\")` in this session.\n"
     )
   )
   expect_identical(
@@ -134,6 +137,127 @@ test_that("set_here() gives the hint for an existing file", {
       "File .here already exists in ", normalizePath(sub), ". ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
+      "and then `here::i_am(\".here\")` in this session.\n"
+    )
+  )
+})
+
+test_that("set_here() says that the directory is the project root already, without a marker", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  # No marker: the project root is the directory where the search starts
+  local_here(dir)
+  skip_if_not(
+    identical(normalizePath(here(), winslash = "/"), normalizePath(dir, winslash = "/")),
+    "A marker above the temporary directory"
+  )
+  withr::local_dir(dir)
+
+  expect_identical(
+    capture_messages(set_here()),
+    paste0(
+      "Created file .here in ", normalizePath(dir), ". ",
+      "This directory is already the project root of this session.\n"
+    )
+  )
+  expect_identical(
+    capture_messages(set_here()),
+    paste0(
+      "File .here already exists in ", normalizePath(dir), ". ",
+      "This directory is already the project root of this session.\n"
+    )
+  )
+})
+
+test_that("set_here() says that the directory is the project root already, with a .here file", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(sub)
+  writeLines(character(), file.path(dir, ".here"))
+  # A session that started below the directory with the file
+  local_here(sub)
+  withr::local_dir(sub)
+
+  expect_identical(
+    capture_messages(set_here("..")),
+    paste0(
+      "File .here already exists in ", normalizePath(dir), ". ",
+      "This directory is already the project root of this session.\n"
+    )
+  )
+})
+
+test_that("set_here() says that the directory is the project root already, with another marker", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  other <- withr::local_tempdir()
+  dir.create(file.path(dir, ".git"))
+  local_here(dir)
+  # The working directory does not matter
+  withr::local_dir(other)
+
+  expect_identical(
+    capture_messages(set_here(dir)),
+    paste0(
+      "Created file .here in ", normalizePath(dir), ". ",
+      "This directory is already the project root of this session.\n"
+    )
+  )
+})
+
+test_that("set_here() says that the directory is the project root already, after i_am()", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  writeLines("1", file.path(dir, "script.R"))
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(dir)
+  expect_message(here::i_am("script.R"), "starts at")
+
+  expect_identical(
+    capture_messages(set_here()),
+    paste0(
+      "Created file .here in ", normalizePath(dir), ". ",
+      "This directory is already the project root of this session.\n"
+    )
+  )
+})
+
+test_that("set_here() gives the hint for a directory that is not the project root", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(sub)
+  dir.create(file.path(dir, ".git"))
+  local_here(dir)
+  withr::local_dir(dir)
+
+  # The project root is the working directory, the file goes below it
+  expect_identical(
+    capture_messages(set_here("sub")),
+    paste0(
+      "Created file .here in ", normalizePath(sub), ". ",
+      "To use it, start a new R session in that directory, ",
+      "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
+      "and then `here::i_am(\".here\")` in this session.\n"
+    )
+  )
+
+  # The project root is below the directory of the file
+  local_here(sub)
+  withr::local_dir(sub)
+  expect_identical(
+    capture_messages(set_here("..")),
+    paste0(
+      "Created file .here in ", normalizePath(dir), ". ",
+      "To use it, start a new R session in that directory, ",
+      "or call `setwd(", encodeString(normalizePath(dir, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
     )
   )
