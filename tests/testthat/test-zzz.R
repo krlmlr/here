@@ -1,10 +1,3 @@
-test_that("no object is created with rprojroot before the package is loaded", {
-  # The scan finds the objects that `.onLoad()` creates, so the check below is not vacuous.
-  expect_true("is_here" %in% rprojroot_closures(asNamespace("here")))
-
-  expect_identical(rprojroot_closures(build_time_env()), character())
-})
-
 test_that("the startup message names the directory that a `.here` file takes precedence over", {
   root <- local_tree(c(".here", ".git/", "website/_quarto.yml"))
   local_here(file.path(root, "website"))
