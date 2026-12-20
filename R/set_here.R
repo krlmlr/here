@@ -2,12 +2,12 @@
 #'
 #' `set_here()` creates an empty file named `.here`, by default in the current directory.
 #' This file is one of the markers by which here finds the project root.
-#' Use it to mark the root of a project where none of the other markers applies.
+#' Use it to mark the root of a project explicitly.
 #'
 #' When the package is loaded, here searches for a marker
 #' and takes the directory that holds it as the project root.
-#' The search starts in the working directory, walks up and stops at the first directory with a marker:
-#' a `.here` file further up than an `.Rproj` file, a `.git` directory or another marker is not used.
+#' The search starts in the working directory and walks up.
+#' The section "Project root" in [here()] says how the `.here` file is weighed against the other markers.
 #' The search runs only once, and `set_here()` does not change the project root of the running session.
 #' To use the file, start a new R session in its directory,
 #' or call `here::i_am(".here")` as the message of `set_here()` describes.
@@ -15,7 +15,6 @@
 #' Call [i_am()] at the top of a script or report to declare the root there instead,
 #' whatever the markers say.
 #' Call [dr_here()] to see which marker was used.
-#' The section "Project root" in [here()] lists all markers.
 #'
 #' @param path `[character(1)]`\cr
 #'   Directory where to create `.here` file, defaults to the current directory.
