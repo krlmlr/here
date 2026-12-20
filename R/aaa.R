@@ -7,7 +7,7 @@ format_root_section <- function() {
     "",
     "A file named `.here` decides:",
     "if such a file is found in the working directory or in one of its parent directories,",
-    "the nearest of these directories is the project root.",
+    "the project root is the directory with a `.here` file that is nearest to the working directory.",
     "This holds even if a directory below it, nearer to the working directory,",
     "satisfies one of the conditions listed next.",
     "If a `.here` file further up is not wanted, remove it or declare the project root with `here::i_am()`.",
