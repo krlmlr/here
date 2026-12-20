@@ -1,9 +1,9 @@
 test_that("set_here() creates file", {
-  local_project()
+  path <- local_project()
 
-  expect_message(set_here(path = here()), "[Cc]reated file")
-  expect_true(file.exists(here(".here")))
-  expect_message(set_here(path = here()), "already exists")
+  expect_message(set_here(path = path), "[Cc]reated file")
+  expect_true(file.exists(file.path(path, ".here")))
+  expect_message(set_here(path = path), "already exists")
 })
 
 test_that("set_here() in the working directory hints at i_am()", {
