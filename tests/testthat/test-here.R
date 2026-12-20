@@ -33,6 +33,8 @@ test_that("a `.here` file takes precedence over a nearer RStudio project", {
       "\n- This directory contains a file '.here'",
       "\n- The '.here' file in this directory takes precedence over ", root, "/project, ",
       "which contains a file matching '[.]Rproj$' with contents matching '^Version: ' in the first line",
+      "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
+      "or call `here::i_am()` in your scripts and reports",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )
@@ -52,6 +54,8 @@ test_that("a `.here` file takes precedence over a nearer Quarto project", {
       "\n- This directory contains a file '.here'",
       "\n- The '.here' file in this directory takes precedence over ", root, "/website, ",
       "which contains a file '_quarto.yml'",
+      "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
+      "or call `here::i_am()` in your scripts and reports",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )
@@ -71,6 +75,8 @@ test_that("a `.here` file takes precedence over a nearer Git repository", {
       "\n- This directory contains a file '.here'",
       "\n- The '.here' file in this directory takes precedence over ", root, "/work/repo, ",
       "which contains a directory '.git'",
+      "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
+      "or call `here::i_am()` in your scripts and reports",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )
@@ -121,6 +127,8 @@ test_that("the note on a `.here` file names the marker that the nearer directory
       "here() starts at ", root, ".",
       "\n- This directory contains a file '.here'",
       note("contains a directory '.git'"),
+      "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
+      "or call `here::i_am()` in your scripts and reports",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )
@@ -276,6 +284,8 @@ test_that("the nearer of two `.here` files wins", {
       "\n- This directory contains a file '.here'",
       "\n- The '.here' file in this directory takes precedence over ", root, "/inner/website, ",
       "which contains a file '_quarto.yml'",
+      "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
+      "or call `here::i_am()` in your scripts and reports",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )

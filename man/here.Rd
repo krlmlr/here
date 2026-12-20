@@ -56,7 +56,8 @@ if such a file is found in the working directory or in one of its parent directo
 the project root is the directory with a \code{.here} file that is nearest to the working directory.
 This holds even if a directory below it, nearer to the working directory,
 satisfies one of the conditions listed next.
-If a \code{.here} file further up is not wanted, remove it or declare the project root with \code{here::i_am()}.
+If a \code{.here} file further up is not wanted, remove it, create one in the project itself,
+or declare the project root with \code{here::i_am()}.
 
 If no \code{.here} file is found, the project root is the nearest directory,
 the working directory or one of its parents,
