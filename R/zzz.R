@@ -1,6 +1,3 @@
-# Created in `.onLoad()`, because a criterion created at install time keeps the code of the rprojroot version installed then.
-is_here <- NULL
-
 # nocov start
 #' @import rprojroot
 .onLoad <- function(libname, pkgname) {
