@@ -208,6 +208,8 @@ knitr::opts_knit$set(root.dir = temp_project_path)
 source(script_path, echo = TRUE)
 ```
 
+Without a script that calls `i_am()`, an interactive session can use a `.here` file in the same way, see [below](#a-session-that-is-expensive-to-restart).
+
 To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
 Use this approach only as a last resort.
 
@@ -256,3 +258,36 @@ here::i_am(".here")
 ```
 
 See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
+
+### A session that is expensive to restart
+
+When a running session has the wrong project root, start a new R session in the project.
+As said [above](#change-the-project-root), this is almost always the better choice.
+An interactive session that is expensive to restart has a way out.
+Change the working directory to the project, create a `.here` file there if it has none, and call `here::i_am(".here")`.
+The session below started in the other project, and the work then moved to a new directory:
+
+```{r include = FALSE, error = FALSE}
+new_session(other_path)
+```
+
+```{r}
+library(here)
+new_path <- file.path(tempfile(), "new-project")
+dir.create(new_path, recursive = TRUE)
+```
+
+```{r include = FALSE, error = FALSE}
+# The next chunk starts in `new_path`, so that its `setwd()` call leaves the working directory as knitr expects it.
+knitr::opts_knit$set(root.dir = new_path)
+```
+
+```{r}
+setwd(new_path)
+here()
+here::set_here()
+here::i_am(".here")
+here()
+```
+
+These lines are for the console only: a script or report declares its own path with `i_am()`.

@@ -163,6 +163,7 @@ This may not always be feasible, in particular if the working directory is chang
 
 For the same reason, the project root stays the same if you move on to another project in the same session.
 [Start a fresh R session](https://rstats.wtf/source-and-blank-slates) for each project.
+For a session that is expensive to restart, see [the way out](declare-root.html#a-session-that-is-expensive-to-restart) in `vignette("declare-root")`.
 
 ### Situation report
 
