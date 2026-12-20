@@ -78,6 +78,7 @@ This still works, but is no longer the recommended approach.
 [^print]: `library(here)` no longer emits an informative message if `here::i_am()` has been called before.
 
 The first argument to `here::i_am()` should be the path to the current file, relative to the project root.
+The path can also be split into several arguments as for `here()`, as in `here::i_am("prepare", "penguins.R")`.
 The `penguins.R` script uses:
 
 ```{r}
