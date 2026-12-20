@@ -116,7 +116,7 @@ new_session(file.path(study_path, "site"))
 here::i_am("site/index.qmd")
 ```
 
-A `.here` file further up that is not wanted loses against a `.here` file in the project itself, because the nearest one decides.
+An unwanted `.here` file further up loses to a `.here` file in the project itself, because the nearest one decides.
 A call to `here::i_am()` in each script or report is the alternative, because it overrides all markers.
 
 ## The root is below the directory where the session starts
