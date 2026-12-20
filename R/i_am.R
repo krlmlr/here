@@ -5,7 +5,7 @@
 #' The call is optional: `here()` finds a project root without it.
 #' With it, subsequent calls to `here()` will refer to the implied project root.
 #' If the current working directory is outside of the project where the script or report is intended to run,
-#' it will fail with a descriptive message.
+#' the call will fail with a descriptive message.
 #'
 #' Without this call, `here()` uses the project root
 #' that was found from the working directory when the package was loaded,
@@ -22,7 +22,8 @@
 #' Any file that identifies the project can therefore be named:
 #' `here::i_am(".here")` declares the directory of the nearest `.here` file, see `vignette("declare-root")`.
 #'
-#' This function will fail if the script or report is moved within the project.
+#' After the script or report is renamed or moved within the project, this function fails,
+#' or finds another directory that happens to contain a file at the old relative path.
 #' Update the `i_am()` call to reflect the new location.
 #' If you use the `uuid` argument for extra safety, be sure to change it
 #' when you save an existing script or report under a new name.

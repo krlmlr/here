@@ -32,7 +32,7 @@ or in the first chunk of your rmarkdown document declares where this file lives 
 The call is optional: \code{here()} finds a project root without it.
 With it, subsequent calls to \code{here()} will refer to the implied project root.
 If the current working directory is outside of the project where the script or report is intended to run,
-it will fail with a descriptive message.
+the call will fail with a descriptive message.
 }
 \details{
 Without this call, \code{here()} uses the project root
@@ -50,7 +50,8 @@ With \code{uuid}, only a file that contains this string in its first 100 lines c
 Any file that identifies the project can therefore be named:
 \code{here::i_am(".here")} declares the directory of the nearest \code{.here} file, see \code{vignette("declare-root")}.
 
-This function will fail if the script or report is moved within the project.
+After the script or report is renamed or moved within the project, this function fails,
+or finds another directory that happens to contain a file at the old relative path.
 Update the \code{i_am()} call to reflect the new location.
 If you use the \code{uuid} argument for extra safety, be sure to change it
 when you save an existing script or report under a new name.
