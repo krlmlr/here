@@ -119,7 +119,7 @@ An empty string such as in `here("data", "", "penguins.csv")` yields a doubled s
 `here()` returns absolute paths.
 This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
 
-If the first argument to `here()` is an absolute path (starting with `/`, `<drive letter>:\` or `\\`),
+If the first argument to `here()` is an absolute path (starting with `/`, `\`, `~`, `<drive letter>:/` or `<drive letter>:\`),
 it is returned unchanged with the remaining arguments appended, whereas a later argument is always appended as is.
 This means that you can safely use both absolute and project-relative paths in `here()`.
 
