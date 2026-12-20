@@ -81,10 +81,7 @@ See the included [demo project](https://github.com/r-lib/here/tree/main/inst/dem
 
 ## Project root
 
-[`here()`](https://here.r-lib.org/reference/here.html) builds paths from the project root.
-An RStudio project file is only one of the markers it looks for.
-A Quarto project, an renv lockfile, an R package, or a Git repository marks the root just as well.
-The root is the nearest directory, starting from the working directory and walking up, that fulfills one of these conditions:
+The project root is the nearest directory, starting from the working directory and walking up, that fulfills one of these conditions:
 
 - contains a file `.here`
 - contains a file matching `[.]Rproj$` with contents matching `^Version:` in the first line
@@ -99,10 +96,7 @@ The root is the nearest directory, starting from the working directory and walki
 - contains a directory `.svn`
 
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
-If no directory fulfills a condition, the working directory at that time is the root.
-[`dr_here()`](https://here.r-lib.org/reference/dr_here.html) says which marker was found.
-If the root is not the directory you mean, declare it with [`i_am()`](https://here.r-lib.org/reference/i_am.html) in your script or report.
-A `.here` file there, which [`set_here()`](https://here.r-lib.org/reference/set_here.html) creates, is one of the markers above, and the search runs again when the package is next loaded.
+If no directory fulfills any of the above conditions, the initial working directory is the root.
 
 ------------------------------------------------------------------------
 
