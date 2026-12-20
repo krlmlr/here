@@ -116,7 +116,8 @@ An empty string such as in `here("data", "", "penguins.csv")` yields a doubled s
 `here()` returns absolute paths.
 This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
 
-Absolute paths passed to `here()` are returned unchanged.
+If the first argument to `here()` is an absolute path (starting with `/`, `<drive letter>:\` or `\\`),
+it is returned unchanged with the remaining arguments appended, whereas a later argument is always appended as is.
 This means that you can safely use both absolute and project-relative paths in `here()`.
 
 ```{r}
@@ -147,7 +148,7 @@ If neither the working directory nor any of its parents has a marker, the workin
 ### The root is found once
 
 here finds the project root once, when the package is loaded, and does not look for it again.
-The package is loaded by `library(here)` or by the first call to `here::here()`, whichever comes first.
+The package is loaded by its first use in the session: by `library(here)`, by a call such as `here::here()`, or by another package that uses here.
 Changing the working directory afterwards does not change the project root:
 
 ```{r}

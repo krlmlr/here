@@ -135,7 +135,7 @@ new_session(other_path)
 here::i_am("prepare/penguins.R")
 ```
 
-The `uuid` argument closes this gap.
+The `uuid` argument guards against a different file at the same path, not against a copy or a second clone of the same project.
 With it, `i_am()` also requires that the first 100 lines of the file contain the given string.
 The string is part of the call, so a file that calls `i_am()` in its first 100 lines contains it.
 This is the first line of `prepare/penguins.R` in the demo project:
@@ -161,8 +161,7 @@ The `uuid` argument is experimental, see `?here::i_am`.
 
 ### Change the project root
 
-Each call to `i_am()` sets the project root again.
-This is the only way to change the project root in a running session.
+Each call to `i_am()` that succeeds sets the project root again, and a call that fails keeps the previous root.
 
 It is advisable to [start a fresh R session](https://rstats.wtf/source-and-blank-slates) as often as possible,
 especially before focusing on another project.
