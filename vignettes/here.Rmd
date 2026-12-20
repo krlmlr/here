@@ -19,6 +19,16 @@ project_path <- system.file("demo-project", package = "here")
 # This article shows an R session that starts in the demo project.
 # here finds the project root when it is loaded, so it must not be loaded yet.
 # It is if another vignette was built in the same R session, as `R CMD build` does.
+# After unloading, `library(here)` loads the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+if (!identical(find.package("here"), find.package("here", .libPaths(), quiet = TRUE))) {
+  stop(
+    "The loaded copy of here, in ", find.package("here"), ", is not the one that `library(here)` loads.\n",
+    "Install this version of here, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
 if (isNamespaceLoaded("here")) {
   unloadNamespace("here")
 }

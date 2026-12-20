@@ -23,6 +23,17 @@ writeLines("Version: 1.0", file.path(other_path, "other-project.Rproj"))
 
 # here finds the project root when it is loaded.
 # Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
+# After unloading, `library(here)` and `here::` load the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+# The hidden chunks set `error = FALSE`, so that the article also stops if here cannot be unloaded.
+if (!identical(find.package("here"), find.package("here", .libPaths(), quiet = TRUE))) {
+  stop(
+    "The loaded copy of here, in ", find.package("here"), ", is not the one that `library(here)` loads.\n",
+    "Install this version of here, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
 new_session <- function(path) {
   if (isNamespaceLoaded("here")) {
     unloadNamespace("here")
@@ -48,7 +59,7 @@ A careful colleague opens `demo-project.Rproj` first, and then runs `prepare/pen
 Another colleague double-clicks `penguins.R` in the file manager.
 The file opens in whatever project or directory happens to be active, in this example another project:
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 new_session(other_path)
 ```
 
@@ -73,7 +84,7 @@ here::i_am("prepare/penguins.R")
 
 In a session that starts in the demo project, the same call succeeds and shows the project root:
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 new_session(project_path)
 ```
 
@@ -116,7 +127,7 @@ writeLines('here::i_am("prepare/penguins.R")', file.path(other_path, "prepare", 
 
 In a session that starts in the other project, the call from the demo project succeeds, with the wrong project root:
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 new_session(other_path)
 ```
 
@@ -190,7 +201,7 @@ Now, the subsequent call to `here::i_am()` from within `script.R` works:
 setwd(temp_project_path)
 ```
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 knitr::opts_knit$set(root.dir = temp_project_path)
 ```
 
@@ -218,7 +229,7 @@ fs::dir_tree(survey_path, all = TRUE)
 
 A new session that starts in `survey/` finds the file:
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 new_session(survey_path)
 ```
 
@@ -230,7 +241,7 @@ dr_here()
 The nearest marker wins, so a `.here` file is not used when a directory nearer to the working directory has another marker.
 A new session that starts in `survey/report/` stops at `_quarto.yml`:
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 new_session(file.path(survey_path, "report"))
 ```
 
