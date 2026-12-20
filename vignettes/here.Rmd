@@ -15,6 +15,24 @@ knitr::opts_chunk$set(
 )
 
 project_path <- system.file("demo-project", package = "here")
+
+# This article shows an R session that starts in the demo project.
+# here finds the project root when it is loaded, so it must not be loaded yet.
+# It is if another vignette was built in the same R session, as `R CMD build` does.
+# After unloading, `library(here)` loads the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+if (!identical(find.package("here"), find.package("here", .libPaths(), quiet = TRUE))) {
+  stop(
+    "The loaded copy of here, in ", find.package("here"), ", is not the one that `library(here)` loads.\n",
+    "Install this version of here, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
+if (isNamespaceLoaded("here")) {
+  unloadNamespace("here")
+}
+knitr::opts_knit$set(root.dir = project_path)
 ```
 
 The here package enables easy file referencing by using the top-level directory of a file project to easily build file paths.
@@ -27,7 +45,7 @@ Read more about project-oriented workflows:
 
 - R for data science: ["Workflow: projects"](https://r4ds.had.co.nz/workflow-projects.html) chapter by Hadley Wickham
 
-## Basic functionality
+## Basic usage
 
 For demonstration, this article uses a data analysis project that lives in `` `r project_path` `` on my machine.
 This is the *project root*.
@@ -42,20 +60,11 @@ fs::dir_tree(project_path)
 You can review the project on [GitHub](https://github.com/r-lib/here/tree/main/inst/demo-project) and also download a copy.
 
 To start working on this project in RStudio, open the `demo-project.Rproj` file.
-This ensures that the [working directory](https://en.wikipedia.org/wiki/Working_directory) is set to `` `r project_path` ``, the project root.
-Opening only the `.R` or the `.Rmd` file may be insufficient!
-
+This ensures that the [working directory](https://en.wikipedia.org/wiki/Working_directory) is set to the project root.
 Other development environments may have a different notion of a project.
-Either way, it is important that the working directory is set to the project root or a subdirectory of that path.
+Either way, here works once the project is open, which means that the working directory is the project root or a subdirectory of it.
+Opening only the `.R` or the `.Rmd` file may be insufficient!
 You can check with:
-
-```{r eval = FALSE}
-setwd(project_path)
-```
-
-```{r include = FALSE}
-knitr::opts_knit$set(root.dir = project_path)
-```
 
 ```{r}
 getwd()
@@ -63,46 +72,84 @@ getwd()
 
 (See `vignette("rmarkdown")` for an example where the working directory is set to a subdirectory on start.)
 
-### Declare the location of the current script
-
-The intended use is to add a call to `here::i_am()` at the beginning of your script or in the first chunk of your rmarkdown report.[^legacy]
-This achieves the following:
-
-[^legacy]: Prior to version 1.0.0, it was recommended to attach the here package via `library(here)`.
-This still works, but is no longer the recommended approach.
-
-- The location of the current script or report within the project is declared
-- The project root is initialized, consistent with the location of the current script or report
-- An informative message is emitted.[^print]
-
-[^print]: `library(here)` no longer emits an informative message if `here::i_am()` has been called before.
-
-The first argument to `here::i_am()` should be the path to the current file, relative to the project root.
-The path can also be split into several arguments as for `here()`, as in `here::i_am("prepare", "penguins.R")`.
-The `penguins.R` script uses:
-
-```{r}
-here::i_am("prepare/penguins.R")
-```
-
-`here::i_am()` displays the top-level directory of the current project.
-Because the project has a `prepare/` directory in its root that contains `penguins.R`, it is correctly inferred as the project root.
-
-After `here::i_am()`, insert `library(here)` to make the `here()` function available:[^why-not-first]
-
-[^why-not-first]: `library(here)` emits a message that may be confusing if followed by the message from `here::i_am()`.
+With the project open, attach the package:
 
 ```{r}
 library(here)
 ```
 
-The top-level directory is also returned from the `here()` function:
+The message shows the project root that here has found.
+No further setup is needed.
+The `here()` function returns the same directory:
 
 ```{r}
 here()
 ```
 
-One important distinction from the working directory is that this remains stable even if the working directory is changed:
+To use here without attaching it, call `here::here()`.
+It returns the same paths, and the package shows no message.
+
+## Project-relative paths
+
+Pass a path below the project root to `here()` to get the full path to a file:
+
+```{r}
+here("data", "penguins.csv")
+readr::read_csv(
+  here("data", "penguins.csv"),
+  col_types = list(.default = readr::col_guess()),
+  n_max = 3
+)
+```
+
+The path is always relative to the project root, wherever the script or report that builds it lives inside the project.
+
+`here()` works very similarly to `file.path()` or `fs::path()`, you can pass path components or entire subpaths:
+
+```{r}
+here("data/penguins.csv")
+```
+
+Like `file.path()` and unlike `fs::path()`, `here()` takes the components as is.
+An empty string such as in `here("data", "", "penguins.csv")` yields a doubled separator.
+
+`here()` returns absolute paths.
+This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
+
+If the first argument to `here()` is an absolute path (starting with `/`, `<drive letter>:\` or `\\`),
+it is returned unchanged with the remaining arguments appended, whereas a later argument is always appended as is.
+This means that you can safely use both absolute and project-relative paths in `here()`.
+
+```{r}
+data_path <- here("data")
+here(data_path)
+here(data_path, "penguins.csv")
+```
+
+## The project root
+
+### Markers
+
+When the package is loaded, here looks at the working directory and then at each of its parent directories in turn.
+The first directory that satisfies at least one of the following conditions becomes the project root:
+
+```{r echo = FALSE, results = "asis"}
+cat(here:::format_root_criteria_items())
+```
+
+An RStudio project file is only one of these markers.
+A Git repository, an R package, a Quarto project or an renv project is found in the same way, with no `.Rproj` file.
+
+The nearest marker wins.
+The search stops at the first directory that has a marker, even if a directory further up has another one.
+
+If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
+
+### The root is found once
+
+here finds the project root once, when the package is loaded, and does not look for it again.
+The package is loaded by its first use in the session: by `library(here)`, by a call such as `here::here()`, or by another package that uses here.
+Changing the working directory afterwards does not change the project root:
 
 ```{r}
 setwd("analysis")
@@ -114,47 +161,12 @@ setwd("..")
 (I suggest to steer clear from ever changing the working directory.
 This may not always be feasible, in particular if the working directory is changed by code that you do not control.)
 
-
-### Use project-relative paths
-
-You can build a path relative to the top-level directory in order to build the full path to a file:
-
-```{r}
-here("data", "penguins.csv")
-readr::read_csv(
-  here("data", "penguins.csv"),
-  col_types = list(.default = readr::col_guess()),
-  n_max = 3
-)
-```
-
-This works regardless of where the associated source file lives inside your project.
-With `here()`, the path will always be relative to the top-level project directory.
-
-`here()` works very similarly to `file.path()` or `fs::path()`, you can pass path components or entire subpaths:
-
-```{r}
-here("data/penguins.csv")
-```
-
-Like `file.path()` and unlike `fs::path()`, `here()` takes the components as is, so an empty string such as in `here("data", "", "penguins.csv")` yields a doubled separator.
-
-As seen above, `here()` returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
-This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
-
-As of version 1.0.0, absolute paths passed to `here()` are returned unchanged.
-This means that you can safely use both absolute and project-relative paths in `here()`.
-
-```{r}
-data_path <- here("data")
-here(data_path)
-here(data_path, "penguins.csv")
-```
-
+For the same reason, the project root stays the same if you move on to another project in the same session.
+[Start a fresh R session](https://rstats.wtf/source-and-blank-slates) for each project.
 
 ### Situation report
 
-The `dr_here()` function explains the reasoning behind choosing the project root:
+The `dr_here()` function shows the project root and the marker that here has found there:
 
 ```{r}
 dr_here()
@@ -166,31 +178,18 @@ The `show_reason` argument can be set to `FALSE` to reduce the output to one lin
 dr_here(show_reason = FALSE)
 ```
 
+Call `dr_here()` first if `here()` returns a path that you do not expect.
 
-### What if the working directory is wrong?
+### More control
 
-The declaration of the active file via `here::i_am()` also protects against accidentally running the script
-from a working directory outside of your project.
-The example below calls `here::i_am()` from the temporary directory, which is clearly outside our project:
+`here()` has no arguments that change how the project root is found.
+A script or a project can declare the project root instead of leaving it to the working directory, see `vignette("declare-root")`.
+For everything beyond, use the rprojroot package, see [below](#under-the-hood-rprojroot).
 
-```{r error = TRUE}
-withr::with_dir(tempdir(), {
-  print(getwd())
-  here::i_am("prepare/penguins.R")
-})
-```
+## Conflicts with other packages
 
-This can also happen when a file has been renamed or moved without updating the `here::i_am()` call.
-In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls
-in your scripts and reports.
-
-
-## Extra safety
-
-### Conflicts with other packages
-
-Other packages also export a `here()` function.
-Loading these packages after loading here masks our `here()` function:
+A package that is attached after here can export a `here()` function of its own, which then masks our `here()` function.
+One example is [plyr](https://github.com/hadley/plyr), a legacy package that is now retired:
 
 ```{r error = TRUE}
 library(plyr)
@@ -214,86 +213,7 @@ conflicted::conflict_prefer("here", "here")
 here()
 ```
 
-
-### Specify a unique identifier
-
-To eliminate potential confusion, `here::i_am()` accepts a `uuid` argument.
-The idea is that each script and report calls `here::i_am()` very early (in the first 100 lines) with a universally unique identifier.
-Even if a file location is reused across projects (e.g. two projects contain a "prepare/data.R" file),
-the files can be identified correctly if the `uuid` argument in the `here::i_am()` call is different.
-
-If a `uuid` argument is passed to `here::i_am()`:
-
-- a project root that contains a file at the specified file path is searched
-- the first 100 lines of that file are read
-- for the correct file, the `here::i_am()` call that passes this very `uuid` is among those 100 lines, and will be matched
-- for the wrong file, `uuid` is not found in the text
-
-Use `uuid::UUIDgenerate()` to create universally unique identifiers:
-
-```{r}
-uuid::UUIDgenerate()
-```
-
-Ensure that the `uuid` arguments are actually unique across your files!
-In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls
-in your scripts and reports.
-
-
-## Beyond here
-
-### Change project root
-
-It is advisable to [start a fresh R session](https://rstats.wtf/source-and-blank-slates) as often as possible,
-especially before focusing on another project.
-There still may be legitimate cases when it is desirable to reset the project root.
-
-To start, let's create a temporary project for demonstration:
-
-```{r}
-temp_project_path <- tempfile()
-dir.create(temp_project_path)
-scripts_path <- file.path(temp_project_path, "scripts")
-dir.create(scripts_path)
-script_path <- file.path(scripts_path, "script.R")
-writeLines(
-  c(
-    'here::i_am("scripts/script.R")',
-    'print("Hello, world!")'
-  ),
-  script_path
-)
-fs::dir_tree(temp_project_path)
-writeLines(readLines(script_path))
-```
-
-The `script.R` file contains a call to `here::i_am()` to declare its location.
-Running it from the current working directory will fail:
-
-```{r error = TRUE}
-source(script_path, echo = TRUE)
-```
-
-To reset the project root mid-session, change the working directory with `setwd()`.
-Now, the subsequent call to `here::i_am()` from within `script.R` works:
-
-```{r eval = FALSE}
-setwd(temp_project_path)
-```
-
-```{r include = FALSE}
-knitr::opts_knit$set(root.dir = temp_project_path)
-```
-
-```{r}
-source(script_path, echo = TRUE)
-```
-
-To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
-Use this approach only as a last resort.
-
-
-### Under the hood: rprojroot
+## Under the hood: rprojroot
 
 The here package has a very simple and restricted interface, by design.
 The underlying logic is provided by the much more powerful rprojroot package.
