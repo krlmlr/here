@@ -33,7 +33,7 @@ if (!identical(here_loaded, here_installed)) {
   stop(
     "here is loaded from ", here_loaded, ", but `library(here)` loads ",
     if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
-    "Build this vignette with `devtools::build_rmd()`, or install this version of here and use a new R session.",
+    "Install this version of here, for example with `devtools::install()`, and build the vignette in a new R session.",
     call. = FALSE
   )
 }
