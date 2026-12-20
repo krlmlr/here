@@ -17,11 +17,25 @@ here(...)
 - ...:
 
   `[character]`  
-  Path components below the project root, can be empty. Each argument
-  should be a string containing one or more path components separated by
-  a forward slash `"/"`.
+  Path components below the project root. Call `here()` without
+  arguments to get the project root itself. Each argument should be a
+  string containing one or more path components separated by a forward
+  slash `"/"`.
 
 ## Details
+
+The path components are taken as is. Relative components are joined to
+the project root with
+[`file.path()`](https://rdrr.io/r/base/file.path.html) and are neither
+normalized nor checked. An empty string yields a doubled separator:
+`here("a", "", "b")` ends in `a//b`. A zero-length argument such as
+`NULL` yields `character(0)`. A longer vector gives one path per
+element, and only arguments of length one are recycled. Drop empty
+components before the call. On the result,
+[`fs::path_tidy()`](https://fs.r-lib.org/reference/path_tidy.html)
+collapses repeated separators and drops a trailing one, and
+[`fs::path_norm()`](https://fs.r-lib.org/reference/path_math.html) also
+resolves `..`.
 
 This package is intended for interactive use only. Use
 [`rprojroot::has_file()`](https://rprojroot.r-lib.org/reference/root_criterion.html)

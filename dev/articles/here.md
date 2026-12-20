@@ -170,6 +170,12 @@ here("data/penguins.csv")
 #> [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"
 ```
 
+Like [`file.path()`](https://rdrr.io/r/base/file.path.html) and unlike
+[`fs::path()`](https://fs.r-lib.org/reference/path.html),
+[`here()`](https://here.r-lib.org/dev/reference/here.md) takes the
+components as is, so an empty string such as in
+`here("data", "", "penguins.csv")` yields a doubled separator.
+
 As seen above, [`here()`](https://here.r-lib.org/dev/reference/here.md)
 returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
 This makes it safe to pass these paths to other functions, even if the
@@ -228,11 +234,11 @@ withr::with_dir(tempdir(), {
   print(getwd())
   here::i_am("prepare/penguins.R")
 })
-#> [1] "/tmp/Rtmp2tabo1"
+#> [1] "/tmp/RtmpuaMjiB"
 #> Error:
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: prepare/penguins.R
-#> - Current working directory: /tmp/Rtmp2tabo1
+#> - Current working directory: /tmp/RtmpuaMjiB
 #> Please open the project associated with this file and try again.
 ```
 
@@ -332,7 +338,7 @@ to create universally unique identifiers:
 ``` r
 
 uuid::UUIDgenerate()
-#> [1] "5e9ab49f-976a-4ce1-ae80-eb438579d5a5"
+#> [1] "55d81de1-5b93-441a-a0b5-ba9789c26fdd"
 ```
 
 Ensure that the `uuid` arguments are actually unique across your files!
@@ -367,7 +373,7 @@ writeLines(
   script_path
 )
 fs::dir_tree(temp_project_path)
-#> /tmp/Rtmp2tabo1/file29a078b44bec
+#> /tmp/RtmpuaMjiB/file28bbd61dbe7
 #> └── scripts
 #>     └── script.R
 writeLines(readLines(script_path))
@@ -407,7 +413,7 @@ setwd(temp_project_path)
 source(script_path, echo = TRUE)
 #> 
 #> > here::i_am("scripts/script.R")
-#> here() starts at /tmp/Rtmp2tabo1/file29a078b44bec
+#> here() starts at /tmp/RtmpuaMjiB/file28bbd61dbe7
 #> 
 #> > print("Hello, world!")
 #> [1] "Hello, world!"

@@ -62,13 +62,22 @@ it will always locate the files relative to your project root.</p>
 
 <dl><dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p><code>[character]</code><br>
-Path components below the project root, can be empty.
+Path components below the project root.
+Call <code>here()</code> without arguments to get the project root itself.
 Each argument should be a string containing one or more path components separated by a forward slash <code>"/"</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This package is intended for interactive use only.
+    <p>The path components are taken as is.
+Relative components are joined to the project root with <code><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path()</a></code> and are neither normalized nor checked.
+An empty string yields a doubled separator: <code>here("a", "", "b")</code> ends in <code>a//b</code>.
+A zero-length argument such as <code>NULL</code> yields <code>character(0)</code>.
+A longer vector gives one path per element, and only arguments of length one are recycled.
+Drop empty components before the call.
+On the result, <code><a href="https://fs.r-lib.org/reference/path_tidy.html" class="external-link">fs::path_tidy()</a></code> collapses repeated separators and drops a trailing one,
+and <code><a href="https://fs.r-lib.org/reference/path_math.html" class="external-link">fs::path_norm()</a></code> also resolves <code>..</code>.</p>
+<p>This package is intended for interactive use only.
 Use <code><a href="https://rprojroot.r-lib.org/reference/root_criterion.html" class="external-link">rprojroot::has_file()</a></code> or the other functions in
 the <span class="pkg">rprojroot</span> package for more control,
 or for package development.</p>
