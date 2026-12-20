@@ -66,7 +66,7 @@ test_that("set_here() below the working directory hints at setwd()", {
     paste0(
       "Created file .here in ", normalizePath(sub), ". ",
       "To use it, start a new R session in that directory, ",
-      "or call `setwd(\"", normalizePath(sub, winslash = "/"), "\")` ",
+      "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
     )
   )
@@ -84,7 +84,7 @@ test_that("set_here() in an unrelated directory hints at setwd()", {
     paste0(
       "Created file .here in ", normalizePath(other), ". ",
       "To use it, start a new R session in that directory, ",
-      "or call `setwd(\"", normalizePath(other, winslash = "/"), "\")` ",
+      "or call `setwd(", encodeString(normalizePath(other, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
     )
   )
@@ -105,7 +105,7 @@ test_that("set_here() above a nearer .here file hints at setwd()", {
     paste0(
       "Created file .here in ", normalizePath(dir), ". ",
       "To use it, start a new R session in that directory, ",
-      "or call `setwd(\"", normalizePath(dir, winslash = "/"), "\")` ",
+      "or call `setwd(", encodeString(normalizePath(dir, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
     )
   )
@@ -133,9 +133,39 @@ test_that("set_here() gives the hint for an existing file", {
     paste0(
       "File .here already exists in ", normalizePath(sub), ". ",
       "To use it, start a new R session in that directory, ",
-      "or call `setwd(\"", normalizePath(sub, winslash = "/"), "\")` ",
+      "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
     )
+  )
+})
+
+test_that("set_here() prints a setwd() call that works for a path with a quote", {
+  skip_if_not_installed("withr")
+  # Windows does not allow a double quote in a file name
+  skip_on_os("windows")
+
+  dir <- withr::local_tempdir()
+  project <- file.path(dir, "my \"project\"")
+  dir.create(project)
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(dir)
+
+  msg <- capture_messages(set_here(project))
+  expect_match(msg, "or call `setwd(", fixed = TRUE)
+  call <- sub("^.*or call `(setwd\\(.*\\))` and then .*$", "\\1", msg)
+
+  # Run the call as printed
+  eval(parse(text = call))
+  expect_identical(
+    normalizePath(getwd(), winslash = "/"),
+    normalizePath(project, winslash = "/")
+  )
+
+  expect_message(here::i_am(".here"), "starts at")
+  expect_identical(
+    normalizePath(here(), winslash = "/"),
+    normalizePath(project, winslash = "/")
   )
 })
 
