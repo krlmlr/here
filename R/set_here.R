@@ -41,4 +41,5 @@ set_here <- function(path = ".", verbose = TRUE) {
   invisible(file_path)
 }
 
-is_here <- has_file(".here")
+# Assigned in `.onLoad()`, because a criterion created at install time keeps the code of the rprojroot version installed then.
+is_here <- NULL
