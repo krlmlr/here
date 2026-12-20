@@ -35,6 +35,11 @@ test_that("format_root_criteria_items(here_file = FALSE) finds the `.here` file 
     )
   )
 
+  # Twice in the list
+  set_root_crit(is_here | is_quarto_project | is_here)
+  expect_identical(sum(format(.root_env$root$crit) == "- contains a file '.here'"), 2L)
+  expect_error(format_root_criteria_items(here_file = FALSE), "must list the `.here` file", fixed = TRUE)
+
   # Not in the list
   set_root_crit(is_quarto_project | is_vcs_root)
   expect_error(format_root_criteria_items(here_file = FALSE), "must list the `.here` file", fixed = TRUE)
@@ -48,4 +53,15 @@ test_that("format_root_criteria_items(here_file = FALSE) finds the `.here` file 
       sep = "\n"
     )
   )
+})
+
+test_that("format_root_section() lists all markers except the `.here` file", {
+  lines <- strsplit(format_root_section(), "\n", fixed = TRUE)[[1]]
+  items <- strsplit(format_root_criteria_items(), "\n", fixed = TRUE)[[1]]
+
+  expect_identical(items[[1]], "- contains a file `.here`")
+  expect_false(items[[1]] %in% lines)
+  expect_identical(intersect(lines, items), items[-1])
+  # The `.here` file is described in the text
+  expect_match(format_root_section(), "A file named `.here` decides", fixed = TRUE)
 })

@@ -83,6 +83,20 @@ test_that("a `.here` file takes precedence over a nearer Git repository", {
   )
 })
 
+test_that("a `.here` file decides if the criterion finds no marker at all", {
+  old_root <- .root_env$root
+  withr::defer(.root_env$root <- old_root)
+  # As after `i_am()`, the criterion does not list the `.here` file
+  set_root_crit(is_quarto_project)
+
+  root <- local_tree(c(".here", "project/"))
+  local_here(file.path(root, "project"))
+
+  expect_identical(here(), root)
+  expect_null(.root_env$root$overridden_dir)
+  expect_null(format_overridden())
+})
+
 test_that("the note on a `.here` file is dropped when the nearer directory has no marker left", {
   root <- local_tree(c(".here", "website/_quarto.yml"))
   local_here(file.path(root, "website"))
