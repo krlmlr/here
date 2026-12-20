@@ -22,6 +22,7 @@ test_that("set_here() in the working directory hints at i_am()", {
       "or call `here::i_am(\".here\")` in this session.\n"
     )
   )
+  expect_identical(file.size(file.path(dir, ".here")), 0)
 
   expect_message(here::i_am(".here"), "starts at")
   expect_identical(
@@ -39,6 +40,33 @@ test_that("set_here() in a parent of the working directory hints at i_am()", {
   local_here(tempdir())
   withr::local_dir(file.path(dir, "sub"))
 
+  expect_identical(
+    capture_messages(set_here("..")),
+    paste0(
+      "Created file .here in ", normalizePath(dir), ". ",
+      "To use it, start a new R session in that directory, ",
+      "or call `here::i_am(\".here\")` in this session.\n"
+    )
+  )
+
+  expect_message(here::i_am(".here"), "starts at")
+  expect_identical(
+    normalizePath(here(), winslash = "/"),
+    normalizePath(dir, winslash = "/")
+  )
+})
+
+test_that("set_here() looks past other markers when it chooses the hint", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(file.path(sub, ".git"), recursive = TRUE)
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(sub)
+
+  # `here::i_am(".here")` looks for a `.here` file only, the `.git` directory does not stop it
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
@@ -302,6 +330,7 @@ test_that("set_here() is silent with `verbose = FALSE`", {
   expect_silent(out <- withVisible(set_here(dir, verbose = FALSE)))
   expect_identical(out, list(value = file_path, visible = FALSE))
   expect_true(file.exists(file_path))
+  expect_identical(file.size(file_path), 0)
 
   # The file exists now
   expect_silent(out <- withVisible(set_here(dir, verbose = FALSE)))
