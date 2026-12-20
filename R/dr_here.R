@@ -44,32 +44,36 @@ format_reason <- function() {
 }
 
 # The line on the nearer directory that the `.here` file took precedence over, with a leading newline.
-# The directory and its marker are remembered from the time when the root was determined.
-# Returns `NULL` if there is no such directory, or if the files have changed since and the line is no longer true:
-# the root does not contain a `.here` file anymore, or the nearer directory does not contain its marker anymore.
+# The directory is remembered from the time when the root was determined, and the files are looked at now.
+# Returns `NULL` if there is no such directory, or if the line is no longer true:
+# the root does not contain a `.here` file anymore, or the nearer directory does not contain any marker anymore.
+# It also returns `NULL` if the nearer directory has a `.here` file of its own by now:
+# that file decides in a new session, and the line would suggest otherwise.
 # The file name is quoted like in the reason given by `format_reason()`, which this line follows in `dr_here()`.
 format_overridden <- function() {
-  overridden <- .root_env$root$overridden
-  if (is.null(overridden)) {
+  dir <- .root_env$root$overridden
+  if (is.null(dir)) {
     return(NULL)
   }
 
   root <- .root_env$root$f()
-  if (!identical(root_desc_or_null(root), is_here$desc)) {
-    return(NULL)
-  }
-  if (!identical(root_desc_or_null(overridden$dir), overridden$desc)) {
+  if (!is_here$testfun[[1L]](root)) {
     return(NULL)
   }
 
-  paste0(
-    "\n- The '.here' file in this directory takes precedence over ", overridden$dir,
-    ", which ", overridden$desc
-  )
+  desc <- root_desc_or_null(dir)
+  if (is.null(desc) || identical(desc, is_here$desc)) {
+    return(NULL)
+  }
+
+  paste0("\n- The '.here' file in this directory takes precedence over ", dir, ", which ", desc)
 }
 
-# The description of the first marker that `dir` contains, as `format_reason()` shows it.
-# Returns `NULL` if it contains none.
+# The description of the first marker that `dir` contains now, as `dr_here()` shows it for a root.
+# Returns `NULL` if it contains none, or if a marker cannot be read.
+# This is only a check for the line above, so warnings from reading the files are not shown.
 root_desc_or_null <- function(dir) {
-  tryCatch(get_root_desc(.root_env$root$crit, dir), error = function(e) NULL)
+  suppressWarnings(
+    tryCatch(get_root_desc(.root_env$root$crit, dir), error = function(e) NULL)
+  )
 }

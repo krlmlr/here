@@ -77,7 +77,7 @@ test_that("a `.here` file takes precedence over a nearer Git repository", {
   )
 })
 
-test_that("the note on a `.here` file is dropped when the nearer marker is deleted", {
+test_that("the note on a `.here` file is dropped when the nearer directory has no marker left", {
   root <- local_tree(c(".here", "website/_quarto.yml"))
   local_here(file.path(root, "website"))
 
@@ -96,6 +96,56 @@ test_that("the note on a `.here` file is dropped when the nearer marker is delet
       "\n- Current working directory: ", getwd()
     )
   )
+  expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
+})
+
+test_that("the note on a `.here` file names the marker that the nearer directory has now", {
+  root <- local_tree(c(".here", "website/_quarto.yml"))
+  local_here(file.path(root, "website"))
+
+  note <- function(desc) {
+    paste0("\n- The '.here' file in this directory takes precedence over ", root, "/website, which ", desc)
+  }
+  expect_identical(format_overridden(), note("contains a file '_quarto.yml'"))
+
+  # A second marker that comes later in the list
+  dir.create(file.path(root, "website", ".git"))
+  expect_identical(format_overridden(), note("contains a file '_quarto.yml'"))
+
+  # The marker is replaced by the other one
+  unlink(file.path(root, "website", "_quarto.yml"))
+  expect_identical(format_overridden(), note("contains a directory '.git'"))
+  expect_identical(
+    format_dr_here(show_reason = TRUE),
+    paste0(
+      "here() starts at ", root, ".",
+      "\n- This directory contains a file '.here'",
+      note("contains a directory '.git'"),
+      "\n- Initial working directory: ", getwd(),
+      "\n- Current working directory: ", getwd()
+    )
+  )
+  expect_identical(startup_message(), paste0("here() starts at ", root, note("contains a directory '.git'"), "\n"))
+
+  # A second marker that comes earlier in the list
+  writeLines("Version: 1.0", file.path(root, "website", "website.Rproj"))
+  expect_identical(
+    format_overridden(),
+    note("contains a file matching '[.]Rproj$' with contents matching '^Version: ' in the first line")
+  )
+})
+
+test_that("the note on a `.here` file is dropped when the nearer directory gets its own `.here` file", {
+  root <- local_tree(c(".here", "website/_quarto.yml"))
+  local_here(file.path(root, "website"))
+
+  expect_match(format_dr_here(show_reason = TRUE), "takes precedence", fixed = TRUE)
+
+  # The root is remembered, the new file decides in a new session
+  file.create(file.path(root, "website", ".here"))
+
+  expect_identical(here(), root)
+  expect_null(format_overridden())
   expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
 })
 
@@ -126,6 +176,51 @@ test_that("the note on a `.here` file is dropped when the `.here` file is delete
   unlink(file.path(root, "website", "_quarto.yml"))
   expect_identical(format_dr_here(show_reason = TRUE), without_marker)
   expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
+})
+
+test_that("the note on a `.here` file is dropped when the `.here` file is deleted next to another marker", {
+  root <- local_tree(c(".here", ".git/", "website/_quarto.yml"))
+  local_here(file.path(root, "website"))
+
+  expect_match(format_dr_here(show_reason = TRUE), "takes precedence", fixed = TRUE)
+  expect_match(startup_message(), "takes precedence", fixed = TRUE)
+
+  unlink(file.path(root, ".here"))
+
+  # The root is remembered, and the reason names the marker that is left
+  expect_identical(here(), root)
+  expect_identical(
+    format_dr_here(show_reason = TRUE),
+    paste0(
+      "here() starts at ", root, ".",
+      "\n- This directory contains a directory '.git'",
+      "\n- Initial working directory: ", getwd(),
+      "\n- Current working directory: ", getwd()
+    )
+  )
+  expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
+})
+
+test_that("the note on a `.here` file adds no warnings from reading the nearer marker", {
+  root <- local_tree(c(".here", "pkg/"))
+  # Without a final newline, reading the file gives a warning
+  cat("Package: pkg", file = file.path(root, "pkg", "DESCRIPTION"))
+  suppressWarnings(local_here(file.path(root, "pkg"), .env = environment()))
+  expect_warning(
+    get_root_desc(.root_env$root$crit, file.path(root, "pkg")),
+    "incomplete final line",
+    fixed = TRUE
+  )
+
+  expect_no_warning(note <- format_overridden())
+  expect_identical(
+    note,
+    paste0(
+      "\n- The '.here' file in this directory takes precedence over ", root, "/pkg, ",
+      "which contains a file 'DESCRIPTION' with contents matching '^Package: '"
+    )
+  )
+  expect_no_warning(startup_message())
 })
 
 test_that("the nearest marker wins without a `.here` file", {

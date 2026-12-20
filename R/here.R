@@ -58,10 +58,10 @@ do_refresh_here <- function(path) {
     # A `.here` file that the search finds takes precedence over the other markers, also over nearer ones.
     # The search is rprojroot's, which gives up after 100 levels.
     # The nearest marker is in the same directory or below it.
-    # A marker below it is remembered for `dr_here()` and for the startup message.
+    # The directory of a marker below it is remembered for `dr_here()` and for the startup message.
     overridden <- NULL
     if (!is.null(by_any_marker) && by_any_marker$dir != by_here_file$dir) {
-      overridden <- by_any_marker[c("dir", "desc")]
+      overridden <- by_any_marker$dir
     }
     set_fix_fun(by_here_file$f, i_am = FALSE, overridden = overridden)
   } else if (!is.null(by_any_marker)) {
@@ -72,13 +72,13 @@ do_refresh_here <- function(path) {
 }
 
 # The nearest directory that satisfies `criterion`, starting at `path` and walking up, as a list:
-# the function that builds paths below it (`f`), its path (`dir`) and the description of the marker (`desc`).
+# the function that builds paths below it (`f`) and its path (`dir`).
 # Returns `NULL` if there is no such directory.
 find_root_or_null <- function(criterion, path) {
   tryCatch(
     {
       f <- criterion$make_fix_file(path = path)
-      list(f = f, dir = f(), desc = get_root_desc(criterion, f()))
+      list(f = f, dir = f())
     },
     error = function(e) NULL
   )
