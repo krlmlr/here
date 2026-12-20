@@ -436,8 +436,6 @@
 
 ## here 1.0.2 (2025-09-14)
 
-CRAN release: 2025-09-15
-
 ### Features
 
 - Discover VS Code, Quarto and renv projects
@@ -459,13 +457,9 @@ CRAN release: 2025-09-15
 
 ## here 1.0.1 (2020-12-13)
 
-CRAN release: 2020-12-13
-
 - Adapt to testthat 3.0.1.
 
 ## here 1.0.0 (2020-11-15)
-
-CRAN release: 2020-11-15
 
 ### Features
 
@@ -511,8 +505,6 @@ CRAN release: 2020-11-15
   ([\#32](https://github.com/r-lib/here/issues/32)).
 
 ## here 0.1 (2017-01-25)
-
-CRAN release: 2017-05-28
 
 Initial CRAN release.
 
