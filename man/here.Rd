@@ -8,7 +8,8 @@ here(...)
 }
 \arguments{
 \item{...}{\verb{[character]}\cr
-Path components below the project root, can be empty.
+Path components below the project root.
+Call \code{here()} without arguments to get the project root itself.
 Each argument should be a string containing one or more path components separated by a forward slash \code{"/"}.}
 }
 \description{
@@ -18,6 +19,12 @@ Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}},
 it will always locate the files relative to your project root.
 }
 \details{
+The path components are taken as is.
+They are joined to the project root with \code{\link[=file.path]{file.path()}} and are neither normalized nor checked.
+An empty string yields a doubled separator: \code{here("a", "", "b")} ends in \verb{a//b}.
+A zero-length argument such as \code{NULL} yields \code{character(0)}, and longer vectors are recycled.
+Drop empty components before the call, or pass the result to \code{fs::path_norm()}.
+
 This package is intended for interactive use only.
 Use \code{\link[rprojroot:has_file]{rprojroot::has_file()}} or the other functions in
 the \pkg{rprojroot} package for more control,
