@@ -99,7 +99,8 @@ here("data", "penguins.csv")
 
 `i_am()` looks for `prepare/penguins.R` in the working directory and then in each of its parent directories in turn.
 The first directory that contains this file becomes the project root.
-The markers that here looks for otherwise play no role, and `library(here)` shows no message of its own after `i_am()`.
+The markers that here looks for otherwise play no role, a `.here` file included.
+`library(here)` shows no message of its own after `i_am()`.
 `dr_here()` gives the file as the reason:
 
 ```{r}
@@ -218,7 +219,7 @@ Use this approach only as a last resort.
 ## Mark the project with a `.here` file
 
 A `.here` file declares the project root once for the whole project, without a call in each script.
-It is the first of the markers that are listed in `vignette("here")`.
+It takes precedence over the other markers that are listed in `vignette("here")`.
 `set_here()` creates the file, by default in the working directory.
 The example creates a project with a `.here` file and a Quarto project in a subdirectory:
 
@@ -241,8 +242,8 @@ library(here)
 dr_here()
 ```
 
-The nearest marker wins, so a `.here` file is not used when a directory nearer to the working directory has another marker.
-A new session that starts in `survey/report/` stops at `_quarto.yml`:
+The file also decides when a directory nearer to the working directory has another marker.
+A new session that starts in `survey/report/` passes over `_quarto.yml`, and the message says so:
 
 ```{r include = FALSE, error = FALSE}
 new_session(file.path(survey_path, "report"))
@@ -252,12 +253,8 @@ new_session(file.path(survey_path, "report"))
 library(here)
 ```
 
-`here::i_am(".here")` looks for that file alone.
-It finds the nearest `.here` file in the working directory or above, whatever other markers are nearer:
-
-```{r}
-here::i_am(".here")
-```
+`dr_here()` shows the same line.
+Without a `.here` file in the working directory or above, the nearest of the other markers decides, here `_quarto.yml`.
 
 See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
 
@@ -267,7 +264,9 @@ When a running session has the wrong project root, start a new R session in the 
 As said [above](#change-the-project-root), this is almost always the better choice.
 An interactive session that is expensive to restart has a way out.
 Change the working directory to the project, create a `.here` file in that very directory unless it has one, and call `here::i_am(".here")`.
+The call looks for that file alone and takes the nearest one in the working directory or above, as a new session that starts there does.
 Other markers in the directory do not count: without a `.here` file there, the call takes one from further up, or fails.
+`i_am()` cannot check that its path is that of the running script, and accepts any file that identifies the project, see `?here::i_am`.
 The session below started in the other project, and the work then moved to a new directory:
 
 ```{r include = FALSE, error = FALSE}

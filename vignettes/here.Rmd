@@ -134,7 +134,7 @@ here(data_path, "penguins.csv")
 ### Markers
 
 When the package is loaded, here looks at the working directory and then at each of its parent directories in turn.
-The first directory that satisfies at least one of the following conditions becomes the project root:
+It looks for a directory that satisfies at least one of the following conditions:
 
 ```{r echo = FALSE, results = "asis"}
 cat(here:::format_root_criteria_items())
@@ -143,8 +143,10 @@ cat(here:::format_root_criteria_items())
 An RStudio project file is only one of these markers.
 A Git repository, an R package, a Quarto project or an renv project is found in the same way, with no `.Rproj` file.
 
-The nearest marker wins.
-The search stops at the first directory that has a marker, even if a directory further up has another one.
+A `.here` file decides.
+The nearest directory that has one becomes the project root, also when a directory nearer to the working directory has another marker.
+`library(here)` and `dr_here()` say so when that happens.
+Without a `.here` file, the nearest directory that has any of the other markers becomes the project root.
 
 If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
 
@@ -188,6 +190,7 @@ Call `dr_here()` first if `here()` returns a path that you do not expect.
 
 `here()` has no arguments that change how the project root is found.
 A script or a project can declare the project root instead of leaving it to the working directory, see `vignette("declare-root")`.
+A call to `here::i_am()` in a script or report takes precedence over all markers.
 For everything beyond, use the rprojroot package, see [below](#under-the-hood-rprojroot).
 
 ## Conflicts with other packages
