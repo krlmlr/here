@@ -32,12 +32,14 @@ format_root_section <- function() {
 }
 # nocov end
 
-# The `.here` file comes first, see `.onLoad()`.
-# The help page describes it apart from the other markers, and omits it from the list with `here_file = FALSE`.
+# The help page describes the `.here` file apart from the other markers, and omits it from the list with `here_file = FALSE`.
+# Its item is selected by its description, not by its position in the criterion that `.onLoad()` builds.
 format_root_criteria_items <- function(indent = 0, here_file = TRUE) {
   format <- format(.root_env$root$crit)[-1L]
   if (!here_file) {
-    format <- format[-1L]
+    is_here_item <- format == paste0("- ", is_here$desc)
+    stopifnot("The root criterion must list the `.here` file exactly once." = sum(is_here_item) == 1L)
+    format <- format[!is_here_item]
   }
   format <- gsub("'([^']+)'", "`\\1`", format)
   format <- paste0(strrep(" ", indent), format)
