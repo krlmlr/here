@@ -40,5 +40,3 @@ set_here <- function(path = ".", verbose = TRUE) {
 
   invisible(file_path)
 }
-
-is_here <- has_file(".here")
