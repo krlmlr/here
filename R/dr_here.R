@@ -72,7 +72,7 @@ format_overridden <- function(hint = FALSE) {
     if (hint) {
       paste0(
         "\n! To use that directory as the project root, call `here::i_am()` in your scripts and reports, ",
-        "or use `set_here()` to create a `.here` file in it"
+        "or create a `.here` file in that directory"
       )
     }
   )
