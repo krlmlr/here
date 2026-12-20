@@ -6,10 +6,13 @@
 #' it will always locate the files relative to your project root.
 #'
 #' The path components are taken as is.
-#' They are joined to the project root with [file.path()] and are neither normalized nor checked.
+#' Relative components are joined to the project root with [file.path()] and are neither normalized nor checked.
 #' An empty string yields a doubled separator: `here("a", "", "b")` ends in `a//b`.
-#' A zero-length argument such as `NULL` yields `character(0)`, and longer vectors are recycled.
-#' Drop empty components before the call, or pass the result to `fs::path_norm()`.
+#' A zero-length argument such as `NULL` yields `character(0)`.
+#' A longer vector gives one path per element, and only arguments of length one are recycled.
+#' Drop empty components before the call.
+#' On the result, `fs::path_tidy()` collapses repeated separators and drops a trailing one,
+#' and `fs::path_norm()` also resolves `..`.
 #'
 #' This package is intended for interactive use only.
 #' Use [rprojroot::has_file()] or the other functions in
