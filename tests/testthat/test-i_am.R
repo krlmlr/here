@@ -24,3 +24,181 @@ test_that("i_am() fails with useful message", {
     here::i_am("prepare/penguins.R", uuid = "115147ca-fedd-42ca-8650-2cb3dad0aebc")
   )
 })
+
+test_that("i_am() accepts the path as several components", {
+  root <- local_project()
+  withr::local_dir(root)
+
+  expect_message(here::i_am("prepare/penguins.R"), "starts at")
+  single <- here()
+
+  # Move the root away so that the next call has to set it again
+  local_here(tempdir())
+  expect_message(here::i_am("prepare", "penguins.R"), "starts at")
+  expect_identical(here(), single)
+
+  local_here(tempdir())
+  expect_message(
+    here::i_am("prepare", "penguins.R", uuid = "115147ca-fedd-42ca-8650-2cb3dad0aebc"),
+    "starts at"
+  )
+  expect_identical(here(), single)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'prepare/penguins.R' with contents '115147ca-fedd-42ca-8650-2cb3dad0aebc'",
+    fixed = TRUE
+  )
+
+  # The identifier of another file of the project
+  expect_error(
+    here::i_am("prepare", "penguins.R", uuid = "50208352-4ee9-4401-bb40-9f7ec81050da"),
+    "File must contain: 50208352-4ee9-4401-bb40-9f7ec81050da",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() accepts `path` by name", {
+  root <- local_project()
+  withr::local_dir(root)
+
+  expect_message(here::i_am("prepare/penguins.R"), "starts at")
+  positional <- here()
+
+  # Move the root away so that the next call has to set it again.
+  # The named calls declare another file, and the criterion shows which path was used.
+  local_here(tempdir())
+  expect_message(here::i_am(path = "analysis/report.Rmd"), "starts at")
+  expect_identical(here(), positional)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'analysis/report.Rmd'\n",
+    fixed = TRUE
+  )
+
+  local_here(tempdir())
+  expect_message(
+    here::i_am(path = "analysis/report.Rmd", uuid = "50208352-4ee9-4401-bb40-9f7ec81050da"),
+    "starts at"
+  )
+  expect_identical(here(), positional)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'analysis/report.Rmd' with contents '50208352-4ee9-4401-bb40-9f7ec81050da'",
+    fixed = TRUE
+  )
+
+  # Declare the first file again so that the criterion has to change, too
+  expect_message(here::i_am("prepare/penguins.R"), "starts at")
+  local_here(tempdir())
+  expect_message(
+    here::i_am(uuid = "50208352-4ee9-4401-bb40-9f7ec81050da", path = "analysis/report.Rmd"),
+    "starts at"
+  )
+  expect_identical(here(), positional)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'analysis/report.Rmd' with contents '50208352-4ee9-4401-bb40-9f7ec81050da'",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() accepts an abbreviation of `path`", {
+  root <- local_project()
+  withr::local_dir(root)
+
+  expect_message(here::i_am("prepare/penguins.R"), "starts at")
+  positional <- here()
+
+  # Move the root away so that the next call has to set it again.
+  # The named calls declare another file, and the criterion shows which path was used.
+  local_here(tempdir())
+  expect_message(here::i_am(pa = "analysis/report.Rmd"), "starts at")
+  expect_identical(here(), positional)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'analysis/report.Rmd'\n",
+    fixed = TRUE
+  )
+
+  local_here(tempdir())
+  expect_message(
+    here::i_am(uuid = "50208352-4ee9-4401-bb40-9f7ec81050da", p = "analysis/report.Rmd"),
+    "starts at"
+  )
+  expect_identical(here(), positional)
+  expect_match(
+    format_dr_here(show_reason = TRUE),
+    "contains a file 'analysis/report.Rmd' with contents '50208352-4ee9-4401-bb40-9f7ec81050da'",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() fails if `path` is combined with other path arguments", {
+  expect_error(
+    here::i_am("prepare", path = "penguins.R"),
+    "The path must be passed either as unnamed arguments or as `path`, not both.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am(p = "prepare/penguins.R", path = "prepare/penguins.R"),
+    "The path must be passed as `path` only once, got `p`, `path`.",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() fails without a path", {
+  expect_error(
+    here::i_am(),
+    "The path to the current script or report is missing, pass it as one or more unnamed arguments.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am(uuid = "115147ca-fedd-42ca-8650-2cb3dad0aebc"),
+    "The path to the current script or report is missing",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() fails for a named argument other than `path`", {
+  expect_error(
+    here::i_am("prepare/penguins.R", uid = "115147ca-fedd-42ca-8650-2cb3dad0aebc"),
+    "Arguments in `...` are path components and must not be named, got `uid`.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am(paths = "prepare/penguins.R"),
+    "must not be named, got `paths`.",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() fails for a component that is not a string", {
+  expect_error(
+    here::i_am("prepare", 1),
+    "Path component 2 in `...` must be a character vector of length one and not `NA`.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am(c("prepare", "penguins.R")),
+    "Path component 1 in `...` must be a character vector of length one and not `NA`.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am("prepare", NA_character_),
+    "Path component 2 in `...` must be a character vector of length one and not `NA`.",
+    fixed = TRUE
+  )
+  expect_error(
+    here::i_am(path = c("prepare", "penguins.R")),
+    "`path` must be a character vector of length one and not `NA`.",
+    fixed = TRUE
+  )
+})
+
+test_that("i_am() shows the joined path if the project is not found", {
+  withr::local_dir(tempdir())
+
+  expect_snapshot_with_error(
+    here::i_am("prepare", "penguins.R")
+  )
+})

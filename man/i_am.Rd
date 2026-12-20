@@ -4,14 +4,18 @@
 \alias{i_am}
 \title{Declare location of current script or report}
 \usage{
-i_am(path, ..., uuid = NULL)
+i_am(..., uuid = NULL)
 }
 \arguments{
-\item{path}{\verb{[character(1)]}\cr
-The path to the current script or report, relative to the project root.
-Passing an absolute path raises an error.}
-
-\item{...}{Must be empty, reserved for future use.}
+\item{...}{\verb{[character(1)]}\cr
+The path to the current script or report, relative to the project root,
+as one or more unnamed components.
+The components are joined with \code{\link[=file.path]{file.path()}} and taken as is, like the arguments to \code{\link[=here]{here()}}:
+\code{i_am("analysis", "report.Rmd")} and \code{i_am("analysis/report.Rmd")} declare the same file.
+Passing an absolute path raises an error.
+A single argument named \code{path} is still accepted,
+for compatibility with calls written for earlier versions.
+Arguments must otherwise be unnamed.}
 
 \item{uuid}{\verb{[character(1)]}\cr
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
@@ -46,6 +50,7 @@ when you save an existing script or report under a new name.
 \examples{
 \dontrun{
 here::i_am("prepare/penguins.R")
+here::i_am("prepare", "penguins.R")
 here::i_am("analysis/report.Rmd", uuid = "f9e884084b84794d762a535f3facec85")
 }
 }
