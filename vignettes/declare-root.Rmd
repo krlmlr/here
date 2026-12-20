@@ -255,6 +255,7 @@ library(here)
 
 `dr_here()` shows the same line.
 Without a `.here` file in the working directory or above, the nearest of the other markers decides, here `_quarto.yml`.
+See `vignette("nested-projects")` for more on a project that lives inside another one.
 
 See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
 

@@ -191,6 +191,7 @@ Call `dr_here()` first if `here()` returns a path that you do not expect.
 `here()` has no arguments that change how the project root is found.
 A script or a project can declare the project root instead of leaving it to the working directory, see `vignette("declare-root")`.
 A call to `here::i_am()` in a script or report takes precedence over all markers.
+See `vignette("nested-projects")` for a project that lives inside another one.
 For everything beyond, use the rprojroot package, see [below](#under-the-hood-rprojroot).
 
 ## Conflicts with other packages

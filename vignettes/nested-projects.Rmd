@@ -1,0 +1,193 @@
+---
+title: "Projects inside other projects"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Projects inside other projects}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
+)
+
+# A repository with a Quarto site in a subdirectory, for a project root above a nearer marker.
+study_path <- file.path(tempfile(), "study")
+dir.create(file.path(study_path, ".git"), recursive = TRUE)
+dir.create(file.path(study_path, "data"))
+dir.create(file.path(study_path, "site"))
+writeLines("id,answer", file.path(study_path, "data", "answers.csv"))
+writeLines(character(), file.path(study_path, "site", "_quarto.yml"))
+writeLines('here::i_am("site/index.qmd")', file.path(study_path, "site", "index.qmd"))
+
+# A repository with an app in a subdirectory, for a project root below the directory where the session starts.
+dashboard_path <- file.path(tempfile(), "dashboard")
+dir.create(file.path(dashboard_path, ".git"), recursive = TRUE)
+dir.create(file.path(dashboard_path, "app", "data"), recursive = TRUE)
+writeLines('here::i_am("app.R")', file.path(dashboard_path, "app", "app.R"))
+writeLines("month,sales", file.path(dashboard_path, "app", "data", "sales.csv"))
+
+# A copy of the app alone, as on a server.
+server_path <- file.path(tempfile(), "server")
+dir.create(server_path, recursive = TRUE)
+file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE)
+
+# here finds the project root when it is loaded.
+# Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
+# After unloading, `library(here)` and `here::` load the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+# The hidden chunks set `error = FALSE`, so that the article also stops if here cannot be unloaded.
+here_loaded <- normalizePath(find.package("here"))
+here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
+if (!identical(here_loaded, here_installed)) {
+  stop(
+    "here is loaded from ", here_loaded, ", but `library(here)` loads ",
+    if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
+    "Install this version of here, for example with `devtools::install()`, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
+new_session <- function(path) {
+  if (isNamespaceLoaded("here")) {
+    unloadNamespace("here")
+  }
+  knitr::opts_knit$set(root.dir = path)
+}
+```
+
+A project can live inside another one: a Quarto site, an R package or an app in a subdirectory of a larger repository.
+Then more than one directory has a marker, and here picks one of them by the rules in `vignette("here")`.
+This article shows how to make another directory the project root: one further up, or one below the directory where the session starts.
+
+## The root is above a nearer marker
+
+A repository holds data and a Quarto site that reads the data:
+
+```{r echo = FALSE}
+fs::dir_tree(study_path, all = TRUE)
+```
+
+Quarto renders `index.qmd` with `site/` as the working directory.
+The nearest marker is `site/_quarto.yml`, so the paths start at the site and not at the repository:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(study_path, "site"))
+```
+
+```{r}
+library(here)
+here("data", "answers.csv")
+```
+
+One `.here` file at the top of the repository changes this for all scripts and reports below it.
+`set_here()` creates the file, here in the parent of the working directory:
+
+```{r}
+here::set_here("..")
+```
+
+A new session in `site/` starts at the repository, and the message names the marker that was passed over:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(study_path, "site"))
+```
+
+```{r}
+library(here)
+here("data", "answers.csv")
+```
+
+Without such a file, a call to `here::i_am()` at the top of each script or report does the same, with the path as seen from the repository:
+
+```{r}
+here::i_am("site/index.qmd")
+```
+
+## The root is below the directory where the session starts
+
+An app lives in a subdirectory of a repository, is developed from the top of the repository, and is deployed alone:
+
+```{r echo = FALSE}
+fs::dir_tree(dashboard_path, all = TRUE)
+```
+
+here looks at the working directory and above, never below.
+A session that starts in `dashboard/` has its project root there, and the path to the data misses `app/`:
+
+```{r include = FALSE, error = FALSE}
+new_session(dashboard_path)
+```
+
+```{r}
+library(here)
+here("data", "sales.csv")
+```
+
+Shiny runs an app with the directory of the app as the working directory.
+A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root:
+
+```{r include = FALSE, error = FALSE}
+# The same session: Shiny changes the working directory, and here stays loaded.
+knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
+```
+
+```{r}
+getwd()
+here::i_am("app.R")
+here("data", "sales.csv")
+```
+
+The same call works in a copy of `app/` alone, where no directory has a marker:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(server_path, "app"))
+```
+
+```{r}
+getwd()
+here::i_am("app.R")
+library(here)
+here("data", "sales.csv")
+```
+
+## Build your own `here()`
+
+here is deliberately small: `here()` has no arguments that change how the project root is found.
+The rprojroot package, which here is built on, is the tool for criteria of your own.
+Each criterion makes a function that works like `here()`, with a root that is found once, when the function is created.
+This one starts at the Git repository, in a session that starts in `dashboard/app/`:
+
+```{r include = FALSE, error = FALSE}
+knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
+```
+
+```{r}
+my_here <- rprojroot::is_git_root$make_fix_file()
+my_here("app", "data", "sales.csv")
+```
+
+`rprojroot::is_r_package` and the other criteria in `?rprojroot::criteria` work in the same way.
+The `find_file()` function of a criterion finds the root anew on each call, from the working directory at that time:
+
+```{r}
+rprojroot::is_git_root$find_file("app", "data", "sales.csv")
+```
+
+A criterion can also look below the working directory, in subdirectories that are given by name.
+This one finds a directory named `app`, from `dashboard/`, from inside the app, and in a deployed copy of that name:
+
+```{r include = FALSE, error = FALSE}
+knitr::opts_knit$set(root.dir = dashboard_path)
+```
+
+```{r}
+getwd()
+is_app <- rprojroot::has_basename("app", subdir = "app")
+is_app$find_file("data", "sales.csv")
+```
+
+See `vignette("rprojroot", package = "rprojroot")` for an introduction.
