@@ -101,7 +101,8 @@ The root is the nearest directory, starting from the working directory and walki
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
 If no directory fulfills a condition, the working directory at that time is the root.
 [`dr_here()`](https://here.r-lib.org/reference/dr_here.html) says which marker was found.
-If the root is not the directory you mean, call [`i_am()`](https://here.r-lib.org/reference/i_am.html) in your script, or create a `.here` file there with [`set_here()`](https://here.r-lib.org/reference/set_here.html) and restart R.
+If the root is not the directory you mean, declare it with [`i_am()`](https://here.r-lib.org/reference/i_am.html) in your script or report.
+A `.here` file there, which [`set_here()`](https://here.r-lib.org/reference/set_here.html) creates, is one of the markers above, and the search runs again when the package is next loaded.
 
 ------------------------------------------------------------------------
 
