@@ -1,6 +1,5 @@
-local_project()
-
 test_that("i_am() sets the project root", {
+  local_project()
   # To reset later on
   local_here(here())
   withr::local_dir(here())
@@ -16,6 +15,7 @@ test_that("i_am() sets the project root", {
 })
 
 test_that("i_am() fails with useful message", {
+  local_project()
   # To reset later on
   local_here(here())
   withr::local_dir(tempdir())

@@ -1,8 +1,10 @@
+# Copies the demo project to a temporary directory, makes it the project root, and returns its path.
 local_project <- function(..., .env = parent.frame()) {
   skip_if_not_installed("withr")
 
   path <- tempfile()
   dir.create(path)
+  withr::defer(unlink(path, recursive = TRUE), .env)
 
   demo_path <- system.file("demo-project", package = "here")
   demo_files <- dir(demo_path, full.names = TRUE)
@@ -10,14 +12,25 @@ local_project <- function(..., .env = parent.frame()) {
 
   local_here(path, .env = .env)
 
-  withr::defer(unlink(path, recursive = TRUE), .env)
   path
 }
 
+# Determines the project root from `path`, as at load time, and restores the previous one at the end of the test.
+# Skips the test if `path` is below the temporary directory, as the files of the fixtures are, and the root is not.
+# The root then comes from a marker above the temporary directory, which is not what a test with a fixture is about:
+# a `.here` file there wins over every fixture without one, any other marker over a fixture without a marker.
+# With the temporary directory itself as `path`, a test moves the root away from a project and does not look at the result.
 local_here <- function(path, ..., .env = parent.frame()) {
   old_root <- .root_env$root
   do_refresh_here(path)
   withr::defer(.root_env$root <- old_root, envir = .env)
+
+  tmp <- paste0(normalizePath(tempdir(), winslash = "/"), "/")
+  path <- normalizePath(path, winslash = "/")
+  if (startsWith(path, tmp) && !startsWith(here(), tmp)) {
+    skip(paste0("A root marker above the temporary directory decides, the project root is ", here()))
+  }
+
   invisible()
 }
 

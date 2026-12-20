@@ -1,5 +1,3 @@
-local_project()
-
 test_that("dr_here() shows message", {
   expect_message(dr_here(), "starts at")
 })
@@ -26,6 +24,8 @@ test_that("dr_here() returns its message invisibly", {
 })
 
 test_that("format_dr_here(show_reason = TRUE)", {
+  local_project()
+
   dr <- format_dr_here(show_reason = TRUE)
   dr <- gsub(here(), "<project root>", dr, fixed = TRUE)
   dr <- gsub(getwd(), "<working directory>", dr, fixed = TRUE)
@@ -39,7 +39,7 @@ test_that("format_dr_here(show_reason = FALSE)", {
 })
 
 test_that("format_dr_here() without root", {
-  local_here(tempdir())
+  local_here(local_tree(character()))
 
   dr <- format_dr_here(show_reason = TRUE)
   dr <- gsub(here(), "<project root>", dr, fixed = TRUE)

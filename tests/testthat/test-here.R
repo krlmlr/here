@@ -1,6 +1,6 @@
-local_project()
-
 test_that("here() finds files", {
+  local_project()
+
   expect_true(file.exists(here("analysis/report.Rmd")))
 })
 
