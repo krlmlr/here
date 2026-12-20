@@ -52,12 +52,13 @@ The project root is determined once, when the package is loaded,
 starting from the working directory at that time.
 
 A file named \code{.here} decides:
-if the working directory or one of its parent directories contains such a file,
+if such a file is found in the working directory or in one of its parent directories,
 the nearest of these directories is the project root.
 This holds even if a directory below it, nearer to the working directory,
 satisfies one of the conditions listed next.
+If a \code{.here} file further up is not wanted, remove it or declare the project root with \code{here::i_am()}.
 
-Without a \code{.here} file, the project root is the nearest directory,
+If no \code{.here} file is found, the project root is the nearest directory,
 the working directory or one of its parents,
 that satisfies at least one of the following conditions:
 \itemize{

@@ -55,7 +55,8 @@ do_refresh_here <- function(path) {
   by_any_marker <- find_root_or_null(.root_env$root$crit, path)
 
   if (!is.null(by_here_file)) {
-    # A `.here` file takes precedence over the other markers, however far up it is.
+    # A `.here` file that the search finds takes precedence over the other markers, also over nearer ones.
+    # The search is rprojroot's, which gives up after 100 levels.
     # The nearest marker is in the same directory or below it.
     # A marker below it is remembered for `dr_here()` and for the startup message.
     overridden <- NULL
