@@ -27,10 +27,13 @@ writeLines("Version: 1.0", file.path(other_path, "other-project.Rproj"))
 # A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
 # would be replaced by that copy or by none, so the article stops rather than show the output of other code.
 # The hidden chunks set `error = FALSE`, so that the article also stops if here cannot be unloaded.
-if (!identical(find.package("here"), find.package("here", .libPaths(), quiet = TRUE))) {
+here_loaded <- normalizePath(find.package("here"))
+here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
+if (!identical(here_loaded, here_installed)) {
   stop(
-    "The loaded copy of here, in ", find.package("here"), ", is not the one that `library(here)` loads.\n",
-    "Install this version of here, and build the vignette in a new R session.",
+    "here is loaded from ", here_loaded, ", but `library(here)` loads ",
+    if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
+    "Build this vignette with `devtools::build_rmd()`, or install this version of here and use a new R session.",
     call. = FALSE
   )
 }

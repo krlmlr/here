@@ -22,10 +22,13 @@ project_path <- system.file("demo-project", package = "here")
 # After unloading, `library(here)` loads the first copy on the library path.
 # A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
 # would be replaced by that copy or by none, so the article stops rather than show the output of other code.
-if (!identical(find.package("here"), find.package("here", .libPaths(), quiet = TRUE))) {
+here_loaded <- normalizePath(find.package("here"))
+here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
+if (!identical(here_loaded, here_installed)) {
   stop(
-    "The loaded copy of here, in ", find.package("here"), ", is not the one that `library(here)` loads.\n",
-    "Install this version of here, and build the vignette in a new R session.",
+    "here is loaded from ", here_loaded, ", but `library(here)` loads ",
+    if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
+    "Build this vignette with `devtools::build_rmd()`, or install this version of here and use a new R session.",
     call. = FALSE
   )
 }
