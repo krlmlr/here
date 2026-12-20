@@ -19,11 +19,11 @@ here uses the top-level directory of a project to easily build paths to files.
 
 here aims to:
 
-- Build paths from the top-level directory of your project,
+- Build paths from the top-level directory of your project with [`here()`](https://here.r-lib.org/reference/here.html),
   as a drop-in replacement for [`file.path()`](https://rdrr.io/r/base/file.path.html).
-- Let each script or report declare its own location with [`i_am()`](https://here.r-lib.org/reference/i_am.html),
-  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Explain how it arrived at a project root, with [`dr_here()`](https://here.r-lib.org/reference/dr_here.html).
+- Offer [`i_am()`](https://here.r-lib.org/reference/i_am.html) as the step for more control: a script or report declares its own location,
+  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Stay a thin layer over rprojroot, its only dependency.
 
 It is explicitly not trying to:
@@ -55,11 +55,10 @@ pak::pak("r-lib/here")
 ## Usage
 
 The here package creates paths relative to the top-level directory.
-The package displays the top-level of the current project on load or any time you call [`here()`](https://here.r-lib.org/reference/here.html):
+Open your project, attach the package, and call [`here()`](https://here.r-lib.org/reference/here.html) to get this directory:
 
 ``` r
-here::i_am("README.Rmd")
-#> here() starts at /home/here
+library(here)
 here()
 #> [1] "/home/here"
 ```
