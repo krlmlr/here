@@ -12,6 +12,6 @@ is_here <- NULL
 
 .onAttach <- function(libname, pkgname) {
   if (!isTRUE(.root_env$root$i_am)) {
-    packageStartupMessage(format_dr_here(show_reason = FALSE))
+    packageStartupMessage(paste0(format_dr_here(show_reason = FALSE), format_overridden()))
   }
 }

@@ -202,3 +202,27 @@ test_that("i_am() shows the joined path if the project is not found", {
     here::i_am("prepare", "penguins.R")
   )
 })
+
+test_that("i_am() overrides a `.here` file and drops its note", {
+  root <- local_tree(c(".here", "website/_quarto.yml", "website/posts/first.qmd"))
+  local_here(file.path(root, "website"))
+  withr::local_dir(file.path(root, "website"))
+
+  expect_identical(here(), root)
+  expect_match(format_dr_here(show_reason = TRUE), "takes precedence", fixed = TRUE)
+
+  expect_message(here::i_am("posts/first.qmd"), paste0("here() starts at ", root, "/website"), fixed = TRUE)
+
+  expect_identical(here(), file.path(root, "website"))
+  expect_null(.root_env$root$overridden)
+  expect_identical(
+    format_dr_here(show_reason = TRUE),
+    paste0(
+      "here() starts at ", root, "/website.",
+      "\n- This directory contains a file 'posts/first.qmd'",
+      "\n- Initial working directory: ", root, "/website",
+      "\n- Current working directory: ", root, "/website"
+    )
+  )
+  expect_null(startup_message())
+})

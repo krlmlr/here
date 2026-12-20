@@ -21,6 +21,7 @@ format_dr_here <- function(show_reason) {
       paste0(
         ".",
         "\n- This directory ", format_reason(),
+        format_overridden(),
         "\n- Initial working directory: ", .root_env$root$wd,
         "\n- Current working directory: ", getwd(),
         NULL
@@ -38,6 +39,18 @@ format_reason <- function() {
       "and its parents do not satisfy any of the following criteria:\n",
       format_root_criteria_items(indent = 2), "\n",
       "! Call `here::i_am()` in your scripts and reports, or use `set_here()` to create a `.here` file"
+    )
+  }
+}
+
+# The line on the nearer directory that the `.here` file took precedence over, with a leading newline.
+# Returns `NULL` if there is no such directory.
+format_overridden <- function() {
+  overridden <- .root_env$root$overridden
+  if (!is.null(overridden)) {
+    paste0(
+      "\n- The `.here` file in this directory takes precedence over ", overridden$dir,
+      ", which ", overridden$desc
     )
   }
 }
