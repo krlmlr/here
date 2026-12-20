@@ -44,13 +44,32 @@ format_reason <- function() {
 }
 
 # The line on the nearer directory that the `.here` file took precedence over, with a leading newline.
-# Returns `NULL` if there is no such directory.
+# The directory and its marker are remembered from the time when the root was determined.
+# Returns `NULL` if there is no such directory, or if the files have changed since and the line is no longer true:
+# the root does not contain a `.here` file anymore, or the nearer directory does not contain its marker anymore.
+# The file name is quoted like in the reason given by `format_reason()`, which this line follows in `dr_here()`.
 format_overridden <- function() {
   overridden <- .root_env$root$overridden
-  if (!is.null(overridden)) {
-    paste0(
-      "\n- The `.here` file in this directory takes precedence over ", overridden$dir,
-      ", which ", overridden$desc
-    )
+  if (is.null(overridden)) {
+    return(NULL)
   }
+
+  root <- .root_env$root$f()
+  if (!identical(root_desc_or_null(root), is_here$desc)) {
+    return(NULL)
+  }
+  if (!identical(root_desc_or_null(overridden$dir), overridden$desc)) {
+    return(NULL)
+  }
+
+  paste0(
+    "\n- The '.here' file in this directory takes precedence over ", overridden$dir,
+    ", which ", overridden$desc
+  )
+}
+
+# The description of the first marker that `dir` contains, as `format_reason()` shows it.
+# Returns `NULL` if it contains none.
+root_desc_or_null <- function(dir) {
+  tryCatch(get_root_desc(.root_env$root$crit, dir), error = function(e) NULL)
 }

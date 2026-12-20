@@ -6,7 +6,7 @@ test_that("the startup message names the directory that a `.here` file takes pre
     startup_message(),
     paste0(
       "here() starts at ", root,
-      "\n- The `.here` file in this directory takes precedence over ", root, "/website, ",
+      "\n- The '.here' file in this directory takes precedence over ", root, "/website, ",
       "which contains a file '_quarto.yml'\n"
     )
   )

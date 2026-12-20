@@ -31,7 +31,7 @@ test_that("a `.here` file takes precedence over a nearer RStudio project", {
     paste0(
       "here() starts at ", root, ".",
       "\n- This directory contains a file '.here'",
-      "\n- The `.here` file in this directory takes precedence over ", root, "/project, ",
+      "\n- The '.here' file in this directory takes precedence over ", root, "/project, ",
       "which contains a file matching '[.]Rproj$' with contents matching '^Version: ' in the first line",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
@@ -50,7 +50,7 @@ test_that("a `.here` file takes precedence over a nearer Quarto project", {
     paste0(
       "here() starts at ", root, ".",
       "\n- This directory contains a file '.here'",
-      "\n- The `.here` file in this directory takes precedence over ", root, "/website, ",
+      "\n- The '.here' file in this directory takes precedence over ", root, "/website, ",
       "which contains a file '_quarto.yml'",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
@@ -69,12 +69,63 @@ test_that("a `.here` file takes precedence over a nearer Git repository", {
     paste0(
       "here() starts at ", root, ".",
       "\n- This directory contains a file '.here'",
-      "\n- The `.here` file in this directory takes precedence over ", root, "/work/repo, ",
+      "\n- The '.here' file in this directory takes precedence over ", root, "/work/repo, ",
       "which contains a directory '.git'",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
     )
   )
+})
+
+test_that("the note on a `.here` file is dropped when the nearer marker is deleted", {
+  root <- local_tree(c(".here", "website/_quarto.yml"))
+  local_here(file.path(root, "website"))
+
+  expect_match(format_dr_here(show_reason = TRUE), "takes precedence", fixed = TRUE)
+  expect_match(startup_message(), "takes precedence", fixed = TRUE)
+
+  unlink(file.path(root, "website", "_quarto.yml"))
+
+  expect_identical(here(), root)
+  expect_identical(
+    format_dr_here(show_reason = TRUE),
+    paste0(
+      "here() starts at ", root, ".",
+      "\n- This directory contains a file '.here'",
+      "\n- Initial working directory: ", getwd(),
+      "\n- Current working directory: ", getwd()
+    )
+  )
+  expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
+})
+
+test_that("the note on a `.here` file is dropped when the `.here` file is deleted", {
+  root <- local_tree(c(".here", "website/_quarto.yml"))
+  local_here(file.path(root, "website"))
+
+  expect_match(format_dr_here(show_reason = TRUE), "takes precedence", fixed = TRUE)
+  expect_match(startup_message(), "takes precedence", fixed = TRUE)
+
+  # The root is remembered, the reason is not
+  without_marker <- paste0(
+    "here() starts at ", root, ".",
+    "\n- This directory and its parents do not satisfy any of the following criteria:\n",
+    format_root_criteria_items(indent = 2),
+    "\n! Call `here::i_am()` in your scripts and reports, or use `set_here()` to create a `.here` file",
+    "\n- Initial working directory: ", getwd(),
+    "\n- Current working directory: ", getwd()
+  )
+
+  # The nearer marker is still there
+  unlink(file.path(root, ".here"))
+  expect_identical(here(), root)
+  expect_identical(format_dr_here(show_reason = TRUE), without_marker)
+  expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
+
+  # The nearer marker is deleted as well
+  unlink(file.path(root, "website", "_quarto.yml"))
+  expect_identical(format_dr_here(show_reason = TRUE), without_marker)
+  expect_identical(startup_message(), paste0("here() starts at ", root, "\n"))
 })
 
 test_that("the nearest marker wins without a `.here` file", {
@@ -128,7 +179,7 @@ test_that("the nearer of two `.here` files wins", {
     paste0(
       "here() starts at ", root, "/inner.",
       "\n- This directory contains a file '.here'",
-      "\n- The `.here` file in this directory takes precedence over ", root, "/inner/website, ",
+      "\n- The '.here' file in this directory takes precedence over ", root, "/inner/website, ",
       "which contains a file '_quarto.yml'",
       "\n- Initial working directory: ", getwd(),
       "\n- Current working directory: ", getwd()
