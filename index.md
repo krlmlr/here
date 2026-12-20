@@ -79,3 +79,22 @@ See the included [demo project](https://github.com/r-lib/here/tree/main/inst/dem
 
 ![](https://raw.githubusercontent.com/allisonhorst/stats-illustrations/master/rstats-artwork/here.png)
 *Illustration by [Allison Horst](https://github.com/allisonhorst)*
+
+## Project root
+
+The project root is the nearest directory, starting from the working directory and walking up, that fulfills one of these conditions:
+
+- contains a file `.here`
+- contains a file matching `[.]Rproj$` with contents matching `^Version:` in the first line
+- contains a file `.vscode/settings.json`
+- contains a file `_quarto.yml`
+- contains a file `renv.lock` with contents matching `"Packages":\s*\{`
+- contains a file `DESCRIPTION` with contents matching `^Package:`
+- contains a file `remake.yml`
+- contains a file `.projectile`
+- contains a directory `.git`
+- contains a file `.git` with contents matching `^gitdir:`
+- contains a directory `.svn`
+
+The root is found once, when the package is loaded, and does not follow later changes of the working directory.
+If no directory fulfills any of the above conditions, the initial working directory is the root.
