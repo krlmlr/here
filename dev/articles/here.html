@@ -138,7 +138,9 @@ before.&lt;/p&gt;"><sup>2</sup></a>
 </li>
 </ul>
 <p>The first argument to <code><a href="../reference/i_am.html">here::i_am()</a></code> should be the path to
-the current file, relative to the project root. The
+the current file, relative to the project root. The path can also be
+split into several arguments as for <code><a href="../reference/here.html">here()</a></code>, as in
+<code>here::i_am("prepare", "penguins.R")</code>. The
 <code>penguins.R</code> script uses:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"prepare/penguins.R"</span><span class="op">)</span></span>
@@ -247,11 +249,11 @@ outside our project:</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"prepare/penguins.R"</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/RtmpuaMjiB"</span></span>
+<span><span class="co">#&gt; [1] "/tmp/RtmpC0IZXW"</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Could not find associated project in working directory or any parent directory.</span></span>
 <span><span class="co">#&gt; - Path in project: prepare/penguins.R</span></span>
-<span><span class="co">#&gt; - Current working directory: /tmp/RtmpuaMjiB</span></span>
+<span><span class="co">#&gt; - Current working directory: /tmp/RtmpC0IZXW</span></span>
 <span><span class="co">#&gt; Please open the project associated with this file and try again.</span></span></code></pre></div>
 <p>This can also happen when a file has been renamed or moved without
 updating the <code><a href="../reference/i_am.html">here::i_am()</a></code> call. In the future, a helper
@@ -329,7 +331,7 @@ matched</li>
 identifiers:</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">uuid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/uuid/man/UUIDgenerate.html" class="external-link">UUIDgenerate</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "55d81de1-5b93-441a-a0b5-ba9789c26fdd"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "7428a137-6107-4411-8ec1-144223cd59e3"</span></span></code></pre></div>
 <p>Ensure that the <code>uuid</code> arguments are actually unique
 across your files! In the future, a helper function will assist with
 installing and updating suitably formatted <code><a href="../reference/i_am.html">here::i_am()</a></code>
@@ -361,7 +363,7 @@ reset the project root.</p>
 <span>  <span class="va">script_path</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="va">temp_project_path</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpuaMjiB/file28bbd61dbe7</span></span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpC0IZXW/file283a16927924</span></span></span>
 <span><span class="co">#&gt; └── <span style="color: #0000BB; font-weight: bold;">scripts</span></span></span>
 <span><span class="co">#&gt;     └── <span style="color: #00BB00;">script.R</span></span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">script_path</span><span class="op">)</span><span class="op">)</span></span>
@@ -388,7 +390,7 @@ with <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">set
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="va">script_path</span>, echo <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; &gt; here::i_am("scripts/script.R")</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/RtmpuaMjiB/file28bbd61dbe7</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpC0IZXW/file283a16927924</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; &gt; print("Hello, world!")</span></span>
 <span><span class="co">#&gt; [1] "Hello, world!"</span></span></code></pre></div>

@@ -81,8 +81,10 @@ report.[^1] This achieves the following:
 
 The first argument to
 [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) should be
-the path to the current file, relative to the project root. The
-`penguins.R` script uses:
+the path to the current file, relative to the project root. The path can
+also be split into several arguments as for
+[`here()`](https://here.r-lib.org/dev/reference/here.md), as in
+`here::i_am("prepare", "penguins.R")`. The `penguins.R` script uses:
 
 ``` r
 
@@ -234,11 +236,11 @@ withr::with_dir(tempdir(), {
   print(getwd())
   here::i_am("prepare/penguins.R")
 })
-#> [1] "/tmp/RtmpuaMjiB"
+#> [1] "/tmp/RtmpC0IZXW"
 #> Error:
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: prepare/penguins.R
-#> - Current working directory: /tmp/RtmpuaMjiB
+#> - Current working directory: /tmp/RtmpC0IZXW
 #> Please open the project associated with this file and try again.
 ```
 
@@ -338,7 +340,7 @@ to create universally unique identifiers:
 ``` r
 
 uuid::UUIDgenerate()
-#> [1] "55d81de1-5b93-441a-a0b5-ba9789c26fdd"
+#> [1] "7428a137-6107-4411-8ec1-144223cd59e3"
 ```
 
 Ensure that the `uuid` arguments are actually unique across your files!
@@ -373,7 +375,7 @@ writeLines(
   script_path
 )
 fs::dir_tree(temp_project_path)
-#> /tmp/RtmpuaMjiB/file28bbd61dbe7
+#> /tmp/RtmpC0IZXW/file283a16927924
 #> └── scripts
 #>     └── script.R
 writeLines(readLines(script_path))
@@ -413,7 +415,7 @@ setwd(temp_project_path)
 source(script_path, echo = TRUE)
 #> 
 #> > here::i_am("scripts/script.R")
-#> here() starts at /tmp/RtmpuaMjiB/file28bbd61dbe7
+#> here() starts at /tmp/RtmpC0IZXW/file283a16927924
 #> 
 #> > print("Hello, world!")
 #> [1] "Hello, world!"

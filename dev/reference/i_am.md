@@ -11,20 +11,24 @@ with a descriptive message.
 ## Usage
 
 ``` r
-i_am(path, ..., uuid = NULL)
+i_am(..., uuid = NULL)
 ```
 
 ## Arguments
 
-- path:
+- ...:
 
   `[character(1)]`  
   The path to the current script or report, relative to the project
-  root. Passing an absolute path raises an error.
-
-- ...:
-
-  Must be empty, reserved for future use.
+  root, as one or more unnamed components. The components are joined
+  with [`file.path()`](https://rdrr.io/r/base/file.path.html) and taken
+  as is, like the arguments to
+  [`here()`](https://here.r-lib.org/dev/reference/here.md):
+  `i_am("analysis", "report.Rmd")` and `i_am("analysis/report.Rmd")`
+  declare the same file. Passing an absolute path raises an error. A
+  single argument named `path` is still accepted, for compatibility with
+  calls written for earlier versions. Arguments must otherwise be
+  unnamed.
 
 - uuid:
 
@@ -60,6 +64,7 @@ save an existing script or report under a new name.
 ``` r
 if (FALSE) { # \dontrun{
 here::i_am("prepare/penguins.R")
+here::i_am("prepare", "penguins.R")
 here::i_am("analysis/report.Rmd", uuid = "f9e884084b84794d762a535f3facec85")
 } # }
 ```
