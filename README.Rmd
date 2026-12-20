@@ -50,7 +50,7 @@ rlang::local_interactive(FALSE)
 ```
 
 ```{r root-markers, include = FALSE}
-# Read the default markers before any chunk below can replace them, as a call to `i_am()` would.
+# Read the default markers before `i_am()` in "Usage" replaces them with its own.
 root_markers <- here:::format_root_criteria_items()
 ```
 
