@@ -3,7 +3,7 @@ test_that("dr_here() shows message", {
 })
 
 test_that("dr_here() returns its message invisibly", {
-  local_project()
+  local_project(root_matters = FALSE)
 
   for (show_reason in c(TRUE, FALSE)) {
     cnd <- NULL

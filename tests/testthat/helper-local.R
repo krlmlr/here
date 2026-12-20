@@ -1,5 +1,7 @@
 # Copies the demo project to a temporary directory, makes it the project root, and returns its path.
-local_project <- function(..., .env = parent.frame()) {
+# A test that does not look at the root that the lookup finds, for example because it calls `i_am()`,
+# passes `root_matters = FALSE`.
+local_project <- function(..., root_matters = TRUE, .env = parent.frame()) {
   skip_if_not_installed("withr")
 
   path <- tempfile()
@@ -10,28 +12,54 @@ local_project <- function(..., .env = parent.frame()) {
   demo_files <- dir(demo_path, full.names = TRUE)
   file.copy(demo_files, path, recursive = TRUE)
 
-  local_here(path, .env = .env)
+  local_here(path, root_matters = root_matters, .env = .env)
 
   path
 }
 
 # Determines the project root from `path`, as at load time, and restores the previous one at the end of the test.
-# Skips the test if `path` is below the temporary directory, as the files of the fixtures are, and the root is not.
-# The root then comes from a marker above the temporary directory, which is not what a test with a fixture is about:
-# a `.here` file there wins over every fixture without one, any other marker over a fixture without a marker.
-# With the temporary directory itself as `path`, a test moves the root away from a project and does not look at the result.
-local_here <- function(path, ..., .env = parent.frame()) {
+# With `root_matters = TRUE`, it skips the test if the environment has decided the root, see below.
+local_here <- function(path, ..., root_matters = TRUE, .env = parent.frame()) {
   old_root <- .root_env$root
   do_refresh_here(path)
   withr::defer(.root_env$root <- old_root, envir = .env)
 
-  tmp <- paste0(normalizePath(tempdir(), winslash = "/"), "/")
-  path <- normalizePath(path, winslash = "/")
-  if (startsWith(path, tmp) && !startsWith(here(), tmp)) {
-    skip(paste0("A root marker above the temporary directory decides, the project root is ", here()))
+  if (root_matters) {
+    skip_if_marker_above_fixtures(path)
   }
 
   invisible()
+}
+
+# Skips the test if a marker in the temporary directory or above it has decided the root for `path`.
+# A `.here` file there wins over every fixture without one, any other marker over a fixture without a marker.
+# This applies to a `path` below the temporary directory, where the fixtures are.
+# With the temporary directory itself as `path`, a test moves the root away and does not look at the result.
+#
+# The condition must depend on the environment only: the root is the temporary directory or one of its parents,
+# and that directory really contains a marker.
+# It must never look at where the root is relative to the fixture.
+# A root that is elsewhere, or in a parent without a marker, is a failure of the code under test,
+# and the test must run and fail.
+skip_if_marker_above_fixtures <- function(path) {
+  normalize <- function(x) sub("/+$", "", normalizePath(x, winslash = "/"))
+  is_below <- function(x, dir) startsWith(x, paste0(dir, "/"))
+
+  tmp <- normalize(tempdir())
+  root <- normalize(here())
+  if (!is_below(normalize(path), tmp) || !(root == tmp || is_below(tmp, root))) {
+    return(invisible())
+  }
+
+  # Asked from rprojroot, not from the code under test
+  has_marker <- function(testfun) {
+    isTRUE(suppressWarnings(tryCatch(testfun(here()), error = function(e) FALSE)))
+  }
+  if (!any(vapply(c(is_here$testfun, .root_env$root$crit$testfun), has_marker, logical(1)))) {
+    return(invisible())
+  }
+
+  skip(paste0("A root marker in the temporary directory or above it decides, the project root is ", here()))
 }
 
 # Creates a temporary directory with the given files and directories below it, and returns its normalized path.

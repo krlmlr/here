@@ -15,7 +15,6 @@ test_that("i_am() sets the project root", {
 })
 
 test_that("i_am() fails with useful message", {
-  local_project()
   # To reset later on
   local_here(here())
   withr::local_dir(tempdir())
@@ -26,7 +25,7 @@ test_that("i_am() fails with useful message", {
 })
 
 test_that("i_am() accepts the path as several components", {
-  root <- local_project()
+  root <- local_project(root_matters = FALSE)
   withr::local_dir(root)
 
   expect_message(here::i_am("prepare/penguins.R"), "starts at")
@@ -58,7 +57,7 @@ test_that("i_am() accepts the path as several components", {
 })
 
 test_that("i_am() accepts `path` by name", {
-  root <- local_project()
+  root <- local_project(root_matters = FALSE)
   withr::local_dir(root)
 
   expect_message(here::i_am("prepare/penguins.R"), "starts at")
@@ -103,7 +102,7 @@ test_that("i_am() accepts `path` by name", {
 })
 
 test_that("i_am() accepts an abbreviation of `path`", {
-  root <- local_project()
+  root <- local_project(root_matters = FALSE)
   withr::local_dir(root)
 
   expect_message(here::i_am("prepare/penguins.R"), "starts at")

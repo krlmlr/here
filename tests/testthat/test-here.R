@@ -86,8 +86,8 @@ test_that("a `.here` file takes precedence over a nearer Git repository", {
 test_that("a `.here` file decides if the criterion finds no marker at all", {
   old_root <- .root_env$root
   withr::defer(.root_env$root <- old_root)
-  # As after `i_am()`, the criterion does not list the `.here` file
-  set_root_crit(is_quarto_project)
+  # As after `i_am()`, the criterion does not list the `.here` file, and no directory has its marker
+  set_root_crit(has_file("a-marker-that-no-directory-has"))
 
   root <- local_tree(c(".here", "project/"))
   local_here(file.path(root, "project"))
