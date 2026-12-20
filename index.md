@@ -60,6 +60,7 @@ Open your project, attach the package, and call `here()` to get this directory:
 
 ``` r
 library(here)
+#> here() starts at /home/here
 here()
 #> [1] "/home/here"
 ```
