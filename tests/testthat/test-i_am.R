@@ -214,7 +214,7 @@ test_that("i_am() overrides a `.here` file and drops its note", {
   expect_message(here::i_am("posts/first.qmd"), paste0("here() starts at ", root, "/website"), fixed = TRUE)
 
   expect_identical(here(), file.path(root, "website"))
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(

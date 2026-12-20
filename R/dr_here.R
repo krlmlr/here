@@ -51,7 +51,7 @@ format_reason <- function() {
 # that file decides in a new session, and the line would suggest otherwise.
 # The file name is quoted like in the reason given by `format_reason()`, which this line follows in `dr_here()`.
 format_overridden <- function() {
-  dir <- .root_env$root$overridden
+  dir <- .root_env$root$overridden_dir
   if (is.null(dir)) {
     return(NULL)
   }

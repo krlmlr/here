@@ -59,11 +59,11 @@ do_refresh_here <- function(path) {
     # The search is rprojroot's, which gives up after 100 levels.
     # The nearest marker is in the same directory or below it.
     # The directory of a marker below it is remembered for `dr_here()` and for the startup message.
-    overridden <- NULL
+    overridden_dir <- NULL
     if (!is.null(by_any_marker) && by_any_marker$dir != by_here_file$dir) {
-      overridden <- by_any_marker$dir
+      overridden_dir <- by_any_marker$dir
     }
-    set_fix_fun(by_here_file$f, i_am = FALSE, overridden = overridden)
+    set_fix_fun(by_here_file$f, i_am = FALSE, overridden_dir = overridden_dir)
   } else if (!is.null(by_any_marker)) {
     set_fix_fun(by_any_marker$f, i_am = FALSE)
   } else {
@@ -84,12 +84,12 @@ find_root_or_null <- function(criterion, path) {
   )
 }
 
-set_fix_fun <- function(f, i_am, overridden = NULL) {
+set_fix_fun <- function(f, i_am, overridden_dir = NULL) {
   force(f)
   force(i_am)
   .root_env$root$f <- f
   .root_env$root$wd <- getwd()
   .root_env$root$i_am <- i_am
   # The nearer directory that a `.here` file took precedence over, unset by `NULL`.
-  .root_env$root$overridden <- overridden
+  .root_env$root$overridden_dir <- overridden_dir
 }

@@ -40,7 +40,9 @@ format_root_criteria_items <- function(indent = 0, here_file = TRUE) {
   format <- format(.root_env$root$crit)[-1L]
   if (!here_file) {
     is_here_item <- format == paste0("- ", is_here$desc)
-    stopifnot("The root criterion must list the `.here` file exactly once." = sum(is_here_item) == 1L)
+    if (sum(is_here_item) != 1L) {
+      stop("The root criterion must list the `.here` file exactly once.")
+    }
     format <- format[!is_here_item]
   }
   format <- gsub("'([^']+)'", "`\\1`", format)

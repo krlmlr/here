@@ -228,7 +228,7 @@ test_that("the nearest marker wins without a `.here` file", {
   local_here(file.path(root, "website", "posts"))
 
   expect_identical(here(), file.path(root, "website"))
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(
@@ -246,7 +246,7 @@ test_that("a `.here` file next to another marker gives no note", {
   local_here(file.path(root, "project", "R"))
 
   expect_identical(here(), file.path(root, "project"))
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(
@@ -264,7 +264,7 @@ test_that("the nearer of two `.here` files wins", {
   # Without a nearer marker
   local_here(file.path(root, "inner"))
   expect_identical(here(), file.path(root, "inner"))
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
 
   # With a nearer marker
   local_here(file.path(root, "inner", "website"))
@@ -287,7 +287,7 @@ test_that("a `.here` file below the start path is not used", {
   local_here(file.path(root, "project"))
 
   expect_identical(here(), root)
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(
@@ -304,7 +304,7 @@ test_that("the start path is the root without a marker", {
   local_here(file.path(root, "project"))
 
   expect_identical(here(), file.path(root, "project"))
-  expect_null(.root_env$root$overridden)
+  expect_null(.root_env$root$overridden_dir)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(
