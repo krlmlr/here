@@ -136,6 +136,8 @@ With `here()`, the path will always be relative to the top-level project directo
 here("data/penguins.csv")
 ```
 
+Like `file.path()` and unlike `fs::path()`, `here()` takes the components as is, so an empty string such as in `here("data", "", "penguins.csv")` yields a doubled separator.
+
 As seen above, `here()` returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
 This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
 
