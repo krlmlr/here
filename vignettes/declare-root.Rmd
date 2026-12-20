@@ -242,7 +242,7 @@ library(here)
 dr_here()
 ```
 
-The file also decides when a directory nearer to the working directory has another marker.
+The file decides even when a directory nearer to the working directory has another marker.
 A new session that starts in `survey/report/` passes over `_quarto.yml`, and the message says so:
 
 ```{r include = FALSE, error = FALSE}
@@ -254,7 +254,7 @@ library(here)
 ```
 
 `dr_here()` shows the same line.
-Without a `.here` file in the working directory or above, the nearest of the other markers decides, here `_quarto.yml`.
+Without a `.here` file in the working directory or above, the nearest of the other markers decides, which is `_quarto.yml` in this example.
 See `vignette("nested-projects")` for more on a project that lives inside another one.
 
 See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
@@ -267,7 +267,7 @@ An interactive session that is expensive to restart has a way out.
 Change the working directory to the project, create a `.here` file in that very directory unless it has one, and call `here::i_am(".here")`.
 The call looks for that file alone and takes the nearest one in the working directory or above, as a new session that starts there does.
 Other markers in the directory do not count: without a `.here` file there, the call takes one from further up, or fails.
-`i_am()` cannot check that its path is that of the running script, and accepts any file that identifies the project, see `?here::i_am`.
+`here::i_am()` cannot check that its path is that of the running script, and accepts any file that identifies the project, see `?here::i_am`.
 The session below started in the other project, and the work then moved to a new directory:
 
 ```{r include = FALSE, error = FALSE}

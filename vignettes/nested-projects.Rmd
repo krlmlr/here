@@ -116,7 +116,7 @@ fs::dir_tree(dashboard_path, all = TRUE)
 ```
 
 here looks at the working directory and above, never below.
-A session that starts in `dashboard/` has its project root there, and the path to the data misses `app/`:
+A session that starts in `dashboard/` has its project root there, and the path to the data lacks `app/`:
 
 ```{r include = FALSE, error = FALSE}
 new_session(dashboard_path)
