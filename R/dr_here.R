@@ -50,7 +50,7 @@ format_reason <- function() {
 # It also returns `NULL` if the nearer directory has a `.here` file of its own by now:
 # that file decides in a new session, and the line would suggest otherwise.
 # The file name is quoted like in the reason given by `format_reason()`, which this line follows in `dr_here()`.
-# With `hint = TRUE`, a second line says how to make the nearer directory the root.
+# With `hint = TRUE`, a second line says how to make the nearer directory the root, worded like the hint in `format_reason()`.
 format_overridden <- function(hint = FALSE) {
   dir <- .root_env$root$overridden_dir
   if (is.null(dir)) {
@@ -71,8 +71,8 @@ format_overridden <- function(hint = FALSE) {
     "\n- The '.here' file in this directory takes precedence over ", dir, ", which ", desc,
     if (hint) {
       paste0(
-        "\n! To use that directory as the project root, create a '.here' file in it and restart R, ",
-        "or call `here::i_am()` in your scripts and reports"
+        "\n! To use that directory as the project root, call `here::i_am()` in your scripts and reports, ",
+        "or use `set_here()` to create a `.here` file in it"
       )
     }
   )
