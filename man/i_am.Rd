@@ -42,6 +42,14 @@ The \code{i_am()} function offers a stronger way to define the project root:
 it will ensure that the project root actually contains a file in that location,
 optionally checking for file contents that uniquely identify the file via the \code{uuid} argument.
 
+\code{i_am()} has no means of determining whether the path it is given is that of the file that is running.
+It looks for a file with this relative path,
+in the working directory and then in each parent directory in turn,
+and takes the first directory where it finds one as the project root.
+With \code{uuid}, only a file that contains this string in its first 100 lines counts.
+Any file that identifies the project can therefore be named:
+\code{here::i_am(".here")} declares the directory of the nearest \code{.here} file, see \code{vignette("declare-root")}.
+
 This function will fail if the script or report is moved within the project.
 Update the \code{i_am()} call to reflect the new location.
 If you use the \code{uuid} argument for extra safety, be sure to change it

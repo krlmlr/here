@@ -14,6 +14,14 @@
 #' it will ensure that the project root actually contains a file in that location,
 #' optionally checking for file contents that uniquely identify the file via the `uuid` argument.
 #'
+#' `i_am()` has no means of determining whether the path it is given is that of the file that is running.
+#' It looks for a file with this relative path,
+#' in the working directory and then in each parent directory in turn,
+#' and takes the first directory where it finds one as the project root.
+#' With `uuid`, only a file that contains this string in its first 100 lines counts.
+#' Any file that identifies the project can therefore be named:
+#' `here::i_am(".here")` declares the directory of the nearest `.here` file, see `vignette("declare-root")`.
+#'
 #' This function will fail if the script or report is moved within the project.
 #' Update the `i_am()` call to reflect the new location.
 #' If you use the `uuid` argument for extra safety, be sure to change it
