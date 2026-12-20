@@ -19,10 +19,15 @@
 #' If you use the `uuid` argument for extra safety, be sure to change it
 #' when you save an existing script or report under a new name.
 #'
-#' @param path `[character(1)]`\cr
-#'   The path to the current script or report, relative to the project root.
+#' @param ... `[character(1)]`\cr
+#'   The path to the current script or report, relative to the project root,
+#'   as one or more unnamed components.
+#'   The components are joined with [file.path()] and taken as is, like the arguments to [here()]:
+#'   `i_am("analysis", "report.Rmd")` and `i_am("analysis/report.Rmd")` declare the same file.
 #'   Passing an absolute path raises an error.
-#' @param ... Must be empty, reserved for future use.
+#'   A single argument named `path` is still accepted,
+#'   for compatibility with calls written for earlier versions.
+#'   Any other named argument raises an error.
 #' @param uuid `[character(1)]`\cr
 #'   `r lifecycle::badge("experimental")`
 #'
@@ -34,10 +39,11 @@
 #' @examples
 #' \dontrun{
 #' here::i_am("prepare/penguins.R")
+#' here::i_am("prepare", "penguins.R")
 #' here::i_am("analysis/report.Rmd", uuid = "f9e884084b84794d762a535f3facec85")
 #' }
-i_am <- function(path, ..., uuid = NULL) {
-  stopifnot(length(list(...)) == 0)
+i_am <- function(..., uuid = NULL) {
+  path <- i_am_path(list(...))
 
   criterion <- has_file(path, contents = uuid, n = 100, fixed = TRUE)
   tryCatch(
@@ -60,6 +66,63 @@ i_am <- function(path, ..., uuid = NULL) {
   set_fix_fun(root_fun, i_am = TRUE)
   dr_here(show_reason = FALSE)
   invisible()
+}
+
+i_am_path <- function(args) {
+  if (length(args) == 0) {
+    stop(
+      "The path to the current script or report is missing, ",
+      "pass it as one or more unnamed arguments.",
+      call. = FALSE
+    )
+  }
+
+  arg_names <- names(args)
+  if (is.null(arg_names)) {
+    arg_names <- rep("", length(args))
+  }
+
+  # Calls written for the signature `i_am(path, ..., uuid = NULL)` may name the path.
+  # R's partial matching accepted abbreviations of the name too.
+  is_path <- arg_names %in% c("p", "pa", "pat", "path")
+
+  other <- arg_names[arg_names != "" & !is_path]
+  if (length(other) > 0) {
+    stop(
+      "Arguments in `...` are path components and must not be named, got ",
+      paste0("`", other, "`", collapse = ", "),
+      ".",
+      call. = FALSE
+    )
+  }
+
+  if (!any(is_path)) {
+    for (i in seq_along(args)) {
+      check_path_component(args[[i]], paste0("Path component ", i, " in `...`"))
+    }
+    return(do.call(file.path, unname(args)))
+  }
+
+  if (sum(is_path) > 1) {
+    stop(
+      "The path must be passed as `path` only once, got ",
+      paste0("`", arg_names[is_path], "`", collapse = ", "),
+      ".",
+      call. = FALSE
+    )
+  }
+  if (length(args) > 1) {
+    stop("The path must be passed either as unnamed arguments or as `path`, not both.", call. = FALSE)
+  }
+
+  check_path_component(args[[1]], "`path`")
+  args[[1]]
+}
+
+check_path_component <- function(x, what) {
+  if (!is.character(x) || length(x) != 1 || is.na(x)) {
+    stop(what, " must be a character vector of length one and not `NA`.", call. = FALSE)
+  }
 }
 
 mockable_getwd <- function() {
