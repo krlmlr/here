@@ -7,9 +7,9 @@
 #' If the current working directory is outside of the project where the script or report is intended to run,
 #' it will fail with a descriptive message.
 #'
-#' Relying on the project root determined with a project file,
-#' the default for versions prior to 1.0.0,
-#' only weakly protects against running a script from an arbitrary directory outside the intended project.
+#' Without this call, `here()` uses the project root
+#' that was found from the working directory when the package was loaded,
+#' and gives no error when the script runs from outside its project.
 #' The `i_am()` function offers a stronger way to define the project root:
 #' it will ensure that the project root actually contains a file in that location,
 #' optionally checking for file contents that uniquely identify the file via the `uuid` argument.
