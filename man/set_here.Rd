@@ -26,8 +26,9 @@ When the package is loaded, here searches for a marker
 and takes the directory that holds it as the project root.
 The search starts in the working directory, walks up and stops at the first directory with a marker:
 a \code{.here} file further up than an \code{.Rproj} file, a \code{.git} directory or another marker is not used.
-The search runs only once.
-Start a new R session in the project for a new \code{.here} file to take effect.
+The search runs only once, and \code{set_here()} does not change the project root of the running session.
+To use the file, start a new R session in its directory,
+or call \code{here::i_am(".here")} as the message of \code{set_here()} describes.
 
 Call \code{\link[=i_am]{i_am()}} at the top of a script or report to declare the root there instead,
 whatever the markers say.

@@ -8,8 +8,9 @@
 #' and takes the directory that holds it as the project root.
 #' The search starts in the working directory, walks up and stops at the first directory with a marker:
 #' a `.here` file further up than an `.Rproj` file, a `.git` directory or another marker is not used.
-#' The search runs only once.
-#' Start a new R session in the project for a new `.here` file to take effect.
+#' The search runs only once, and `set_here()` does not change the project root of the running session.
+#' To use the file, start a new R session in its directory,
+#' or call `here::i_am(".here")` as the message of `set_here()` describes.
 #'
 #' Call [i_am()] at the top of a script or report to declare the root there instead,
 #' whatever the markers say.
@@ -45,19 +46,36 @@ set_here <- function(path = ".", verbose = TRUE) {
 
   if (file.exists(file_path)) {
     if (verbose) {
-      message("File .here already exists in ", path)
+      message("File .here already exists in ", path, ". ", set_here_hint(path))
     }
   } else {
     writeLines(character(), file_path)
     if (verbose) {
-      message(
-        "Created file .here in ", path, " . ",
-        "Please start a new R session in the new project directory."
-      )
+      message("Created file .here in ", path, ". ", set_here_hint(path))
     }
   }
 
   invisible(file_path)
+}
+
+set_here_hint <- function(path) {
+  # `here::i_am(".here")` finds the nearest `.here` file at or above the working directory.
+  nearest <- tryCatch(find_root(is_here), error = function(e) NULL)
+
+  if (!is.null(nearest) && identical(normalize_dir(nearest), normalize_dir(path))) {
+    "To use it in this session, call `here::i_am(\".here\")`."
+  } else {
+    paste0(
+      "To use it, start a new R session in that directory, ",
+      "or call `setwd(", encodeString(normalize_dir(path), quote = "\""), ")` ",
+      "and then `here::i_am(\".here\")` in this session."
+    )
+  }
+}
+
+# The same form on both sides of the comparison: symbolic links resolved, forward slashes on Windows.
+normalize_dir <- function(path) {
+  normalizePath(path, winslash = "/", mustWork = FALSE)
 }
 
 is_here <- has_file(".here")
