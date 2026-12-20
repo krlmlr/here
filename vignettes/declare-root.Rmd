@@ -1,0 +1,248 @@
+---
+title: "Declaring the project root"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Declaring the project root}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
+)
+
+project_path <- system.file("demo-project", package = "here")
+
+# A second project, for the sessions that are open in the wrong place.
+other_path <- file.path(tempfile(), "other-project")
+dir.create(other_path, recursive = TRUE)
+writeLines("Version: 1.0", file.path(other_path, "other-project.Rproj"))
+
+# here finds the project root when it is loaded.
+# Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
+new_session <- function(path) {
+  if (isNamespaceLoaded("here")) {
+    unloadNamespace("here")
+  }
+  knitr::opts_knit$set(root.dir = path)
+}
+```
+
+`here()` finds the project root from the working directory, once, when the package is loaded.
+This is all that most projects need, see `vignette("here")`.
+It goes wrong without notice when a script runs in a session that did not start in its project.
+This article shows two ways to declare the project root: a call to `here::i_am()` in each script or report, or a `.here` file per project.
+
+## A script that runs outside its project
+
+This article uses the demo project from `vignette("here")`:
+
+```{r echo = FALSE}
+fs::dir_tree(project_path)
+```
+
+A careful colleague opens `demo-project.Rproj` first, and then runs `prepare/penguins.R`.
+Another colleague double-clicks `penguins.R` in the file manager.
+The file opens in whatever project or directory happens to be active, in this example another project:
+
+```{r include = FALSE}
+new_session(other_path)
+```
+
+```{r}
+getwd()
+library(here)
+here("data", "penguins.csv")
+```
+
+There is no error and no warning.
+The path points into the other project.
+A script that uses it fails later, or it reads or overwrites a file of the same name that belongs to the other project.
+
+## Declare the location of a script with `i_am()`
+
+`here::i_am()` takes the path to the current script or report, relative to the project root.
+Called at the top of the script, it turns the situation above into an early and clear error:
+
+```{r error = TRUE}
+here::i_am("prepare/penguins.R")
+```
+
+In a session that starts in the demo project, the same call succeeds and shows the project root:
+
+```{r include = FALSE}
+new_session(project_path)
+```
+
+```{r}
+here::i_am("prepare/penguins.R")
+library(here)
+here("data", "penguins.csv")
+```
+
+`i_am()` looks for `prepare/penguins.R` in the working directory and then in each of its parent directories in turn.
+The first directory that contains this file becomes the project root.
+The markers that here looks for otherwise play no role, and `library(here)` shows no message of its own after `i_am()`.
+`dr_here()` gives the file as the reason:
+
+```{r}
+dr_here()
+```
+
+Add the call at the top of each script, and in the first chunk of each report.
+The path can be given in one piece or as several components, as for `here()`:
+
+```{r}
+here::i_am("prepare", "penguins.R")
+```
+
+### When the file moves
+
+The call states where the file lives, so it must change when the file is renamed or moved within the project.
+Until then, `i_am()` fails with the error shown above.
+
+### The same path in two projects
+
+`i_am()` accepts any project that has a file at the given path.
+Suppose that the other project has a `prepare/penguins.R` file of its own:
+
+```{r}
+dir.create(file.path(other_path, "prepare"))
+writeLines('here::i_am("prepare/penguins.R")', file.path(other_path, "prepare", "penguins.R"))
+```
+
+In a session that starts in the other project, the call from the demo project succeeds, with the wrong project root:
+
+```{r include = FALSE}
+new_session(other_path)
+```
+
+```{r}
+here::i_am("prepare/penguins.R")
+```
+
+The `uuid` argument closes this gap.
+With it, `i_am()` also requires that the first 100 lines of the file contain the given string.
+The string is part of the call, so a file that calls `i_am()` in its first 100 lines contains it.
+This is the first line of `prepare/penguins.R` in the demo project:
+
+```{r echo = FALSE, comment = ""}
+writeLines(readLines(file.path(project_path, "prepare", "penguins.R"), n = 1))
+```
+
+The file in the other project does not contain this string, and the call fails:
+
+```{r error = TRUE}
+here::i_am("prepare/penguins.R", uuid = "115147ca-fedd-42ca-8650-2cb3dad0aebc")
+```
+
+Use `uuid::UUIDgenerate()` to create a universally unique identifier:
+
+```{r}
+uuid::UUIDgenerate()
+```
+
+Each file needs an identifier of its own: create a new one when you save a script or report under a new name.
+The `uuid` argument is experimental, see `?here::i_am`.
+
+### Change the project root
+
+Each call to `i_am()` sets the project root again.
+This is the only way to change the project root in a running session.
+
+It is advisable to [start a fresh R session](https://rstats.wtf/source-and-blank-slates) as often as possible,
+especially before focusing on another project.
+There still may be legitimate cases when it is desirable to reset the project root.
+
+To start, let's create a temporary project for demonstration:
+
+```{r}
+temp_project_path <- tempfile()
+dir.create(temp_project_path)
+scripts_path <- file.path(temp_project_path, "scripts")
+dir.create(scripts_path)
+script_path <- file.path(scripts_path, "script.R")
+writeLines(
+  c(
+    'here::i_am("scripts/script.R")',
+    'print("Hello, world!")'
+  ),
+  script_path
+)
+fs::dir_tree(temp_project_path)
+writeLines(readLines(script_path))
+```
+
+The `script.R` file contains a call to `here::i_am()` to declare its location.
+Running it from the current working directory will fail:
+
+```{r error = TRUE}
+source(script_path, echo = TRUE)
+```
+
+To reset the project root mid-session, change the working directory with `setwd()`.
+Now, the subsequent call to `here::i_am()` from within `script.R` works:
+
+```{r eval = FALSE}
+setwd(temp_project_path)
+```
+
+```{r include = FALSE}
+knitr::opts_knit$set(root.dir = temp_project_path)
+```
+
+```{r}
+source(script_path, echo = TRUE)
+```
+
+To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
+Use this approach only as a last resort.
+
+## Mark the project with a `.here` file
+
+A `.here` file declares the project root once for the whole project, without a call in each script.
+It is the first of the markers that are listed in `vignette("here")`.
+`set_here()` creates the file, by default in the working directory.
+The example creates a project with a `.here` file and a Quarto project in a subdirectory:
+
+```{r}
+survey_path <- file.path(tempfile(), "survey")
+dir.create(file.path(survey_path, "report"), recursive = TRUE)
+writeLines(character(), file.path(survey_path, "report", "_quarto.yml"))
+here::set_here(survey_path)
+fs::dir_tree(survey_path, all = TRUE)
+```
+
+A new session that starts in `survey/` finds the file:
+
+```{r include = FALSE}
+new_session(survey_path)
+```
+
+```{r}
+library(here)
+dr_here()
+```
+
+The nearest marker wins, so a `.here` file is not used when a directory nearer to the working directory has another marker.
+A new session that starts in `survey/report/` stops at `_quarto.yml`:
+
+```{r include = FALSE}
+new_session(file.path(survey_path, "report"))
+```
+
+```{r}
+library(here)
+```
+
+`here::i_am(".here")` looks for that file alone.
+It finds the nearest `.here` file in the working directory or above, whatever other markers are nearer:
+
+```{r}
+here::i_am(".here")
+```
+
+See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.

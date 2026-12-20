@@ -63,6 +63,8 @@ The here package circumvents this issue by always referring to the project root:
 here::i_am("analysis/report.Rmd")
 ```
 
+The call to `here::i_am()` declares the location of the report within the project, see `vignette("declare-root")`.
+
 All files accessed by `report.Rmd` should be referred to using `here()`:
 
 ```{r}
