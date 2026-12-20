@@ -208,10 +208,9 @@ knitr::opts_knit$set(root.dir = temp_project_path)
 source(script_path, echo = TRUE)
 ```
 
-Without a script that calls `i_am()`, an interactive session can use a `.here` file in the same way, see [below](#a-session-that-is-expensive-to-restart).
-
 To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
 Use this approach only as a last resort.
+[A session that is expensive to restart](#a-session-that-is-expensive-to-restart) shows the same for an interactive session that runs no such script.
 
 ## Mark the project with a `.here` file
 
@@ -264,7 +263,8 @@ See the rprojroot package for criteria of your own, with an introduction in `vig
 When a running session has the wrong project root, start a new R session in the project.
 As said [above](#change-the-project-root), this is almost always the better choice.
 An interactive session that is expensive to restart has a way out.
-Change the working directory to the project, create a `.here` file there if it has none, and call `here::i_am(".here")`.
+Change the working directory to the project, create a `.here` file in that very directory unless it has one, and call `here::i_am(".here")`.
+Other markers in the directory do not count: without a `.here` file there, the call takes one from further up, or fails.
 The session below started in the other project, and the work then moved to a new directory:
 
 ```{r include = FALSE, error = FALSE}
