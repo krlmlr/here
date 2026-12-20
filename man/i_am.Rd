@@ -27,10 +27,10 @@ Use \code{\link[uuid:UUIDgenerate]{uuid::UUIDgenerate()}} to create a unique str
 This function is called for its side effects.
 }
 \description{
-Add a call to \code{here::i_am("<project-relative path>.<ext>")} at the top of your R script
-or in the first chunk of your rmarkdown document.
-This ensures that the project root is set up correctly:
-subsequent calls to \code{here()} will refer to the implied project root.
+A call to \code{here::i_am("<project-relative path>.<ext>")} at the top of your R script
+or in the first chunk of your rmarkdown document declares where this file lives in the project.
+The call is optional: \code{here()} finds a project root without it.
+With it, subsequent calls to \code{here()} will refer to the implied project root.
 If the current working directory is outside of the project where the script or report is intended to run,
 it will fail with a descriptive message.
 }

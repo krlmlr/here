@@ -84,6 +84,7 @@ here("data", "answers.csv")
 ```
 
 One `.here` file at the top of the repository changes this for all scripts and reports below it.
+Commit the file with the project, because a clone without it falls back to the nearer marker.
 `set_here()` creates the file in the directory that it is given, and `study_path` holds the path of the repository shown above:
 
 ```{r}
@@ -101,11 +102,22 @@ library(here)
 here("data", "answers.csv")
 ```
 
-Without such a file, a call to `here::i_am()` at the top of each script or report does the same, with the path as seen from the repository:
+`here::here()` gives the same paths and shows no such message when the package is used without attaching it.
+
+Without a `.here` file, a call to `here::i_am()` at the top of each script or report does the same, with the path as seen from the repository:
+
+```{r include = FALSE, error = FALSE}
+# The example that follows is for a repository without a `.here` file.
+unlink(file.path(study_path, ".here"))
+new_session(file.path(study_path, "site"))
+```
 
 ```{r}
 here::i_am("site/index.qmd")
 ```
+
+A `.here` file further up that is not wanted loses against a `.here` file in the project itself, because the nearest one decides.
+A call to `here::i_am()` in each script or report is the alternative, because it overrides all markers.
 
 ## The root is below the directory where the session starts
 
@@ -128,7 +140,10 @@ here("data", "sales.csv")
 ```
 
 Shiny runs an app with the directory of the app as the working directory.
-A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root:
+A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root.
+This holds when the app is started with `shiny::runApp("app")`.
+Run in the console of a session in `dashboard/`, the call fails and the project root stays as it is.
+See [below](#build-your-own-here) for that case.
 
 ```{r include = FALSE, error = FALSE}
 # The same session: Shiny changes the working directory, and here stays loaded.
@@ -171,10 +186,17 @@ my_here("app", "data", "sales.csv")
 ```
 
 `rprojroot::is_r_package` and the other criteria in `?rprojroot::criteria` work in the same way.
-The `find_file()` function of a criterion finds the root anew on each call, from the working directory at that time:
+The `find_file()` function of a criterion finds the root anew on each call, from the working directory at that time.
+After the working directory has changed to the other repository, `find_file()` follows, and `my_here()` keeps its root:
+
+```{r include = FALSE, error = FALSE}
+knitr::opts_knit$set(root.dir = file.path(study_path, "site"))
+```
 
 ```{r}
-rprojroot::is_git_root$find_file("app", "data", "sales.csv")
+getwd()
+rprojroot::is_git_root$find_file("data", "answers.csv")
+my_here("data", "answers.csv")
 ```
 
 A criterion can also look below the working directory, in subdirectories that are given by name.

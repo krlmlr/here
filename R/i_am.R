@@ -1,9 +1,9 @@
 #' Declare location of current script or report
 #'
-#' Add a call to `here::i_am("<project-relative path>.<ext>")` at the top of your R script
-#' or in the first chunk of your rmarkdown document.
-#' This ensures that the project root is set up correctly:
-#' subsequent calls to `here()` will refer to the implied project root.
+#' A call to `here::i_am("<project-relative path>.<ext>")` at the top of your R script
+#' or in the first chunk of your rmarkdown document declares where this file lives in the project.
+#' The call is optional: `here()` finds a project root without it.
+#' With it, subsequent calls to `here()` will refer to the implied project root.
 #' If the current working directory is outside of the project where the script or report is intended to run,
 #' it will fail with a descriptive message.
 #'

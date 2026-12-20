@@ -49,6 +49,8 @@ new_session <- function(path) {
 This is all that most projects need, see `vignette("here")`.
 It goes wrong without notice when a script runs in a session that did not start in its project.
 This article shows two ways to declare the project root: a call to `here::i_am()` in each script or report, or a `.here` file per project.
+The `.here` file marks the root for sessions that start in the project or below.
+Only `here::i_am()` protects a script that runs from elsewhere.
 
 ## A script that runs outside its project
 
@@ -117,7 +119,7 @@ here::i_am("prepare", "penguins.R")
 ### When the file moves
 
 The call states where the file lives, so it must change when the file is renamed or moved within the project.
-Until then, `i_am()` fails with the error shown above.
+Until then, `i_am()` fails with the error shown above, or finds another directory that happens to contain a file at the old relative path.
 
 ### The same path in two projects
 
@@ -129,7 +131,7 @@ dir.create(file.path(other_path, "prepare"))
 writeLines('here::i_am("prepare/penguins.R")', file.path(other_path, "prepare", "penguins.R"))
 ```
 
-In a session that starts in the other project, the call from the demo project succeeds, with the wrong project root:
+In a session that starts in the other project, the call `here::i_am("prepare/penguins.R")` from above succeeds, with the wrong project root:
 
 ```{r include = FALSE, error = FALSE}
 new_session(other_path)
