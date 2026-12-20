@@ -143,7 +143,7 @@ Shiny runs an app with the directory of the app as the working directory.
 A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root.
 This holds when the app is started with `shiny::runApp("app")`.
 Run in the console of a session in `dashboard/`, the call fails and the project root stays as it is.
-See [below](#build-your-own-here) for that case.
+For that case, see the criterion that also looks below the working directory, in the last example [below](#build-your-own-here).
 
 ```{r include = FALSE, error = FALSE}
 # The same session: Shiny changes the working directory, and here stays loaded.
