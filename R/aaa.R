@@ -33,7 +33,8 @@ format_root_section <- function() {
 }
 # nocov end
 
-# The help page describes the `.here` file apart from the other markers, and omits it from the list with `here_file = FALSE`.
+# The help page and the README describe the `.here` file apart from the other markers,
+# and omit it from the list with `here_file = FALSE`.
 # Its item is selected by its description, not by its position in the criterion that `.onLoad()` builds.
 format_root_criteria_items <- function(indent = 0, here_file = TRUE) {
   format <- format(.root_env$root$crit)[-1L]
