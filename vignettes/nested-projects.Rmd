@@ -84,10 +84,10 @@ here("data", "answers.csv")
 ```
 
 One `.here` file at the top of the repository changes this for all scripts and reports below it.
-`set_here()` creates the file, here in the parent of the working directory:
+`set_here()` creates the file in the directory that it is given, and `study_path` holds the path of the repository shown above:
 
 ```{r}
-here::set_here("..")
+here::set_here(study_path)
 ```
 
 A new session in `site/` starts at the repository, and the message names the marker that was passed over:
