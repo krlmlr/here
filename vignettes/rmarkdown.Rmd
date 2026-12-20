@@ -3,7 +3,7 @@ title: "Using here with rmarkdown"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Using here with rmarkdown}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{knitr::rmarkdown_notangle}
   %\VignetteEncoding{UTF-8}
 ---
 
