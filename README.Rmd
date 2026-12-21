@@ -111,21 +111,25 @@ Open your project, attach the package, and call `here()` to get this directory:
 
 ```{r, include = FALSE}
 # The `library(here)` call below is faked.
-# The README is rendered against the package loaded with `pkgload::load_all()`, and attaching again would need an installed copy.
+# It is the call a user types, but `pkgload::load_all()` has attached the package already, and then the call shows no startup message.
+# After `detach()`, the call would show the message, but it looks for an installed copy.
 # The stand-in runs the attach hook of the loaded package instead, which emits the startup message.
-library <- function(package) {
-  here:::.onAttach(dirname(getNamespaceInfo("here", "path")), "here")
+# It removes itself from the environment it is defined in the first time it is called, and hands any other call on to `base::library()`.
+library <- function(...) {
+  rm(library, envir = parent.env(environment()))
+  call <- sys.call()
+  call[[1]] <- quote(base::library)
+  if (identical(call, quote(base::library(here)))) {
+    here:::.onAttach(dirname(getNamespaceInfo("here", "path")), "here")
+  } else {
+    eval.parent(call)
+  }
 }
 ```
 
 ```{r}
 library(here)
 here()
-```
-
-```{r, include = FALSE}
-# Remove the stand-in, so that the chunks below call `library()` from base R again.
-rm(library)
 ```
 
 You can build a path relative to the top-level directory in order to read or write a file:
