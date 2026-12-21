@@ -1,45 +1,25 @@
 #' Add a marker file to a project
 #'
+#' `r lifecycle::badge("superseded")`
+#'
 #' `set_here()` creates an empty file named `.here`, by default in the current directory.
-#' This file is one of the markers by which here finds the project root.
-#' Use it to mark the root of a project explicitly.
+#' When here encounters such a file,
+#' it uses the directory that contains this file as root.
+#' This is useful if none of the default criteria apply.
+#' You need to restart the R session so that `here()` picks up the newly created file.
 #'
-#' When the package is loaded, here searches for a marker
-#' and takes the directory that holds it as the project root.
-#' The search starts in the working directory and walks up.
-#' The section "Project root" in [here()] says how the `.here` file is weighed against the other markers.
-#' The search runs only once, and `set_here()` does not change the project root of the running session.
-#' To use the file, start a new R session in its directory,
-#' or call `here::i_am(".here")` as the message of `set_here()` describes.
-#' The message says so if that directory is the project root of the running session already.
+#' @section Life cycle:
+#' `set_here()` should no longer be necessary
+#' if all scripts and reports in a project call [here::i_am()],
+#' which is now the recommended workflow for declaring the project root.
 #'
-#' Call [i_am()] at the top of a script or report to declare the root there instead,
-#' whatever the markers say.
-#' Call [dr_here()] to see which marker was used.
+#' @keywords internal
 #'
 #' @param path `[character(1)]`\cr
 #'   Directory where to create `.here` file, defaults to the current directory.
 #' @param verbose `[logical(1)]`\cr
 #'   Verbose output, defaults to `TRUE`.
-#' @return The absolute path of the `.here` file, a character scalar, invisibly.
 #' @export
-#' @examples
-#' # A temporary directory stands in for a project without a marker.
-#' project <- tempfile("project")
-#' dir.create(project)
-#'
-#' set_here(project)
-#' list.files(project, all.files = TRUE, no.. = TRUE)
-#'
-#' # An existing file is kept.
-#' set_here(project)
-#'
-#' unlink(project, recursive = TRUE)
-#'
-#' \dontrun{
-#' # In the root directory of your project:
-#' set_here()
-#' }
 set_here <- function(path = ".", verbose = TRUE) {
   path <- normalizePath(path)
   file_path <- file.path(path, ".here")
