@@ -60,9 +60,8 @@ This article uses the demo project from `vignette("here")`:
 fs::dir_tree(project_path)
 ```
 
-A careful colleague opens `demo-project.Rproj` first, and then runs `prepare/penguins.R`.
-Another colleague double-clicks `penguins.R` in the file manager.
-The file opens in whatever project or directory happens to be active, in this example another project:
+If you open `demo-project.Rproj` first, and then run `prepare/penguins.R`, the script runs as desired.
+However, double-clicking `penguins.R` in the file manager opens it in whatever project or directory happens to be active, in this example another project:
 
 ```{r include = FALSE, error = FALSE}
 new_session(other_path)
@@ -74,8 +73,7 @@ library(here)
 here("data", "penguins.csv")
 ```
 
-There is no error and no warning.
-The path points into the other project.
+The path points into the other project, without any error or warning.
 A script that uses it fails later, or it reads or overwrites a file of the same name that belongs to the other project.
 
 ## Declare the location of a script with `i_am()`
@@ -100,8 +98,8 @@ here("data", "penguins.csv")
 ```
 
 `i_am()` looks for `prepare/penguins.R` in the working directory and then in each of its parent directories in turn.
-The first directory that contains this file becomes the project root.
-The markers that here looks for otherwise play no role, a `.here` file included.
+The first directory that contains this file at this exact path becomes the project root.
+The markers that here looks for otherwise play no role.
 `library(here)` shows no message of its own after `i_am()`.
 `dr_here()` gives the file as the reason:
 
@@ -216,7 +214,6 @@ source(script_path, echo = TRUE)
 
 To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
 Use this approach only as a last resort.
-[Long-running sessions](#long-running-sessions) shows the same for an interactive session that runs no such script.
 
 ## Mark the project with a `.here` file
 

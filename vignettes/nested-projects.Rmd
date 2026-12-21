@@ -59,7 +59,8 @@ new_session <- function(path) {
 }
 ```
 
-A project can live inside another one: a Quarto site, an R package or an app in a subdirectory of a larger repository.
+In some projects, the R part lives side by side with other content.
+Think of a Quarto site, an R package or an app in a subdirectory of a larger repository.
 Then more than one directory has a marker, and here picks one of them by the rules in `vignette("here")`.
 This article shows how to make another directory the project root: one further up, or one below the directory where the session starts.
 
@@ -172,7 +173,8 @@ here("data", "sales.csv")
 ## Build your own `here()`
 
 here is deliberately small: `here()` has no arguments that change how the project root is found.
-The rprojroot package, which here is built on, is the tool for criteria of your own.
+The underlying rprojroot package offers the greatest flexibility.
+It contains a set of prebuilt _root criteria_ that separate the logic of detecting a project root from walking the directory tree.
 Each criterion makes a function that works like `here()`, with a root that is found once, when the function is created.
 This one starts at the Git repository, in a session that starts in `dashboard/app/`:
 
@@ -182,34 +184,23 @@ knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
 
 ```{r}
 my_here <- rprojroot::is_git_root$make_fix_file()
+formals(my_here)
 my_here("app", "data", "sales.csv")
 ```
 
 `rprojroot::is_r_package` and the other criteria in `?rprojroot::criteria` work in the same way.
-The `find_file()` function of a criterion finds the root anew on each call, from the working directory at that time.
-After the working directory has changed to the other repository, `find_file()` follows, and `my_here()` keeps its root:
 
-```{r include = FALSE, error = FALSE}
-knitr::opts_knit$set(root.dir = file.path(study_path, "site"))
-```
+The downside of this approach that the somewhat awkward `my_here <- ...` code needs to be copied into each file instead of `library(here)`.
+If you use a package to define frequently used functions, perhaps `my_here` can find a place there.
 
-```{r}
-getwd()
-rprojroot::is_git_root$find_file("data", "answers.csv")
-my_here("data", "answers.csv")
-```
+``` r
+# Define when loading the package
+#' @export
+my_here <- NULL
 
-A criterion can also look below the working directory, in subdirectories that are given by name.
-This one finds a directory named `app`, from `dashboard/`, from inside the app, and in a deployed copy of that name:
-
-```{r include = FALSE, error = FALSE}
-knitr::opts_knit$set(root.dir = dashboard_path)
-```
-
-```{r}
-getwd()
-is_app <- rprojroot::has_basename("app", subdir = "app")
-is_app$find_file("data", "sales.csv")
+.onLoad <- function(libname, pkgname) {
+  my_here <<- rprojroot::is_git_root$make_fix_file()
+}
 ```
 
 See `vignette("rprojroot", package = "rprojroot")` for an introduction.

@@ -17,7 +17,7 @@ knitr::opts_chunk$set(
 project_path <- system.file("demo-project", package = "here")
 ```
 
-The here package enables easy file referencing by using the top-level directory of a project to easily build file paths.
+The here package helps build file paths that start at the top-level directory of a project.
 This article demonstrates the case where the working directory is set to a subdirectory of the project root,
 for instance when rendering an R Markdown document that lives in a subdirectory.
 See `vignette("here")` for a more general introduction.

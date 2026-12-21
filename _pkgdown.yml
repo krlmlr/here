@@ -9,13 +9,13 @@ template:
       <script defer data-domain="here.r-lib.org,all.tidyverse.org" src="https://plausible.io/js/plausible.js"></script>
 
 reference:
+- title: Locate files
+  contents:
+  - here
 - title: Setup
   contents:
   - i_am
   - set_here
-- title: Locate files
-  contents:
-  - here
 - title: Diagnostics
   contents:
   - dr_here

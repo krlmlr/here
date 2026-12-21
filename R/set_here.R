@@ -6,8 +6,8 @@
 #'
 #' When the package is loaded, here searches for a marker
 #' and takes the directory that holds it as the project root.
-#' The search starts in the working directory and walks up.
-#' The section "Project root" in [here()] says how the `.here` file is weighed against the other markers.
+#' The search starts in the working directory and walks up, and a `.here` file takes precedence over other markers.
+#'
 #' The search runs only once, and `set_here()` does not change the project root of the running session.
 #' To use the file, start a new R session in its directory,
 #' or call `here::i_am(".here")` there.
@@ -25,13 +25,16 @@
 #' # A temporary directory stands in for a project without a marker.
 #' project <- tempfile("project")
 #' dir.create(project)
+#' old <- setwd(project)
 #'
-#' set_here(project)
-#' list.files(project, all.files = TRUE, no.. = TRUE)
+#' set_here()
+#' list.files(all.files = TRUE, no.. = TRUE)
 #'
 #' # An existing file is kept.
-#' set_here(project)
+#' set_here()
 #'
+#' # Cleanup
+#' setwd(old)
 #' unlink(project, recursive = TRUE)
 #'
 #' \dontrun{
