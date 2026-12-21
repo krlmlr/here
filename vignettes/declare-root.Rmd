@@ -216,7 +216,7 @@ source(script_path, echo = TRUE)
 
 To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
 Use this approach only as a last resort.
-[A session that is expensive to restart](#a-session-that-is-expensive-to-restart) shows the same for an interactive session that runs no such script.
+[Long-running sessions](#long-running-sessions) shows the same for an interactive session that runs no such script.
 
 ## Mark the project with a `.here` file
 

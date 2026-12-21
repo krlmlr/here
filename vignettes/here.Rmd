@@ -152,7 +152,7 @@ If neither the working directory nor any of its parents has a marker, the workin
 
 ### Pinned root
 
-here searches the project root once, when the package is loaded, and does not look for it again.
+here searches for the project root once, when the package is loaded, and does not look for it again.
 The package is loaded by its first use in the session: by `library(here)`, by a call such as `here::here()`, or by another package that uses it.
 Changing the working directory afterwards does not change the project root:
 
@@ -168,7 +168,7 @@ This may not always be feasible, in particular if the working directory is chang
 
 For the same reason, the project root stays the same if you move on to another project in the same session.
 [Start a fresh R session](https://rstats.wtf/source-and-blank-slates) for each project.
-See also [A session that is expensive to restart](declare-root.html#a-session-that-is-expensive-to-restart) in `vignette("declare-root")`.
+See also [Long-running sessions](declare-root.html#long-running-sessions) in `vignette("declare-root")`.
 
 ### Situation report
 
