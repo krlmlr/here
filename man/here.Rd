@@ -48,13 +48,10 @@ here("some/path/below/your/project/root.txt")
 }
 }
 \section{Project root}{
-The project root is established with a call to \verb{here::}\code{\link[=i_am]{i_am()}}.
-Although not recommended, it can be changed by calling \code{here::i_am()} again.
-
-In the absence of such a call (e.g. for a new project),
-starting with the current working directory during package load time,
-the directory hierarchy is walked upwards
-until a directory with at least one of the following conditions is found:
+The project root is determined once, when the package is loaded,
+starting from the working directory at that time.
+It is the nearest directory, the working directory or one of its parents,
+that satisfies at least one of the following conditions:
 \itemize{
 \item contains a file \code{.here}
 \item contains a file matching \verb{[.]Rproj$} with contents matching \verb{^Version: } in the first line
@@ -69,6 +66,16 @@ until a directory with at least one of the following conditions is found:
 \item contains a directory \code{.svn}
 }
 
-In either case, \code{here()} appends its arguments as path components
+The only exception is a \code{.here} file,
+which takes precedence over the other conditions wherever it is in that directory hierarchy.
+If no directory satisfies a condition, the working directory is the project root.
+
+A call to \verb{here::}\code{\link[=i_am]{i_am()}} in a script or report declares the project root instead,
+and takes precedence over all of the above.
+Although not recommended, the project root can be changed by calling \code{here::i_am()} again.
+
+\code{\link[=dr_here]{dr_here()}} shows the project root and the reason why it was chosen.
+
+In all cases, \code{here()} appends its arguments as path components
 to the root directory.
 }
