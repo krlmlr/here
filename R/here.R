@@ -50,18 +50,46 @@ set_root_crit <- function(criterion) {
 }
 
 do_refresh_here <- function(path) {
-  tryCatch(
-    set_fix_fun(.root_env$root$crit$make_fix_file(path = path), i_am = FALSE),
-    error = function(e) {
-      set_fix_fun(from_wd$make_fix_file(path = path), i_am = FALSE)
+  # Compute both candidates, then decide.
+  by_here_file <- find_root_or_null(is_here, path)
+  by_any_marker <- find_root_or_null(.root_env$root$crit, path)
+
+  if (!is.null(by_here_file)) {
+    # A `.here` file that the search finds takes precedence over the other markers, also over nearer ones.
+    # The search is rprojroot's, which gives up after 100 levels.
+    # The nearest marker is in the same directory or below it.
+    # The directory of a marker below it is remembered for `dr_here()` and for the startup message.
+    overridden_dir <- NULL
+    if (!is.null(by_any_marker) && by_any_marker$dir != by_here_file$dir) {
+      overridden_dir <- by_any_marker$dir
     }
+    set_fix_fun(by_here_file$f, i_am = FALSE, overridden_dir = overridden_dir)
+  } else if (!is.null(by_any_marker)) {
+    set_fix_fun(by_any_marker$f, i_am = FALSE)
+  } else {
+    set_fix_fun(from_wd$make_fix_file(path = path), i_am = FALSE)
+  }
+}
+
+# The nearest directory that satisfies `criterion`, starting at `path` and walking up, as a list:
+# the function that builds paths below it (`f`) and its path (`dir`).
+# Returns `NULL` if there is no such directory.
+find_root_or_null <- function(criterion, path) {
+  tryCatch(
+    {
+      f <- criterion$make_fix_file(path = path)
+      list(f = f, dir = f())
+    },
+    error = function(e) NULL
   )
 }
 
-set_fix_fun <- function(f, i_am) {
+set_fix_fun <- function(f, i_am, overridden_dir = NULL) {
   force(f)
   force(i_am)
   .root_env$root$f <- f
   .root_env$root$wd <- getwd()
   .root_env$root$i_am <- i_am
+  # The nearer directory that a `.here` file took precedence over, unset by `NULL`.
+  .root_env$root$overridden_dir <- overridden_dir
 }
