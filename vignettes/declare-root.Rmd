@@ -55,7 +55,7 @@ Only `here::i_am()` protects a script that runs from elsewhere.
 ## Mark the project with a `.here` file
 
 A `.here` file declares the project root once for the whole project, without a call in each script.
-It takes precedence over the other markers that are listed in `vignette("here")`.
+As of here 1.1.0, it takes precedence over the other markers that are listed in `vignette("here")`.
 `set_here()` creates the file, by default in the working directory.
 The example creates a project with a `.here` file and a Quarto project in a subdirectory:
 

@@ -88,7 +88,8 @@ library(here)
 here("data", "answers.csv")
 ```
 
-One `.here` file at the top of the repository changes this for all scripts and reports below it.
+As of here 1.1.0, one `.here` file at the top of the repository changes this for all scripts and reports below it.
+With an older version, the nearer marker still wins, and nothing reports the `.here` file further up.
 Commit the file with the project, because a clone without it falls back to the nearer marker.
 `set_here()` creates the file in the directory that it is given, and `study_path` holds the path of the repository shown above:
 
