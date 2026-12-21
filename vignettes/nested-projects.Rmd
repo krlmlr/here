@@ -201,12 +201,24 @@ If you use a package to define frequently used functions, perhaps `my_here` can 
 
 ``` r
 # Define when loading the package
+#' Paths relative to the Git repository
+#'
+#' @param ... Path components below the root.
 #' @export
 my_here <- NULL
 
 .onLoad <- function(libname, pkgname) {
-  my_here <<- rprojroot::is_git_root$make_fix_file()
+  my_here <<- tryCatch(
+    rprojroot::is_git_root$make_fix_file(),
+    error = function(e) rprojroot::from_wd$make_fix_file()
+  )
+}
+
+.onAttach <- function(libname, pkgname) {
+  packageStartupMessage("my_here() starts at ", my_here())
 }
 ```
+
+Outside a Git repository, `my_here()` falls back to the working directory, as `here()` does, so the package also installs and loads there.
 
 See `vignette("rprojroot", package = "rprojroot")` for an introduction.
