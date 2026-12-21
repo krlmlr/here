@@ -2,7 +2,7 @@
 #'
 #' A call to `here::i_am("<project-relative path>.<ext>")` at the top of your R script
 #' or in the first chunk of your rmarkdown document declares where this file lives in the project.
-#' The call is optional: `here()` often finds a project root without it.
+#' The call is optional: `here()` often finds the right project root without this call.
 #' With it, subsequent calls to `here()` will refer to the implied project root.
 #' If the current working directory is outside of the project where the script or report is intended to run,
 #' the call will fail with a descriptive message.
@@ -22,7 +22,7 @@
 #' Any file that identifies the project can therefore be named:
 #' `here::i_am(".here")` declares the directory of the nearest `.here` file, see `vignette("declare-root")`.
 #'
-#' After the script or report is renamed or moved within the project, this function fails.
+#' After the script or report is renamed or moved within the project, this function fails or gives the wrong root.
 #' Update the `i_am()` call to reflect the new location.
 #' If you use the `uuid` argument for extra safety, be sure to change it
 #' when you save an existing script or report under a new name.
