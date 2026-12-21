@@ -67,7 +67,7 @@ writeLines('print("Hello, world!")', file.path(folder_path, "scripts", "script.R
 fs::dir_tree(folder_path)
 ```
 
-When starting in the `scripts` directory, the here package will not find any project, and falls back to the working directory:
+When starting in the `scripts` directory, the here package does not find any project, and falls back to the working directory:
 
 ```{r include = FALSE, error = FALSE}
 new_session(file.path(folder_path, "scripts"))
@@ -80,7 +80,7 @@ library(here)
 Use `set_here()` to define the project root:
 
 ```{r}
-set_here(folder_path)
+here::set_here(folder_path)
 fs::dir_tree(folder_path, all = TRUE)
 ```
 
@@ -176,7 +176,8 @@ The check passes in every project that has a file at this path.
 ## Declare the location of a script with `i_am()`
 
 `here::i_am()` takes the path to the current script or report, relative to the project root.
-It makes a similar check, gives a clear error, and also sets the project root.
+Unlike the guard, which tests the root that here found when it was loaded,
+it looks for the file from the current working directory upward, and sets the project root.
 Called at the top of the script, it turns the situation above into an early and clear error:
 
 ```{r error = TRUE}
