@@ -13,21 +13,42 @@ Directory where to create \code{.here} file, defaults to the current directory.}
 \item{verbose}{\verb{[logical(1)]}\cr
 Verbose output, defaults to \code{TRUE}.}
 }
+\value{
+The absolute path of the \code{.here} file, a character scalar, invisibly.
+}
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#superseded}{\figure{lifecycle-superseded.svg}{options: alt='[Superseded]'}}}{\strong{[Superseded]}}
+\code{set_here()} creates an empty file named \code{.here}, by default in the current directory.
+This file is one of the markers by which here finds the project root.
+Use it to mark the root of a project explicitly.
 }
 \details{
-\code{set_here()} creates an empty file named \code{.here}, by default in the current directory.
-When here encounters such a file,
-it uses the directory that contains this file as root.
-This is useful if none of the default criteria apply.
-You need to restart the R session so that \code{here()} picks up the newly created file.
-}
-\section{Life cycle}{
+When the package is loaded, here searches for a marker
+and takes the directory that holds it as the project root.
+The search starts in the working directory and walks up.
+The section "Project root" in \code{\link[=here]{here()}} says how the \code{.here} file is weighed against the other markers.
+The search runs only once, and \code{set_here()} does not change the project root of the running session.
+To use the file, start a new R session in its directory,
+or call \code{here::i_am(".here")} there.
 
-\code{set_here()} should no longer be necessary
-if all scripts and reports in a project call \code{\link[=i_am]{i_am()}},
-which is now the recommended workflow for declaring the project root.
+Call \code{\link[=i_am]{i_am()}} at the top of a script or report to declare the root there instead,
+whatever the markers say.
+Call \code{\link[=dr_here]{dr_here()}} to see which marker was used.
 }
+\examples{
+# A temporary directory stands in for a project without a marker.
+project <- tempfile("project")
+dir.create(project)
 
-\keyword{internal}
+set_here(project)
+list.files(project, all.files = TRUE, no.. = TRUE)
+
+# An existing file is kept.
+set_here(project)
+
+unlink(project, recursive = TRUE)
+
+\dontrun{
+# In the root directory of your project:
+set_here()
+}
+}
