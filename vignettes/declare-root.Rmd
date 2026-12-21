@@ -160,7 +160,7 @@ here("data", "penguins.csv")
 The path points into the other project, without any error or warning.
 A script that uses it fails later, or it reads or overwrites a file of the same name that belongs to the other project.
 
-## Stop early with `file.exists()` {#file-exists}
+### Stop early with `file.exists()` {#file-exists}
 
 Even if you always work inside a project, your collaborators may not be aware.
 To give an early warning when this situation arises, use the following pattern in your scripts and reports:
@@ -172,6 +172,7 @@ if (!file.exists(here("prepare/penguins.R"))) {
 ```
 
 The check passes in every project that has a file at this path.
+The following section describes the built-in method to achieve this kind of control.
 
 ## Declare the location of a script with `i_am()`
 

@@ -66,8 +66,7 @@ that satisfies at least one of the following conditions:
 \item contains a directory \code{.svn}
 }
 
-The only exception is a \code{.here} file,
-which takes precedence over the other conditions wherever it is in that directory hierarchy.
+The \code{.here} file is special: the other conditions are ignored if a \code{.here} file exists.
 If no directory satisfies a condition, the working directory is the project root.
 
 A call to \verb{here::}\code{\link[=i_am]{i_am()}} in a script or report declares the project root instead,
@@ -75,7 +74,4 @@ and takes precedence over all of the above.
 Although not recommended, the project root can be changed by calling \code{here::i_am()} again.
 
 \code{\link[=dr_here]{dr_here()}} shows the project root and the reason why it was chosen.
-
-In all cases, \code{here()} appends its arguments as path components
-to the root directory.
 }
