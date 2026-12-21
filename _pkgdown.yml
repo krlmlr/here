@@ -20,6 +20,15 @@ reference:
   contents:
   - dr_here
 
+articles:
+- title: Reports
+  contents:
+  - rmarkdown
+- title: Project root
+  contents:
+  - declare-root
+  - nested-projects
+
 development:
   mode: auto
 
