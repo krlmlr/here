@@ -15,8 +15,8 @@ Each argument should be a string containing one or more path components separate
 \description{
 \code{here()} uses reasonable heuristics to find your project's files,
 based on the current working directory at the time when the package is loaded.
-Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}},
-it will always locate the files relative to your project root.
+Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}}
+to locate the files relative to your project root.
 }
 \details{
 The path components are taken as is.
@@ -28,7 +28,7 @@ Drop empty components before the call.
 On the result, \code{fs::path_tidy()} collapses repeated separators and drops a trailing one,
 and \code{fs::path_norm()} also resolves \code{..}.
 
-This package is intended for interactive use only.
+This package is intended for interactive use.
 Use \code{\link[rprojroot:has_file]{rprojroot::has_file()}} or the other functions in
 the \pkg{rprojroot} package for more control,
 or for package development.
