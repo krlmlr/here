@@ -148,7 +148,7 @@ The output of `library(here)` and `dr_here()` indicates when that happens.
 
 If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
 Use `set_here()` to mark the top of such a project,
-see [Mark the project with a `.here` file](declare-root.html#mark-the-project-with-a-.here-file) in `vignette("declare-root")`.
+see [Mark the project with a `.here` file](declare-root.html#here-file) in `vignette("declare-root")`.
 
 ### Pinned root
 

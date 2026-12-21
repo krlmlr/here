@@ -52,7 +52,7 @@ a `.here` file per project, or, for even more control, a call to `here::i_am()` 
 The `.here` file marks the root for sessions that start in the project or below.
 Only a check in the script itself, such as `here::i_am()`, protects a script that runs from elsewhere.
 
-## Mark the project with a `.here` file
+## Mark the project with a `.here` file {#here-file}
 
 A `.here` file declares the project root once for the whole project, without a call in each script.
 `set_here()` creates the file, by default in the working directory.
@@ -160,7 +160,7 @@ here("data", "penguins.csv")
 The path points into the other project, without any error or warning.
 A script that uses it fails later, or it reads or overwrites a file of the same name that belongs to the other project.
 
-## Stop early with `file.exists()`
+## Stop early with `file.exists()` {#file-exists}
 
 Even if you always work inside a project, your collaborators may not be aware.
 To give an early warning when this situation arises, use the following pattern in your scripts and reports:

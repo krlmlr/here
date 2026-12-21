@@ -22,9 +22,11 @@ reference:
 
 articles:
 - title: Reports
+  navbar: ~
   contents:
   - rmarkdown
 - title: Project root
+  navbar: ~
   contents:
   - declare-root
   - nested-projects
