@@ -157,7 +157,7 @@ as [Positron's documentation](https://positron.posit.co/migrate-rstudio-rproj.ht
 The working directory is then the right project root for a session that starts in the folder,
 and the wrong one for a session that starts in a subdirectory, such as a report that is rendered in its own directory.
 Use `set_here()` to mark the top of such a project,
-see [Mark the project with a `.here` file](declare-root.html#mark-the-project-with-a-.here-file) in `vignette("declare-root")`.
+see [Mark the project with a `.here` file](declare-root.html#here-file) in `vignette("declare-root")`.
 
 ### Pinned root
 

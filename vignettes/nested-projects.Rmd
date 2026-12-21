@@ -37,7 +37,7 @@ new_session <- function(path) {
   knitr::opts_knit$set(root.dir = path)
 }
 
-# The example repositories ship with the package, and the article works on copies.
+# The example projects ship with the package, and the article works on copies.
 # A package cannot contain hidden files, so each copy gets its `.git` directory here.
 # An empty directory of that name is enough to mark a Git repository.
 examples_path <- system.file("nested-projects", package = "here")
@@ -57,7 +57,7 @@ dir.create(file.path(dashboard_path, ".git"))
 # A copy of the app alone, as on a server.
 server_path <- file.path(tempfile(), "server")
 dir.create(server_path, recursive = TRUE)
-file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE)
+stopifnot(file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE))
 ```
 
 In some projects, the R part lives side by side with other content.
@@ -65,7 +65,7 @@ Think of a Quarto site, an R package or an app in a subdirectory of a larger rep
 Then more than one directory has a marker, and here picks one of them by the rules in `vignette("here")`.
 This article shows how to make another directory the project root: one further up, or one below the directory where the session starts.
 
-The examples are copies of the two repositories in `system.file("nested-projects", package = "here")`,
+The examples use copies of the two example projects in `system.file("nested-projects", package = "here")`,
 each with an added `.git` directory, because a package cannot contain hidden files.
 
 ## The root is above a nearer marker
@@ -89,7 +89,7 @@ here("data", "answers.csv")
 ```
 
 As of here 1.1.0, one `.here` file at the top of the repository changes this for all scripts and reports below it.
-With an older version, the nearer marker still wins, and nothing reports the `.here` file further up.
+With here 1.0.2, the nearer marker still wins, and nothing reports the `.here` file further up.
 Commit the file with the project, because a clone without it falls back to the nearer marker.
 `set_here()` creates the file in the directory that it is given, and `study_path` holds the path of the repository shown above:
 
@@ -219,6 +219,7 @@ my_here <- NULL
 }
 ```
 
-Outside a Git repository, `my_here()` falls back to the working directory, as `here()` does, so the package also installs and loads there.
+Outside a Git repository, `my_here()` falls back to the working directory, as `here()` does when it finds no marker,
+so the package also installs and loads there.
 
 See `vignette("rprojroot", package = "rprojroot")` for an introduction.
