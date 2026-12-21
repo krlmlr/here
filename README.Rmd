@@ -108,14 +108,21 @@ The here package creates paths relative to the top-level directory.
 Open your project, attach the package, and call `here()` to get this directory:
 
 ```{r, include = FALSE}
-# `pkgload::load_all()` attached the package in the setup chunk, and `library()` shows the startup message only when it attaches.
-# After `detach()`, `library(here)` attaches the loaded namespace again if the installed copy has the same version,
-# as it does with `devtools::build_readme()`, and replaces it with the installed copy otherwise.
-stopifnot(
-  "Install this version of here before rendering, as `devtools::build_readme()` does." =
-    packageVersion("here", lib.loc = .libPaths()) == getNamespaceVersion("here")
-)
-detach("package:here")
+# The `library(here)` call below is faked.
+# It is the call a user types, but `pkgload::load_all()` has attached the package already, and then the call shows no startup message.
+# After `detach()`, the call would show the message, but it looks for an installed copy.
+# The stand-in runs the attach hook of the loaded package instead, which emits the startup message.
+# It removes itself from the environment it is defined in the first time it is called, and hands any other call on to `base::library()`.
+library <- function(...) {
+  rm(library, envir = parent.env(environment()))
+  call <- sys.call()
+  call[[1]] <- quote(base::library)
+  if (identical(call, quote(base::library(here)))) {
+    here:::.onAttach(dirname(getNamespaceInfo("here", "path")), "here")
+  } else {
+    eval.parent(call)
+  }
+}
 ```
 
 ```{r}
