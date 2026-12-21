@@ -47,12 +47,58 @@ new_session <- function(path) {
 
 `here()` finds the project root from the working directory, once, when the package is loaded.
 This works for most projects, see `vignette("here")`.
-It goes wrong without notice when a script runs in a session that did not start in its project.
-This article shows two ways to declare the project root: a call to `here::i_am()` in each script or report, or a `.here` file per project.
+This article shows two ways to declare the project root:
+a `.here` file per project, or, for even more control, a call to `here::i_am()` in each script or report.
 The `.here` file marks the root for sessions that start in the project or below.
 Only `here::i_am()` protects a script that runs from elsewhere.
 
+## Mark the project with a `.here` file
+
+A `.here` file declares the project root once for the whole project, without a call in each script.
+It takes precedence over the other markers that are listed in `vignette("here")`.
+`set_here()` creates the file, by default in the working directory.
+The example creates a project with a `.here` file and a Quarto project in a subdirectory:
+
+```{r}
+survey_path <- file.path(tempfile(), "survey")
+dir.create(file.path(survey_path, "report"), recursive = TRUE)
+writeLines(character(), file.path(survey_path, "report", "_quarto.yml"))
+here::set_here(survey_path)
+fs::dir_tree(survey_path, all = TRUE)
+```
+
+A new session that starts in `survey/` finds the file:
+
+```{r include = FALSE, error = FALSE}
+new_session(survey_path)
+```
+
+```{r}
+library(here)
+dr_here()
+```
+
+The file decides even when a directory nearer to the working directory has another marker.
+A new session that starts in `survey/report/` passes over `_quarto.yml`, with an explicit message:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(survey_path, "report"))
+```
+
+```{r}
+library(here)
+```
+
+`dr_here()` shows the same line.
+Without a `.here` file in the working directory or above, the nearest of the other markers decides, which is `_quarto.yml` in this example.
+See `vignette("nested-projects")` for more on a project that lives inside another one.
+
+See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
+
 ## A script that runs outside its project
+
+A `.here` file does not help when a script runs in a session that did not start in its project.
+`here()` then goes wrong without notice.
 
 This article uses the demo project from `vignette("here")`:
 
@@ -214,49 +260,6 @@ source(script_path, echo = TRUE)
 
 To reiterate: a fresh session is almost always the better, cleaner, safer, and more robust solution.
 Use this approach only as a last resort.
-
-## Mark the project with a `.here` file
-
-A `.here` file declares the project root once for the whole project, without a call in each script.
-It takes precedence over the other markers that are listed in `vignette("here")`.
-`set_here()` creates the file, by default in the working directory.
-The example creates a project with a `.here` file and a Quarto project in a subdirectory:
-
-```{r}
-survey_path <- file.path(tempfile(), "survey")
-dir.create(file.path(survey_path, "report"), recursive = TRUE)
-writeLines(character(), file.path(survey_path, "report", "_quarto.yml"))
-here::set_here(survey_path)
-fs::dir_tree(survey_path, all = TRUE)
-```
-
-A new session that starts in `survey/` finds the file:
-
-```{r include = FALSE, error = FALSE}
-new_session(survey_path)
-```
-
-```{r}
-library(here)
-dr_here()
-```
-
-The file decides even when a directory nearer to the working directory has another marker.
-A new session that starts in `survey/report/` passes over `_quarto.yml`, with an explicit message:
-
-```{r include = FALSE, error = FALSE}
-new_session(file.path(survey_path, "report"))
-```
-
-```{r}
-library(here)
-```
-
-`dr_here()` shows the same line.
-Without a `.here` file in the working directory or above, the nearest of the other markers decides, which is `_quarto.yml` in this example.
-See `vignette("nested-projects")` for more on a project that lives inside another one.
-
-See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
 
 ### Long-running sessions
 
