@@ -90,7 +90,7 @@ here()
 ```
 
 To use here without attaching it, call `here::here()`.
-It returns the same paths, and the package shows no message.
+It returns the same paths without showing a message.
 
 ## Project-relative paths
 
@@ -145,15 +145,15 @@ A Git repository, an R package, a Quarto project or an renv project is found in 
 
 A `.here` file decides.
 The nearest directory that has one becomes the project root, even when a directory nearer to the working directory has another marker.
-`library(here)` and `dr_here()` say so when that happens.
+The output of `library(here)` and `dr_here()` indicates when that happens.
 Without a `.here` file, the nearest directory that has any of the other markers becomes the project root.
 
 If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
 
-### The root is found once
+### Pinned root
 
-here finds the project root once, when the package is loaded, and does not look for it again.
-The package is loaded by its first use in the session: by `library(here)`, by a call such as `here::here()`, or by another package that uses here.
+here searches the project root once, when the package is loaded, and does not look for it again.
+The package is loaded by its first use in the session: by `library(here)`, by a call such as `here::here()`, or by another package that uses it.
 Changing the working directory afterwards does not change the project root:
 
 ```{r}
@@ -197,7 +197,7 @@ For everything beyond that, use the rprojroot package, see [below](#under-the-ho
 ## Conflicts with other packages
 
 A package that is attached after here can export a `here()` function of its own, which then masks our `here()` function.
-One example is [plyr](https://github.com/hadley/plyr), a legacy package that is now retired:
+One example is [plyr](https://github.com/hadley/plyr):
 
 ```{r error = TRUE}
 library(plyr)

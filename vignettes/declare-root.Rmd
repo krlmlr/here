@@ -46,7 +46,7 @@ new_session <- function(path) {
 ```
 
 `here()` finds the project root from the working directory, once, when the package is loaded.
-This is all that most projects need, see `vignette("here")`.
+This works for most projects, see `vignette("here")`.
 It goes wrong without notice when a script runs in a session that did not start in its project.
 This article shows two ways to declare the project root: a call to `here::i_am()` in each script or report, or a `.here` file per project.
 The `.here` file marks the root for sessions that start in the project or below.
@@ -245,7 +245,7 @@ dr_here()
 ```
 
 The file decides even when a directory nearer to the working directory has another marker.
-A new session that starts in `survey/report/` passes over `_quarto.yml`, and the message says so:
+A new session that starts in `survey/report/` passes over `_quarto.yml`, with an explicit message:
 
 ```{r include = FALSE, error = FALSE}
 new_session(file.path(survey_path, "report"))
@@ -261,15 +261,13 @@ See `vignette("nested-projects")` for more on a project that lives inside anothe
 
 See the rprojroot package for criteria of your own, with an introduction in `vignette("rprojroot", package = "rprojroot")`.
 
-### A session that is expensive to restart
+### Long-running sessions
 
-When a running session has the wrong project root, start a new R session in the project.
-As said [above](#change-the-project-root), this is almost always the better choice.
-An interactive session that is expensive to restart has a way out.
-Change the working directory to the project, create a `.here` file in that very directory unless it has one, and call `here::i_am(".here")`.
-The call looks for that file alone and takes the nearest one in the working directory or above, as a new session that starts there does.
-Other markers in the directory do not count: without a `.here` file there, the call takes one from further up, or fails.
-`here::i_am()` cannot check that its path is that of the running script, and accepts any file that identifies the project, see `?here::i_am`.
+In some workflows, interactive sessions are expensive to restart.
+The `i_am()` function can be used to change the project root for such sessions.
+Change the working directory to the project, use `set_here()` to create a `.here` file, and call `here::i_am(".here")`.
+(The advantage of using a file named `.here` is that the root is more likely to be found the next time.)
+
 The session below started in the other project, and the work then moved to a new directory:
 
 ```{r include = FALSE, error = FALSE}
