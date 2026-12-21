@@ -81,9 +81,9 @@ See the included [demo project](https://github.com/r-lib/here/tree/main/inst/dem
 
 ## Project root
 
-The project root is the nearest directory, starting from the working directory and walking up, that contains a file `.here`.
-If no such file is found, the root is the nearest directory that fulfills one of these conditions:
+The project root is the nearest directory, starting from the working directory and walking up, that fulfills one of these conditions:
 
+- contains a file `.here`
 - contains a file matching `[.]Rproj$` with contents matching `^Version:` in the first line
 - contains a file `.vscode/settings.json`
 - contains a file `_quarto.yml`

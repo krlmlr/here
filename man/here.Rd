@@ -48,21 +48,15 @@ here("some/path/below/your/project/root.txt")
 }
 }
 \section{Project root}{
-The project root is determined once, when the package is loaded,
-starting from the working directory at that time.
+The project root is established with a call to \verb{here::}\code{\link[=i_am]{i_am()}}.
+Although not recommended, it can be changed by calling \code{here::i_am()} again.
 
-A file named \code{.here} decides:
-if such a file is found in the working directory or in one of its parent directories,
-the project root is the directory with a \code{.here} file that is nearest to the working directory.
-This holds even if a directory below it, nearer to the working directory,
-satisfies one of the conditions listed next.
-If a \code{.here} file further up is not wanted, remove it, create one in the project itself,
-or declare the project root with \code{here::i_am()}.
-
-If no \code{.here} file is found, the project root is the nearest directory,
-the working directory or one of its parents,
-that satisfies at least one of the following conditions:
+In the absence of such a call (e.g. for a new project),
+starting with the current working directory during package load time,
+the directory hierarchy is walked upwards
+until a directory with at least one of the following conditions is found:
 \itemize{
+\item contains a file \code{.here}
 \item contains a file matching \verb{[.]Rproj$} with contents matching \verb{^Version: } in the first line
 \item contains a file \code{.vscode/settings.json}
 \item contains a file \verb{_quarto.yml}
@@ -75,14 +69,6 @@ that satisfies at least one of the following conditions:
 \item contains a directory \code{.svn}
 }
 
-If no such directory is found, the working directory is the project root.
-
-A call to \verb{here::}\code{\link[=i_am]{i_am()}} in a script or report declares the project root instead,
-and takes precedence over a \code{.here} file and over all conditions above.
-Although not recommended, the project root can be changed by calling \code{here::i_am()} again.
-
-\code{\link[=dr_here]{dr_here()}} shows the project root and the reason why it was chosen.
-
-In all cases, \code{here()} appends its arguments as path components
+In either case, \code{here()} appends its arguments as path components
 to the root directory.
 }
