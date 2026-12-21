@@ -78,6 +78,7 @@ This still works, but is no longer the recommended approach.
 [^print]: `library(here)` no longer emits an informative message if `here::i_am()` has been called before.
 
 The first argument to `here::i_am()` should be the path to the current file, relative to the project root.
+The path can also be split into several arguments as for `here()`, as in `here::i_am("prepare", "penguins.R")`.
 The `penguins.R` script uses:
 
 ```{r}
@@ -135,6 +136,8 @@ With `here()`, the path will always be relative to the top-level project directo
 ```{r}
 here("data/penguins.csv")
 ```
+
+Like `file.path()` and unlike `fs::path()`, `here()` takes the components as is, so an empty string such as in `here("data", "", "penguins.csv")` yields a doubled separator.
 
 As seen above, `here()` returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
 This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
