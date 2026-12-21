@@ -29,7 +29,7 @@ This function is called for its side effects.
 \description{
 A call to \code{here::i_am("<project-relative path>.<ext>")} at the top of your R script
 or in the first chunk of your rmarkdown document declares where this file lives in the project.
-The call is optional: \code{here()} often finds a project root without it.
+The call is optional: \code{here()} often finds the right project root without this call.
 With it, subsequent calls to \code{here()} will refer to the implied project root.
 If the current working directory is outside of the project where the script or report is intended to run,
 the call will fail with a descriptive message.
@@ -50,7 +50,7 @@ With \code{uuid}, only a file that contains this string in its first 100 lines c
 Any file that identifies the project can therefore be named:
 \code{here::i_am(".here")} declares the directory of the nearest \code{.here} file, see \code{vignette("declare-root")}.
 
-After the script or report is renamed or moved within the project, this function fails.
+After the script or report is renamed or moved within the project, this function fails or gives the wrong root.
 Update the \code{i_am()} call to reflect the new location.
 If you use the \code{uuid} argument for extra safety, be sure to change it
 when you save an existing script or report under a new name.

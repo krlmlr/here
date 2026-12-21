@@ -2,8 +2,8 @@
 #'
 #' `here()` uses reasonable heuristics to find your project's files,
 #' based on the current working directory at the time when the package is loaded.
-#' Use it as a drop-in replacement for [file.path()],
-#' it will always locate the files relative to your project root.
+#' Use it as a drop-in replacement for [file.path()]
+#' to locate the files relative to your project root.
 #'
 #' The path components are taken as is.
 #' Relative components are joined to the project root with [file.path()] and are neither normalized nor checked.
@@ -14,7 +14,7 @@
 #' On the result, `fs::path_tidy()` collapses repeated separators and drops a trailing one,
 #' and `fs::path_norm()` also resolves `..`.
 #'
-#' This package is intended for interactive use only.
+#' This package is intended for interactive use.
 #' Use [rprojroot::has_file()] or the other functions in
 #' the \pkg{rprojroot} package for more control,
 #' or for package development.
