@@ -8,8 +8,7 @@ format_root_section <- function() {
     "that satisfies at least one of the following conditions:",
     format_root_criteria_items(),
     "",
-    "The only exception is a `.here` file,",
-    "which takes precedence over the other conditions wherever it is in that directory hierarchy.",
+    "The `.here` file is special: the other conditions are ignored if a `.here` file exists.",
     "If no directory satisfies a condition, the working directory is the project root.",
     "",
     "A call to `here::`[here::i_am()] in a script or report declares the project root instead,",
@@ -17,9 +16,6 @@ format_root_section <- function() {
     "Although not recommended, the project root can be changed by calling `here::i_am()` again.",
     "",
     "[dr_here()] shows the project root and the reason why it was chosen.",
-    "",
-    "In all cases, `here()` appends its arguments as path components",
-    "to the root directory.",
     "}",
     sep = "\n"
   )
