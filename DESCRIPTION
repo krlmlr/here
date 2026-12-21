@@ -9,7 +9,7 @@ Authors@R: c(
            comment = c(ORCID = "0000-0002-6983-2759"))
   )
 Description: Constructs paths to your project's files.  Use the 'here()'
-    function as a drop-in replacement for 'file.path()', it will always
+    function as a drop-in replacement for 'file.path()' to
     locate the files relative to your project root.  Declare the location
     of a script or report with 'i_am()' for more control.
 License: MIT + file LICENSE
