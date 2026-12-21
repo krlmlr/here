@@ -15,6 +15,26 @@ knitr::opts_chunk$set(
 )
 
 project_path <- system.file("demo-project", package = "here")
+
+# This article shows an R session that starts in a subdirectory of the demo project.
+# here finds the project root when it is loaded, so it must not be loaded yet.
+# It is if another vignette was built in the same R session, as `R CMD build` does.
+# After unloading, `library(here)` loads the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+here_loaded <- normalizePath(find.package("here"))
+here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
+if (!identical(here_loaded, here_installed)) {
+  stop(
+    "here is loaded from ", here_loaded, ", but `library(here)` loads ",
+    if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
+    "Install this version of here, for example with `devtools::install()`, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
+if (isNamespaceLoaded("here")) {
+  unloadNamespace("here")
+}
 ```
 
 The here package helps build file paths that start at the top-level directory of a project.
@@ -40,7 +60,7 @@ When `report.Rmd` is rendered, the working directory is internally set to `<proj
 setwd(file.path(project_path, "analysis"))
 ```
 
-```{r include = FALSE}
+```{r include = FALSE, error = FALSE}
 knitr::opts_knit$set(root.dir = file.path(project_path, "analysis"))
 ```
 
@@ -57,25 +77,21 @@ To render `report.Rmd`,
 you would have to ensure the path to `penguins.csv` is relative to the `analysis/` directory - i.e., `../data/penguins.csv`.
 The chunks would knit properly, but could not be run in the console since the working directory in the console *isn't* `analysis/`.
 
-The here package circumvents this issue by always referring to the project root:
+The here package circumvents this issue by always referring to the project root.
+It finds the project root from the working directory `analysis/`, by the `demo-project.Rproj` file one level up:
 
 ```{r}
-here::i_am("analysis/report.Rmd")
+library(here)
 ```
-
-`here()` finds the project root without this call.
-The call to `here::i_am()` declares the location of the report within the project.
-It matters when the report is rendered from a session that has already loaded here in another project:
-without the call, `here()` silently gives paths in that other project, and with it, paths in the project of the report.
-The call fails with an error only if no file is found at this path in the working directory or above,
-such as for a copy of the report that is rendered outside the project, see `vignette("declare-root")`.
 
 All files accessed by `report.Rmd` should be referred to using `here()`:
 
 ```{r}
-library(here)
 here("data", "penguins.csv")
 here("data/penguins.csv")
 ```
 
 This ensures that `penguins.csv` can be read both when the report is knit and when the code is run interactively in the console.
+
+A call to `here::i_am("analysis/report.Rmd")` in the first chunk is optional,
+see `vignette("declare-root")` for when the project root has to be declared.
