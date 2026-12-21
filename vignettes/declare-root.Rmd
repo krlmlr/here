@@ -176,7 +176,7 @@ The check passes in every project that has a file at this path.
 ## Declare the location of a script with `i_am()`
 
 `here::i_am()` takes the path to the current script or report, relative to the project root.
-Unlike the guard, which tests the root that here found when it was loaded,
+Unlike the check above, which tests the root that here found when it was loaded,
 it looks for the file from the current working directory upward, and sets the project root.
 Called at the top of the script, it turns the situation above into an early and clear error:
 
