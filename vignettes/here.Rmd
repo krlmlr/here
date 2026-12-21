@@ -147,6 +147,8 @@ The `.here` file is an exception: as of here 1.1.0, the nearest such file in the
 The output of `library(here)` and `dr_here()` indicates when that happens.
 
 If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
+Use `set_here()` to mark the top of such a project,
+see [Mark the project with a `.here` file](declare-root.html#mark-the-project-with-a-.here-file) in `vignette("declare-root")`.
 
 ### Pinned root
 
@@ -165,6 +167,7 @@ setwd("..")
 This may not always be feasible, in particular if the working directory is changed by code that you do not control.)
 
 For the same reason, the project root stays the same if you move on to another project in the same session.
+This is by design: it keeps the interface as simple as possible, and it gently nudges you to start afresh when focusing on another project.
 [Start a fresh R session](https://rstats.wtf/source-and-blank-slates) for each project.
 See [Long-running sessions](declare-root.html#long-running-sessions) in `vignette("declare-root")` for an escape hatch.
 
