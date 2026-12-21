@@ -110,19 +110,22 @@ The here package creates paths relative to the top-level directory.
 Open your project, attach the package, and call `here()` to get this directory:
 
 ```{r, include = FALSE}
-# `pkgload::load_all()` attached the package in the setup chunk, and `library()` shows the startup message only when it attaches.
-# After `detach()`, `library(here)` attaches the loaded namespace again if the installed copy has the same version,
-# as it does with `devtools::build_readme()`, and replaces it with the installed copy otherwise.
-stopifnot(
-  "Install this version of here before rendering, as `devtools::build_readme()` does." =
-    packageVersion("here", lib.loc = .libPaths()) == getNamespaceVersion("here")
-)
-detach("package:here")
+# The `library(here)` call below is faked.
+# The README is rendered against the package loaded with `pkgload::load_all()`, and attaching again would need an installed copy.
+# The stand-in runs the attach hook of the loaded package instead, which emits the startup message.
+library <- function(package) {
+  here:::.onAttach(dirname(getNamespaceInfo("here", "path")), "here")
+}
 ```
 
 ```{r}
 library(here)
 here()
+```
+
+```{r, include = FALSE}
+# Remove the stand-in, so that the chunks below call `library()` from base R again.
+rm(library)
 ```
 
 You can build a path relative to the top-level directory in order to read or write a file:
