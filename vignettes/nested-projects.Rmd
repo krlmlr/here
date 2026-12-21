@@ -14,27 +14,6 @@ knitr::opts_chunk$set(
   error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
 )
 
-# A repository with a Quarto site in a subdirectory, for a project root above a nearer marker.
-study_path <- file.path(tempfile(), "study")
-dir.create(file.path(study_path, ".git"), recursive = TRUE)
-dir.create(file.path(study_path, "data"))
-dir.create(file.path(study_path, "site"))
-writeLines("id,answer", file.path(study_path, "data", "answers.csv"))
-writeLines(character(), file.path(study_path, "site", "_quarto.yml"))
-writeLines('here::i_am("site/index.qmd")', file.path(study_path, "site", "index.qmd"))
-
-# A repository with an app in a subdirectory, for a project root below the directory where the session starts.
-dashboard_path <- file.path(tempfile(), "dashboard")
-dir.create(file.path(dashboard_path, ".git"), recursive = TRUE)
-dir.create(file.path(dashboard_path, "app", "data"), recursive = TRUE)
-writeLines('here::i_am("app.R")', file.path(dashboard_path, "app", "app.R"))
-writeLines("month,sales", file.path(dashboard_path, "app", "data", "sales.csv"))
-
-# A copy of the app alone, as on a server.
-server_path <- file.path(tempfile(), "server")
-dir.create(server_path, recursive = TRUE)
-file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE)
-
 # here finds the project root when it is loaded.
 # Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
 # After unloading, `library(here)` and `here::` load the first copy on the library path.
@@ -57,12 +36,37 @@ new_session <- function(path) {
   }
   knitr::opts_knit$set(root.dir = path)
 }
+
+# The example repositories ship with the package, and the article works on copies.
+# A package cannot contain hidden files, so each copy gets its `.git` directory here.
+# An empty directory of that name is enough to mark a Git repository.
+examples_path <- system.file("nested-projects", package = "here")
+
+# A repository with a Quarto site in a subdirectory, for a project root above a nearer marker.
+study_path <- file.path(tempfile(), "study")
+dir.create(dirname(study_path))
+stopifnot(file.copy(file.path(examples_path, "study"), dirname(study_path), recursive = TRUE, copy.mode = FALSE))
+dir.create(file.path(study_path, ".git"))
+
+# A repository with an app in a subdirectory, for a project root below the directory where the session starts.
+dashboard_path <- file.path(tempfile(), "dashboard")
+dir.create(dirname(dashboard_path))
+stopifnot(file.copy(file.path(examples_path, "dashboard"), dirname(dashboard_path), recursive = TRUE, copy.mode = FALSE))
+dir.create(file.path(dashboard_path, ".git"))
+
+# A copy of the app alone, as on a server.
+server_path <- file.path(tempfile(), "server")
+dir.create(server_path, recursive = TRUE)
+file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE)
 ```
 
 In some projects, the R part lives side by side with other content.
 Think of a Quarto site, an R package or an app in a subdirectory of a larger repository.
 Then more than one directory has a marker, and here picks one of them by the rules in `vignette("here")`.
 This article shows how to make another directory the project root: one further up, or one below the directory where the session starts.
+
+The examples are copies of the two repositories in `system.file("nested-projects", package = "here")`,
+each with an added `.git` directory, because a package cannot contain hidden files.
 
 ## The root is above a nearer marker
 
