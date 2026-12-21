@@ -148,7 +148,8 @@ Shiny runs an app with the directory of the app as the working directory.
 A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root.
 This holds when the app is started with `shiny::runApp("app")`.
 Run in the console of a session in `dashboard/`, the call fails and the project root stays as it is.
-For that case, see the criterion that also looks below the working directory, in the last example [below](#build-your-own-here).
+For that case, change the working directory to `app/` before the call,
+see [Change the project root](declare-root.html#change-the-project-root) in `vignette("declare-root")`.
 
 ```{r include = FALSE, error = FALSE}
 # The same session: Shiny changes the working directory, and here stays loaded.
@@ -194,7 +195,7 @@ my_here("app", "data", "sales.csv")
 
 `rprojroot::is_r_package` and the other criteria in `?rprojroot::criteria` work in the same way.
 
-The downside of this approach that the somewhat awkward `my_here <- ...` code needs to be copied into each file instead of `library(here)`.
+The downside of this approach is that the somewhat awkward `my_here <- ...` code needs to be copied into each file instead of `library(here)`.
 If you use a package to define frequently used functions, perhaps `my_here` can find a place there.
 
 ``` r
