@@ -28,8 +28,6 @@ here aims to:
 
 It is explicitly not trying to:
 
-- Be used anywhere but in interactive work:
-  use [`rprojroot::has_file()`](https://rprojroot.r-lib.org/reference/root_criterion.html) or the other functions in the rprojroot package for more control, or for package development.
 - Offer a configurable root criterion:
   the interface is simple and restricted by design, and rprojroot is the more powerful alternative when that does not suit your workflow.
 - Change the working directory:
