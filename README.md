@@ -93,6 +93,8 @@ The project root is the nearest directory, starting from the working directory a
 - contains a file `.git` with contents matching `^gitdir:`
 - contains a directory `.svn`
 
+The only exception is a `.here` file, which takes precedence wherever it is found on the way up.
+
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
 If no directory fulfills any of the above conditions, the initial working directory is the root.
 

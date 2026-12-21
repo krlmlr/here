@@ -50,7 +50,7 @@ rlang::local_interactive(FALSE)
 ```
 
 ```{r root-markers, include = FALSE}
-# Read the default markers before `i_am()` in "Usage" replaces them with its own.
+# Read the default markers before any chunk below can replace them, as a call to `i_am()` would.
 root_markers <- here:::format_root_criteria_items()
 ```
 
@@ -151,6 +151,8 @@ The project root is the nearest directory, starting from the working directory a
 ```{r, echo = FALSE, results = "asis"}
 cat(root_markers, sep = "\n")
 ```
+
+The only exception is a `.here` file, which takes precedence wherever it is found on the way up.
 
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
 If no directory fulfills any of the above conditions, the initial working directory is the root.
