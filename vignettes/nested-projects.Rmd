@@ -1,0 +1,224 @@
+---
+title: "Projects inside other projects"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Projects inside other projects}
+  %\VignetteEngine{knitr::rmarkdown_notangle}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
+)
+
+# here finds the project root when it is loaded.
+# Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
+# After unloading, `library(here)` and `here::` load the first copy on the library path.
+# A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
+# would be replaced by that copy or by none, so the article stops rather than show the output of other code.
+# The hidden chunks set `error = FALSE`, so that the article also stops if here cannot be unloaded.
+here_loaded <- normalizePath(find.package("here"))
+here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
+if (!identical(here_loaded, here_installed)) {
+  stop(
+    "here is loaded from ", here_loaded, ", but `library(here)` loads ",
+    if (length(here_installed) > 0) here_installed else "no installed copy", ".\n",
+    "Install this version of here, for example with `devtools::install()`, and build the vignette in a new R session.",
+    call. = FALSE
+  )
+}
+new_session <- function(path) {
+  if (isNamespaceLoaded("here")) {
+    unloadNamespace("here")
+  }
+  knitr::opts_knit$set(root.dir = path)
+}
+
+# The example projects ship with the package, and the article works on copies.
+# A package cannot contain hidden files, so each copy gets its `.git` directory here.
+# An empty directory of that name is enough to mark a Git repository.
+examples_path <- system.file("nested-projects", package = "here")
+
+# A repository with a Quarto site in a subdirectory, for a project root above a nearer marker.
+study_path <- file.path(tempfile(), "study")
+dir.create(dirname(study_path))
+stopifnot(file.copy(file.path(examples_path, "study"), dirname(study_path), recursive = TRUE, copy.mode = FALSE))
+dir.create(file.path(study_path, ".git"))
+
+# A repository with an app in a subdirectory, for a project root below the directory where the session starts.
+dashboard_path <- file.path(tempfile(), "dashboard")
+dir.create(dirname(dashboard_path))
+stopifnot(file.copy(file.path(examples_path, "dashboard"), dirname(dashboard_path), recursive = TRUE, copy.mode = FALSE))
+dir.create(file.path(dashboard_path, ".git"))
+
+# A copy of the app alone, as on a server.
+server_path <- file.path(tempfile(), "server")
+dir.create(server_path, recursive = TRUE)
+stopifnot(file.copy(file.path(dashboard_path, "app"), server_path, recursive = TRUE))
+```
+
+In some projects, the R part lives side by side with other content.
+Think of a Quarto site, an R package or an app in a subdirectory of a larger repository.
+Then more than one directory has a marker, and here picks one of them by the rules in `vignette("here")`.
+This article shows how to make another directory the project root: one further up, or one below the directory where the session starts.
+
+The examples use copies of the two example projects in `system.file("nested-projects", package = "here")`,
+each with an added `.git` directory, because a package cannot contain hidden files.
+
+## The root is above a nearer marker
+
+A repository holds data and a Quarto site that reads the data:
+
+```{r echo = FALSE}
+fs::dir_tree(study_path, all = TRUE)
+```
+
+Quarto renders `index.qmd` with `site/` as the working directory.
+The nearest marker is `site/_quarto.yml`, so the paths start at the site and not at the repository:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(study_path, "site"))
+```
+
+```{r}
+library(here)
+here("data", "answers.csv")
+```
+
+As of here 1.1.0, one `.here` file at the top of the repository changes this for all scripts and reports below it.
+Commit the file with the project, because a clone without it falls back to the nearer marker.
+`set_here()` creates the file in the directory that it is given, and `study_path` holds the path of the repository shown above:
+
+```{r}
+here::set_here(study_path)
+```
+
+A new session in `site/` starts at the repository, and the message names the marker that was passed over:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(study_path, "site"))
+```
+
+```{r}
+library(here)
+here("data", "answers.csv")
+```
+
+`here::here()` gives the same paths and shows no such message when the package is used without attaching it.
+
+Without a `.here` file, a call to `here::i_am()` at the top of each script or report does the same, with the path as seen from the repository:
+
+```{r include = FALSE, error = FALSE}
+# The example that follows is for a repository without a `.here` file.
+unlink(file.path(study_path, ".here"))
+new_session(file.path(study_path, "site"))
+```
+
+```{r}
+here::i_am("site/index.qmd")
+```
+
+An unwanted `.here` file further up loses to a `.here` file in the project itself, because the nearest one decides.
+A call to `here::i_am()` in each script or report is the alternative, because it overrides all markers.
+
+## The root is below the directory where the session starts
+
+An app lives in a subdirectory of a repository, is developed from the top of the repository, and is deployed alone:
+
+```{r echo = FALSE}
+fs::dir_tree(dashboard_path, all = TRUE)
+```
+
+here looks at the working directory and above, never below.
+A session that starts in `dashboard/` has its project root there, and the path to the data lacks `app/`:
+
+```{r include = FALSE, error = FALSE}
+new_session(dashboard_path)
+```
+
+```{r}
+library(here)
+here("data", "sales.csv")
+```
+
+Shiny runs an app with the directory of the app as the working directory.
+A call to `here::i_am("app.R")` at the top of `app.R` therefore finds the file right there, and declares `app/` as the project root.
+This holds when the app is started with `shiny::runApp("app")`.
+Run in the console of a session in `dashboard/`, the call fails and the project root stays as it is.
+For that case, change the working directory to `app/` before the call,
+see [Change the project root](declare-root.html#change-the-project-root) in `vignette("declare-root")`.
+
+```{r include = FALSE, error = FALSE}
+# The same session: Shiny changes the working directory, and here stays loaded.
+knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
+```
+
+```{r}
+getwd()
+here::i_am("app.R")
+here("data", "sales.csv")
+```
+
+The same call works in a copy of `app/` alone, where no directory has a marker:
+
+```{r include = FALSE, error = FALSE}
+new_session(file.path(server_path, "app"))
+```
+
+```{r}
+getwd()
+here::i_am("app.R")
+library(here)
+here("data", "sales.csv")
+```
+
+## Build your own `here()`
+
+here is deliberately small: `here()` has no arguments that change how the project root is found.
+The underlying rprojroot package offers the greatest flexibility.
+It contains a set of prebuilt _root criteria_ that separate the logic of detecting a project root from walking the directory tree.
+Each criterion makes a function that works like `here()`, with a root that is found once, when the function is created.
+This one starts at the Git repository, in a session that starts in `dashboard/app/`:
+
+```{r include = FALSE, error = FALSE}
+knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
+```
+
+```{r}
+my_here <- rprojroot::is_git_root$make_fix_file()
+formals(my_here)
+my_here("app", "data", "sales.csv")
+```
+
+`rprojroot::is_r_package` and the other criteria in `?rprojroot::criteria` work in the same way.
+
+The downside of this approach is that the somewhat awkward `my_here <- ...` code needs to be copied into each file instead of `library(here)`.
+If you use a package to define frequently used functions, perhaps `my_here` can find a place there.
+
+``` r
+# Define when loading the package
+#' Paths relative to the Git repository
+#'
+#' @param ... Path components below the root.
+#' @export
+my_here <- NULL
+
+.onLoad <- function(libname, pkgname) {
+  my_here <<- tryCatch(
+    rprojroot::is_git_root$make_fix_file(),
+    error = function(e) rprojroot::from_wd$make_fix_file()
+  )
+}
+
+.onAttach <- function(libname, pkgname) {
+  packageStartupMessage("my_here() starts at ", my_here())
+}
+```
+
+Outside a Git repository, `my_here()` falls back to the working directory, as `here()` does when it finds no marker,
+so the package also installs and loads there.
+
+See `vignette("rprojroot", package = "rprojroot")` for an introduction.

@@ -50,7 +50,7 @@ rlang::local_interactive(FALSE)
 ```
 
 ```{r root-markers, include = FALSE}
-# Read the default markers before `i_am()` in "Usage" replaces them with its own.
+# Read the default markers before any chunk below can replace them, as a call to `i_am()` would.
 root_markers <- here:::format_root_criteria_items()
 ```
 
@@ -71,17 +71,15 @@ here uses the top-level directory of a project to easily build paths to files.
 
 here aims to:
 
-- Build paths from the top-level directory of your project,
+- Build paths from the top-level directory of your project with `here()`,
   as a drop-in replacement for `file.path()`.
-- Let each script or report declare its own location with `i_am()`,
-  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Explain how it arrived at a project root, with `dr_here()`.
+- Offer `i_am()` as the step for more control: a script or report declares its own location,
+  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Stay a thin layer over rprojroot, its only dependency.
 
 It is explicitly not trying to:
 
-- Be used anywhere but in interactive work:
-  use `rprojroot::has_file()` or the other functions in the rprojroot package for more control, or for package development.
 - Offer a configurable root criterion:
   the interface is simple and restricted by design, and rprojroot is the more powerful alternative when that does not suit your workflow.
 - Change the working directory:
@@ -107,10 +105,28 @@ pak::pak("r-lib/here")
 ## Usage
 
 The here package creates paths relative to the top-level directory.
-The package displays the top-level of the current project on load or any time you call `here()`:
+Open your project, attach the package, and call `here()` to get this directory:
+
+```{r, include = FALSE}
+# The `library(here)` call below is faked.
+# It is the call a user types, but `pkgload::load_all()` has attached the package already, and then the call shows no startup message.
+# After `detach()`, the call would show the message, but it looks for an installed copy.
+# The stand-in runs the attach hook of the loaded package instead, which emits the startup message.
+# It removes itself from the environment it is defined in the first time it is called, and hands any other call on to `base::library()`.
+library <- function(...) {
+  rm(library, envir = parent.env(environment()))
+  call <- sys.call()
+  call[[1]] <- quote(base::library)
+  if (identical(call, quote(base::library(here)))) {
+    here:::.onAttach(dirname(getNamespaceInfo("here", "path")), "here")
+  } else {
+    eval.parent(call)
+  }
+}
+```
 
 ```{r}
-here::i_am("README.Rmd")
+library(here)
 here()
 ```
 
@@ -135,6 +151,8 @@ The project root is the nearest directory, starting from the working directory a
 ```{r, echo = FALSE, results = "asis"}
 cat(root_markers, sep = "\n")
 ```
+
+The only exception is a `.here` file, which as of here 1.1.0 takes precedence wherever it is found on the way up.
 
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
 If no directory fulfills any of the above conditions, the initial working directory is the root.

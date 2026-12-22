@@ -9,15 +9,27 @@ template:
       <script defer data-domain="here.r-lib.org,all.tidyverse.org" src="https://plausible.io/js/plausible.js"></script>
 
 reference:
-- title: Setup
-  contents:
-  - i_am
 - title: Locate files
   contents:
   - here
+- title: Setup
+  contents:
+  - i_am
+  - set_here
 - title: Diagnostics
   contents:
   - dr_here
+
+articles:
+- title: Reports
+  navbar: ~
+  contents:
+  - rmarkdown
+- title: Project root
+  navbar: ~
+  contents:
+  - declare-root
+  - nested-projects
 
 development:
   mode: auto

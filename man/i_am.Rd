@@ -27,22 +27,30 @@ Use \code{\link[uuid:UUIDgenerate]{uuid::UUIDgenerate()}} to create a unique str
 This function is called for its side effects.
 }
 \description{
-Add a call to \code{here::i_am("<project-relative path>.<ext>")} at the top of your R script
-or in the first chunk of your rmarkdown document.
-This ensures that the project root is set up correctly:
-subsequent calls to \code{here()} will refer to the implied project root.
+A call to \code{here::i_am("<project-relative path>.<ext>")} at the top of your R script
+or in the first chunk of your rmarkdown document declares where this file lives in the project.
+The call is optional: \code{here()} often finds the right project root without this call.
+With it, subsequent calls to \code{here()} will refer to the implied project root.
 If the current working directory is outside of the project where the script or report is intended to run,
-it will fail with a descriptive message.
+the call will fail with a descriptive message.
 }
 \details{
-Relying on the project root determined with a project file,
-the default for versions prior to 1.0.0,
-only weakly protects against running a script from an arbitrary directory outside the intended project.
+Without this call, \code{here()} uses the project root
+that was found from the working directory when the package was loaded,
+and gives no error when the script runs from outside its project.
 The \code{i_am()} function offers a stronger way to define the project root:
 it will ensure that the project root actually contains a file in that location,
 optionally checking for file contents that uniquely identify the file via the \code{uuid} argument.
 
-This function will fail if the script or report is moved within the project.
+\code{i_am()} has no means of determining whether the path it is given is that of the file that is running.
+It looks for a file with this relative path,
+in the working directory and then in each parent directory in turn,
+and takes the first directory where it finds one as the project root.
+With \code{uuid}, only a file that contains this string in its first 100 lines counts.
+Any file that identifies the project can therefore be named:
+\code{here::i_am(".here")} declares the directory of the nearest \code{.here} file, see \code{vignette("declare-root")}.
+
+After the script or report is renamed or moved within the project, this function fails or gives the wrong root.
 Update the \code{i_am()} call to reflect the new location.
 If you use the \code{uuid} argument for extra safety, be sure to change it
 when you save an existing script or report under a new name.
