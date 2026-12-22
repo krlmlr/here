@@ -64,6 +64,8 @@ You can review the project on [GitHub](https://github.com/r-lib/here/tree/main/i
 
 To start working on this project in RStudio, open the `demo-project.Rproj` file.
 This ensures that the [working directory](https://en.wikipedia.org/wiki/Working_directory) is set to the project root.
+In Positron, or in VS Code with the R extension, open the `demo-project` folder instead, with "Open Folder".
+An R session then starts in this folder by default.
 Other development environments may have a different notion of a project.
 Either way, here works once the project is open, which means that the working directory is the project root or a subdirectory of it.
 Opening only the `.R` or the `.Rmd` file may be insufficient!
@@ -142,11 +144,18 @@ cat(here:::format_root_criteria_items())
 
 An RStudio project file is only one of these markers.
 A Git repository, an R package, a Quarto project or an renv project is found in the same way, with no `.Rproj` file.
+here looks for the markers itself, so it finds them whichever editor the project is open in:
+the `.Rproj` file marks the demo project in Positron and VS Code as well.
 
 The `.here` file is an exception: as of here 1.1.0, the nearest such file in the directory hierarchy defines the project root.
 The output of `library(here)` and `dr_here()` indicates when that happens.
 
 If neither the working directory nor any of its parents has a marker, the working directory itself becomes the project root.
+This can happen with a folder that is opened in Positron or VS Code and is not also a Git repository, an R package or the like.
+These editors do not necessarily mark the folder with a file: they create `.vscode/settings.json` only when settings are saved for it,
+as [Positron's documentation](https://positron.posit.co/migrate-rstudio-rproj.html) describes.
+The working directory is then the right project root for a session that starts in the folder,
+and the wrong one for a session that starts in a subdirectory, as when a report is rendered in its own directory.
 Use `set_here()` to mark the top of such a project,
 see [Mark the project with a `.here` file](declare-root.html#here-file) in `vignette("declare-root")`.
 
