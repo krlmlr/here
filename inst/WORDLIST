@@ -5,10 +5,12 @@ Lifecycle
 RStudio
 VCS
 Wickham
+plyr
+prebuilt
 rcc
 readme
+renv
 rmarkdown
 rprojroot
 subpaths
-subsequential
 testthat
