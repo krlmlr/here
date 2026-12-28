@@ -21,7 +21,7 @@ The here package enables easy file referencing by using the top-level directory 
 This is in contrast to using `setwd()`, which is fragile and dependent on the way you order your files on your computer.
 Read more about project-oriented workflows:
 
-- What They Forgot to Teach You About R: ["Project-oriented workflow"](https://rstats.wtf/project-oriented-workflow.html) chapter by Jenny Bryan and Jim Hester
+- What They Forgot to Teach You About R: ["Project-oriented workflow"](https://rstats.wtf/projects.html) chapter by Jenny Bryan and Jim Hester
 
 - ["Project-oriented workflow"](https://www.tidyverse.org/blog/2017/12/workflow-vs-script/) blog post by Jenny Bryan
 
@@ -39,7 +39,7 @@ The project has the following structure:
 fs::dir_tree(project_path)
 ```
 
-You can review the project on [GitHub](https://github.com/r-lib/here/tree/master/inst/demo-project) and also download a copy.
+You can review the project on [GitHub](https://github.com/r-lib/here/tree/main/inst/demo-project) and also download a copy.
 
 To start working on this project in RStudio, open the `demo-project.Rproj` file.
 This ensures that the [working directory](https://en.wikipedia.org/wiki/Working_directory) is set to `` `r project_path` ``, the project root.
@@ -78,6 +78,7 @@ This still works, but is no longer the recommended approach.
 [^print]: `library(here)` no longer emits an informative message if `here::i_am()` has been called before.
 
 The first argument to `here::i_am()` should be the path to the current file, relative to the project root.
+The path can also be split into several arguments as for `here()`, as in `here::i_am("prepare", "penguins.R")`.
 The `penguins.R` script uses:
 
 ```{r}
@@ -136,6 +137,8 @@ With `here()`, the path will always be relative to the top-level project directo
 here("data/penguins.csv")
 ```
 
+Like `file.path()` and unlike `fs::path()`, `here()` takes the components as is, so an empty string such as in `here("data", "", "penguins.csv")` yields a doubled separator.
+
 As seen above, `here()` returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
 This makes it safe to pass these paths to other functions, even if the working directory is changed along the way.
 
@@ -166,7 +169,8 @@ dr_here(show_reason = FALSE)
 
 ### What if the working directory is wrong?
 
-The declaration of the active file via `here::i_am()` also protects against accidentally running the script from a working directory outside of your project.
+The declaration of the active file via `here::i_am()` also protects against accidentally running the script
+from a working directory outside of your project.
 The example below calls `here::i_am()` from the temporary directory, which is clearly outside our project:
 
 ```{r error = TRUE}
@@ -177,7 +181,8 @@ withr::with_dir(tempdir(), {
 ```
 
 This can also happen when a file has been renamed or moved without updating the `here::i_am()` call.
-In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls in your scripts and reports.
+In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls
+in your scripts and reports.
 
 
 ## Extra safety
@@ -198,7 +203,8 @@ One way to work around this problem is to use `here::here()`:
 here::here()
 ```
 
-The conflicted package offers an alternative: it detects that `here()` is exported from more than one package and allows you to use neither until you indicate a preference.
+The conflicted package offers an alternative:
+it detects that `here()` is exported from more than one package and allows you to use neither until you indicate a preference.
 
 ```{r error = TRUE}
 library(conflicted)
@@ -213,7 +219,8 @@ here()
 
 To eliminate potential confusion, `here::i_am()` accepts a `uuid` argument.
 The idea is that each script and report calls `here::i_am()` very early (in the first 100 lines) with a universally unique identifier.
-Even if a file location is reused across projects (e.g. two projects contain a "prepare/data.R" file), the files can be identified correctly if the `uuid` argument in the `here::i_am()` call is different.
+Even if a file location is reused across projects (e.g. two projects contain a "prepare/data.R" file),
+the files can be identified correctly if the `uuid` argument in the `here::i_am()` call is different.
 
 If a `uuid` argument is passed to `here::i_am()`:
 
@@ -229,14 +236,16 @@ uuid::UUIDgenerate()
 ```
 
 Ensure that the `uuid` arguments are actually unique across your files!
-In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls in your scripts and reports.
+In the future, a helper function will assist with installing and updating suitably formatted `here::i_am()` calls
+in your scripts and reports.
 
 
 ## Beyond here
 
 ### Change project root
 
-It is advisable to [start a fresh R session](https://rstats.wtf/save-source.html) as often as possible, especially before focusing on another project.
+It is advisable to [start a fresh R session](https://rstats.wtf/source-and-blank-slates) as often as possible,
+especially before focusing on another project.
 There still may be legitimate cases when it is desirable to reset the project root.
 
 To start, let's create a temporary project for demonstration:

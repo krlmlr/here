@@ -1,9 +1,18 @@
 #' Find your files
 #'
-#' `here()` uses a reasonable heuristics to find your project's files, based on
-#' the current working directory at the time when the package is loaded.
-#' Use it as a drop-in replacement for [file.path()], it will always locate the
-#' files relative to your project root.
+#' `here()` uses reasonable heuristics to find your project's files,
+#' based on the current working directory at the time when the package is loaded.
+#' Use it as a drop-in replacement for [file.path()],
+#' it will always locate the files relative to your project root.
+#'
+#' The path components are taken as is.
+#' Relative components are joined to the project root with [file.path()] and are neither normalized nor checked.
+#' An empty string yields a doubled separator: `here("a", "", "b")` ends in `a//b`.
+#' A zero-length argument such as `NULL` yields `character(0)`.
+#' A longer vector gives one path per element, and only arguments of length one are recycled.
+#' Drop empty components before the call.
+#' On the result, `fs::path_tidy()` collapses repeated separators and drops a trailing one,
+#' and `fs::path_norm()` also resolves `..`.
 #'
 #' This package is intended for interactive use only.
 #' Use [rprojroot::has_file()] or the other functions in
@@ -20,9 +29,9 @@
 #' @evalRd roxygen2:::markdown(format_root_section())
 #'
 #' @param ... `[character]`\cr
-#'   Path components below the project root, can be empty.
-#'   Each argument should be a string containing one or more
-#'   path components separated by a forward slash `"/"`.
+#'   Path components below the project root.
+#'   Call `here()` without arguments to get the project root itself.
+#'   Each argument should be a string containing one or more path components separated by a forward slash `"/"`.
 #' @export
 #' @examples
 #' here()

@@ -8,19 +8,28 @@ here(...)
 }
 \arguments{
 \item{...}{\verb{[character]}\cr
-Path components below the project root, can be empty.
-Each argument should be a string containing one or more
-path components separated by a forward slash \code{"/"}.}
+Path components below the project root.
+Call \code{here()} without arguments to get the project root itself.
+Each argument should be a string containing one or more path components separated by a forward slash \code{"/"}.}
 }
 \description{
-\code{here()} uses a reasonable heuristics to find your project's files, based on
-the current working directory at the time when the package is loaded.
-Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}}, it will always locate the
-files relative to your project root.
+\code{here()} uses reasonable heuristics to find your project's files,
+based on the current working directory at the time when the package is loaded.
+Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}},
+it will always locate the files relative to your project root.
 }
 \details{
+The path components are taken as is.
+Relative components are joined to the project root with \code{\link[=file.path]{file.path()}} and are neither normalized nor checked.
+An empty string yields a doubled separator: \code{here("a", "", "b")} ends in \verb{a//b}.
+A zero-length argument such as \code{NULL} yields \code{character(0)}.
+A longer vector gives one path per element, and only arguments of length one are recycled.
+Drop empty components before the call.
+On the result, \code{fs::path_tidy()} collapses repeated separators and drops a trailing one,
+and \code{fs::path_norm()} also resolves \code{..}.
+
 This package is intended for interactive use only.
-Use \code{\link[rprojroot:root_criterion]{rprojroot::has_file()}} or the other functions in
+Use \code{\link[rprojroot:has_file]{rprojroot::has_file()}} or the other functions in
 the \pkg{rprojroot} package for more control,
 or for package development.
 
@@ -49,6 +58,9 @@ until a directory with at least one of the following conditions is found:
 \itemize{
 \item contains a file \code{.here}
 \item contains a file matching \verb{[.]Rproj$} with contents matching \verb{^Version: } in the first line
+\item contains a file \code{.vscode/settings.json}
+\item contains a file \verb{_quarto.yml}
+\item contains a file \code{renv.lock} with contents matching \verb{"Packages":\\s*\\\{}
 \item contains a file \code{DESCRIPTION} with contents matching \verb{^Package: }
 \item contains a file \code{remake.yml}
 \item contains a file \code{.projectile}

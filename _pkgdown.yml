@@ -1,5 +1,13 @@
 url: https://here.r-lib.org/
 
+template:
+  bootstrap: 5
+  package: tidytemplate
+  includes:
+    in_header: |
+      <script src="https://cdn.jsdelivr.net/gh/posit-dev/supported-by-posit/js/badge.min.js" data-max-height="43" data-light-bg="#666f76" data-light-fg="#f9f9f9"></script>
+      <script defer data-domain="here.r-lib.org,all.tidyverse.org" src="https://plausible.io/js/plausible.js"></script>
+
 reference:
 - title: Setup
   contents:
@@ -16,4 +24,7 @@ development:
 
 authors:
   Kirill Müller:
-    href: http://krlmlr.info
+    href: https://krlmlr.info
+
+news:
+  cran_dates: false
