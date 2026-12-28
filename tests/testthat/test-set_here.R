@@ -366,6 +366,79 @@ test_that("set_here() fails if .here is a directory", {
   expect_error(here::i_am(".here"), "Could not find associated project")
 })
 
+test_that("set_here() messages for the working directory", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(dir)
+
+  expect_snapshot(transform = scrub_dir(dir), {
+    set_here()
+    set_here()
+  })
+  expect_identical(file.size(file.path(dir, ".here")), 0)
+})
+
+test_that("set_here() messages for another directory", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(sub)
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(dir)
+
+  expect_snapshot(transform = scrub_dir(sub), {
+    set_here("sub")
+    set_here("sub")
+  })
+  expect_identical(file.size(file.path(sub, ".here")), 0)
+})
+
+test_that("set_here() messages for the project root of this session", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, ".git"))
+  local_here(dir)
+  withr::local_dir(dir)
+
+  expect_snapshot(transform = scrub_dir(dir), {
+    set_here()
+    set_here()
+  })
+  expect_identical(file.size(file.path(dir, ".here")), 0)
+})
+
+test_that("set_here() message for a .here directory", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, ".here"))
+  withr::local_dir(dir)
+
+  expect_snapshot(error = TRUE, transform = scrub_dir(dir), {
+    set_here()
+  })
+  expect_true(dir.exists(file.path(dir, ".here")))
+})
+
+test_that("set_here() prints nothing with `verbose = FALSE`", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  expect_snapshot({
+    set_here(verbose = FALSE)
+    set_here(verbose = FALSE)
+  })
+  expect_identical(file.size(file.path(dir, ".here")), 0)
+})
+
 test_that("set_here() does not change the project root", {
   skip_if_not_installed("withr")
 
