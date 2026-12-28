@@ -95,3 +95,5 @@ This ensures that `penguins.csv` can be read both when the report is knit and wh
 
 A call to `here::i_am("analysis/report.Rmd")` in the first chunk is optional,
 see `vignette("declare-root")` for when the project root has to be declared.
+In a project without any marker, such as a plain folder that is opened in Positron or VS Code,
+the report takes `analysis/` as the project root unless the root is declared, see [Markers](here.html#markers) in `vignette("here")`.
