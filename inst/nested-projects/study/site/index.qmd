@@ -1,0 +1,8 @@
+---
+title: "Study"
+---
+
+```{r}
+library(here)
+answers <- read.csv(here("data", "answers.csv"))
+```

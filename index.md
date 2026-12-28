@@ -20,17 +20,15 @@ here uses the top-level directory of a project to easily build paths to files.
 
 here aims to:
 
-- Build paths from the top-level directory of your project,
+- Build paths from the top-level directory of your project with `here()`,
   as a drop-in replacement for `file.path()`.
-- Let each script or report declare its own location with `i_am()`,
-  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Explain how it arrived at a project root, with `dr_here()`.
+- Offer `i_am()` as the step for more control: a script or report declares its own location,
+  so that running it from outside the project fails with a descriptive message instead of reading the wrong file.
 - Stay a thin layer over rprojroot, its only dependency.
 
 It is explicitly not trying to:
 
-- Be used anywhere but in interactive work:
-  use `rprojroot::has_file()` or the other functions in the rprojroot package for more control, or for package development.
 - Offer a configurable root criterion:
   the interface is simple and restricted by design, and rprojroot is the more powerful alternative when that does not suit your workflow.
 - Change the working directory:
@@ -56,10 +54,10 @@ pak::pak("r-lib/here")
 ## Usage
 
 The here package creates paths relative to the top-level directory.
-The package displays the top-level of the current project on load or any time you call `here()`:
+Open your project, attach the package, and call `here()` to get this directory:
 
 ``` r
-here::i_am("README.Rmd")
+library(here)
 #> here() starts at /home/here
 here()
 #> [1] "/home/here"
@@ -95,6 +93,8 @@ The project root is the nearest directory, starting from the working directory a
 - contains a directory `.git`
 - contains a file `.git` with contents matching `^gitdir:`
 - contains a directory `.svn`
+
+The only exception is a `.here` file, which as of here 1.1.0 takes precedence wherever it is found on the way up.
 
 The root is found once, when the package is loaded, and does not follow later changes of the working directory.
 If no directory fulfills any of the above conditions, the initial working directory is the root.
