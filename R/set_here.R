@@ -57,12 +57,12 @@ set_here <- function(path = ".", verbose = TRUE) {
 
   if (file.exists(file_path)) {
     if (verbose) {
-      message("File .here already exists in ", path, ". ", set_here_hint(path))
+      message("File .here already exists in ", path, " . ", set_here_hint(path))
     }
   } else {
     writeLines(character(), file_path)
     if (verbose) {
-      message("Created file .here in ", path, ". ", set_here_hint(path))
+      message("Created file .here in ", path, " . ", set_here_hint(path))
     }
   }
 

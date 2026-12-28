@@ -17,7 +17,7 @@ test_that("set_here() in the working directory hints at i_am()", {
   expect_identical(
     capture_messages(set_here()),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `here::i_am(\".here\")` in this session.\n"
     )
@@ -43,7 +43,7 @@ test_that("set_here() in a parent of the working directory hints at i_am()", {
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `here::i_am(\".here\")` in this session.\n"
     )
@@ -70,7 +70,7 @@ test_that("set_here() looks past other markers when it chooses the hint", {
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `here::i_am(\".here\")` in this session.\n"
     )
@@ -94,7 +94,7 @@ test_that("set_here() below the working directory hints at setwd()", {
   expect_identical(
     capture_messages(set_here("sub")),
     paste0(
-      "Created file .here in ", normalizePath(sub), ". ",
+      "Created file .here in ", normalizePath(sub), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
@@ -112,7 +112,7 @@ test_that("set_here() in an unrelated directory hints at setwd()", {
   expect_identical(
     capture_messages(set_here(other)),
     paste0(
-      "Created file .here in ", normalizePath(other), ". ",
+      "Created file .here in ", normalizePath(other), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(other, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
@@ -133,7 +133,7 @@ test_that("set_here() above a nearer .here file hints at setwd()", {
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(dir, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
@@ -154,7 +154,7 @@ test_that("set_here() gives the hint for an existing file", {
   expect_identical(
     capture_messages(set_here()),
     paste0(
-      "File .here already exists in ", normalizePath(dir), ". ",
+      "File .here already exists in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `here::i_am(\".here\")` in this session.\n"
     )
@@ -162,7 +162,7 @@ test_that("set_here() gives the hint for an existing file", {
   expect_identical(
     capture_messages(set_here("sub")),
     paste0(
-      "File .here already exists in ", normalizePath(sub), ". ",
+      "File .here already exists in ", normalizePath(sub), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
@@ -185,14 +185,14 @@ test_that("set_here() says that the directory is the project root already, witho
   expect_identical(
     capture_messages(set_here()),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "This directory is already the project root of this session.\n"
     )
   )
   expect_identical(
     capture_messages(set_here()),
     paste0(
-      "File .here already exists in ", normalizePath(dir), ". ",
+      "File .here already exists in ", normalizePath(dir), " . ",
       "This directory is already the project root of this session.\n"
     )
   )
@@ -212,7 +212,7 @@ test_that("set_here() says that the directory is the project root already, with 
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
-      "File .here already exists in ", normalizePath(dir), ". ",
+      "File .here already exists in ", normalizePath(dir), " . ",
       "This directory is already the project root of this session.\n"
     )
   )
@@ -231,7 +231,7 @@ test_that("set_here() says that the directory is the project root already, with 
   expect_identical(
     capture_messages(set_here(dir)),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "This directory is already the project root of this session.\n"
     )
   )
@@ -250,7 +250,7 @@ test_that("set_here() says that the directory is the project root already, after
   expect_identical(
     capture_messages(set_here()),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "This directory is already the project root of this session.\n"
     )
   )
@@ -270,7 +270,7 @@ test_that("set_here() gives the hint for a directory that is not the project roo
   expect_identical(
     capture_messages(set_here("sub")),
     paste0(
-      "Created file .here in ", normalizePath(sub), ". ",
+      "Created file .here in ", normalizePath(sub), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(sub, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
@@ -283,7 +283,7 @@ test_that("set_here() gives the hint for a directory that is not the project roo
   expect_identical(
     capture_messages(set_here("..")),
     paste0(
-      "Created file .here in ", normalizePath(dir), ". ",
+      "Created file .here in ", normalizePath(dir), " . ",
       "To use it, start a new R session in that directory, ",
       "or call `setwd(", encodeString(normalizePath(dir, winslash = "/"), quote = "\""), ")` ",
       "and then `here::i_am(\".here\")` in this session.\n"
