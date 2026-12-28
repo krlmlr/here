@@ -50,7 +50,7 @@ set_here <- function(path = ".", verbose = TRUE) {
   if (dir.exists(file_path)) {
     stop(
       ".here in ", path, " is a directory, not a file.\n",
-      "Remove or rename it, and call `set_here()` again.",
+      "Remove or rename it, and try again.",
       call. = FALSE
     )
   }

@@ -349,7 +349,7 @@ test_that("set_here() fails if .here is a directory", {
 
   msg <- paste0(
     ".here in ", normalizePath(sub), " is a directory, not a file.\n",
-    "Remove or rename it, and call `set_here()` again."
+    "Remove or rename it, and try again."
   )
   expect_error(set_here(), msg, fixed = TRUE)
   expect_error(set_here(verbose = FALSE), msg, fixed = TRUE)

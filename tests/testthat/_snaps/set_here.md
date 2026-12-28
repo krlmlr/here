@@ -38,7 +38,7 @@
     Condition
       Error:
       ! .here in <directory> is a directory, not a file.
-      Remove or rename it, and call `set_here()` again.
+      Remove or rename it, and try again.
 
 # set_here() prints nothing with `verbose = FALSE`
 
