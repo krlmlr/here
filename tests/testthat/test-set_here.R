@@ -337,6 +337,35 @@ test_that("set_here() is silent with `verbose = FALSE`", {
   expect_identical(out, list(value = file_path, visible = FALSE))
 })
 
+test_that("set_here() fails if .here is a directory", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(file.path(sub, ".here"), recursive = TRUE)
+  # To reset later on
+  local_here(tempdir())
+  withr::local_dir(sub)
+
+  msg <- paste0(
+    ".here in ", normalizePath(sub), " is a directory, not a file.\n",
+    "Remove or rename it, and call `set_here()` again."
+  )
+  expect_error(set_here(), msg, fixed = TRUE)
+  expect_error(set_here(verbose = FALSE), msg, fixed = TRUE)
+  withr::local_dir(dir)
+  expect_error(set_here("sub"), msg, fixed = TRUE)
+
+  # Nothing is written
+  expect_true(dir.exists(file.path(sub, ".here")))
+  expect_identical(list.files(sub, all.files = TRUE, no.. = TRUE), ".here")
+  expect_identical(list.files(file.path(sub, ".here"), all.files = TRUE, no.. = TRUE), character())
+
+  # A directory is not a marker, `here::i_am(".here")` looks for a file
+  withr::local_dir(sub)
+  expect_error(here::i_am(".here"), "Could not find associated project")
+})
+
 test_that("set_here() does not change the project root", {
   skip_if_not_installed("withr")
 

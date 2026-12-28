@@ -46,6 +46,15 @@ set_here <- function(path = ".", verbose = TRUE) {
   path <- normalizePath(path)
   file_path <- file.path(path, ".here")
 
+  # A directory does not mark the project root, the criterion looks for a file.
+  if (dir.exists(file_path)) {
+    stop(
+      ".here in ", path, " is a directory, not a file.\n",
+      "Remove or rename it, and call `set_here()` again.",
+      call. = FALSE
+    )
+  }
+
   if (file.exists(file_path)) {
     if (verbose) {
       message("File .here already exists in ", path, ". ", set_here_hint(path))
