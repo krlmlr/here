@@ -38,6 +38,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/rmarkdown.html">Using here with rmarkdown</a></li>
+    <li><a class="dropdown-item" href="../articles/declare-root.html">Declaring the project root</a></li>
+    <li><a class="dropdown-item" href="../articles/nested-projects.html">Projects inside other projects</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -69,12 +71,12 @@
 
     
     
-<p>The here package enables easy file referencing by using the top-level
-directory of a file project to easily build file paths. This article
-demonstrates the case where the working directory is set to a
-subdirectory of the project root, for instance when rendering an R
-Markdown document that lives in a subdirectory. See
-<code><a href="../articles/here.html">vignette("here")</a></code> for a more general introduction.</p>
+<p>The here package helps build file paths that start at the top-level
+directory of a project. This article demonstrates the case where the
+working directory is set to a subdirectory of the project root, for
+instance when rendering an R Markdown document that lives in a
+subdirectory. See <code><a href="../articles/here.html">vignette("here")</a></code> for a more general
+introduction.</p>
 <div class="section level2">
 <h2 id="rmarkdown-starts-in-a-subdirectory">rmarkdown starts in a subdirectory<a class="anchor" aria-label="anchor" href="#rmarkdown-starts-in-a-subdirectory"></a>
 </h2>
@@ -113,21 +115,29 @@ directory - i.e., <code>../data/penguins.csv</code>. The chunks would
 knit properly, but could not be run in the console since the working
 directory in the console <em>isn’t</em> <code>analysis/</code>.</p>
 <p>The here package circumvents this issue by always referring to the
-project root:</p>
+project root. It finds the project root from the working directory
+<code>analysis/</code>, by the <code>demo-project.Rproj</code> file one
+level up:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"analysis/report.Rmd"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; here() starts at /home/runner/work/_temp/Library/here/demo-project</span></span></code></pre></div>
 <p>All files accessed by <code>report.Rmd</code> should be referred to
 using <code><a href="../reference/here.html">here()</a></code>:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"penguins.csv"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"penguins.csv"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data/penguins.csv"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"</span></span></code></pre></div>
 <p>This ensures that <code>penguins.csv</code> can be read both when the
 report is knit and when the code is run interactively in the
 console.</p>
+<p>A call to <code>here::i_am("analysis/report.Rmd")</code> in the first
+chunk is optional, see <code><a href="../articles/declare-root.html">vignette("declare-root")</a></code> for when
+the project root has to be declared. In a project without any marker,
+such as a plain folder that is opened in Positron or VS Code, the report
+takes <code>analysis/</code> as the project root unless the root is
+declared, see <a href="here.html#markers">Markers</a> in
+<code><a href="../articles/here.html">vignette("here")</a></code>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

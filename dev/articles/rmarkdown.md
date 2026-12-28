@@ -1,10 +1,10 @@
 # Using here with rmarkdown
 
-The here package enables easy file referencing by using the top-level
-directory of a file project to easily build file paths. This article
-demonstrates the case where the working directory is set to a
-subdirectory of the project root, for instance when rendering an R
-Markdown document that lives in a subdirectory. See
+The here package helps build file paths that start at the top-level
+directory of a project. This article demonstrates the case where the
+working directory is set to a subdirectory of the project root, for
+instance when rendering an R Markdown document that lives in a
+subdirectory. See
 [`vignette("here")`](https://here.r-lib.org/dev/articles/here.md) for a
 more general introduction.
 
@@ -52,11 +52,12 @@ run in the console since the working directory in the console *isn’t*
 `analysis/`.
 
 The here package circumvents this issue by always referring to the
-project root:
+project root. It finds the project root from the working directory
+`analysis/`, by the `demo-project.Rproj` file one level up:
 
 ``` r
 
-here::i_am("analysis/report.Rmd")
+library(here)
 #> here() starts at /home/runner/work/_temp/Library/here/demo-project
 ```
 
@@ -65,7 +66,6 @@ All files accessed by `report.Rmd` should be referred to using
 
 ``` r
 
-library(here)
 here("data", "penguins.csv")
 #> [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"
 here("data/penguins.csv")
@@ -74,3 +74,13 @@ here("data/penguins.csv")
 
 This ensures that `penguins.csv` can be read both when the report is
 knit and when the code is run interactively in the console.
+
+A call to `here::i_am("analysis/report.Rmd")` in the first chunk is
+optional, see
+[`vignette("declare-root")`](https://here.r-lib.org/dev/articles/declare-root.md)
+for when the project root has to be declared. In a project without any
+marker, such as a plain folder that is opened in Positron or VS Code,
+the report takes `analysis/` as the project root unless the root is
+declared, see
+[Markers](https://here.r-lib.org/dev/articles/here.html#markers) in
+[`vignette("here")`](https://here.r-lib.org/dev/articles/here.md).

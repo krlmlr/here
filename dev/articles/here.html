@@ -38,6 +38,8 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/rmarkdown.html">Using here with rmarkdown</a></li>
+    <li><a class="dropdown-item" href="../articles/declare-root.html">Declaring the project root</a></li>
+    <li><a class="dropdown-item" href="../articles/nested-projects.html">Projects inside other projects</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -69,11 +71,11 @@
 
     
     
-<p>The here package enables easy file referencing by using the top-level
-directory of a file project to easily build file paths. This is in
-contrast to using <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd()</a></code>, which is fragile and dependent
-on the way you order your files on your computer. Read more about
-project-oriented workflows:</p>
+<p>The here package helps build file paths that start at the top-level
+directory of a project. This is in contrast to using
+<code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd()</a></code>, which is fragile and dependent on the way you
+order your files on your computer. Read more about project-oriented
+workflows:</p>
 <ul>
 <li><p>What They Forgot to Teach You About R: <a href="https://rstats.wtf/projects.html" class="external-link">“Project-oriented workflow”</a>
 chapter by Jenny Bryan and Jim Hester</p></li>
@@ -83,7 +85,7 @@ workflow”</a> blog post by Jenny Bryan</p></li>
 projects”</a> chapter by Hadley Wickham</p></li>
 </ul>
 <div class="section level2">
-<h2 id="basic-functionality">Basic functionality<a class="anchor" aria-label="anchor" href="#basic-functionality"></a>
+<h2 id="basic-usage">Basic usage<a class="anchor" aria-label="anchor" href="#basic-usage"></a>
 </h2>
 <p>For demonstration, this article uses a data analysis project that
 lives in <code>/home/runner/work/_temp/Library/here/demo-project</code>
@@ -103,81 +105,38 @@ this situation.</p>
 and also download a copy.</p>
 <p>To start working on this project in RStudio, open the
 <code>demo-project.Rproj</code> file. This ensures that the <a href="https://en.wikipedia.org/wiki/Working_directory" class="external-link">working
-directory</a> is set to
-<code>/home/runner/work/_temp/Library/here/demo-project</code>, the
-project root. Opening only the <code>.R</code> or the <code>.Rmd</code>
-file may be insufficient!</p>
-<p>Other development environments may have a different notion of a
-project. Either way, it is important that the working directory is set
-to the project root or a subdirectory of that path. You can check
-with:</p>
+directory</a> is set to the project root. In Positron, or in VS Code
+with the R extension, open the <code>demo-project</code> folder instead,
+with “Open Folder”. An R session then starts in this folder by default.
+Other development environments may have a different notion of a project.
+Either way, here works once the project is open, which means that the
+working directory is the project root or a subdirectory of it. Opening
+only the <code>.R</code> or the <code>.Rmd</code> file may be
+insufficient! You can check with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="va">project_path</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span></code></pre></div>
 <p>(See <code><a href="../articles/rmarkdown.html">vignette("rmarkdown")</a></code> for an example where the
 working directory is set to a subdirectory on start.)</p>
-<div class="section level3">
-<h3 id="declare-the-location-of-the-current-script">Declare the location of the current script<a class="anchor" aria-label="anchor" href="#declare-the-location-of-the-current-script"></a>
-</h3>
-<p>The intended use is to add a call to <code><a href="../reference/i_am.html">here::i_am()</a></code> at the
-beginning of your script or in the first chunk of your rmarkdown
-report.<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;Prior to version 1.0.0, it was recommended to attach the
-here package via &lt;code&gt;&lt;a href=&quot;https://here.r-lib.org/&quot;&gt;library(here)&lt;/a&gt;&lt;/code&gt;. This still works, but is no
-longer the recommended approach.&lt;/p&gt;"><sup>1</sup></a>
-This achieves the following:</p>
-<ul>
-<li>The location of the current script or report within the project is
-declared</li>
-<li>The project root is initialized, consistent with the location of the
-current script or report</li>
-<li>An informative message is emitted.<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;&lt;code&gt;&lt;a href=&quot;https://here.r-lib.org/&quot;&gt;library(here)&lt;/a&gt;&lt;/code&gt; no longer emits an
-informative message if &lt;code&gt;&lt;a href=&quot;../reference/i_am.html&quot;&gt;here::i_am()&lt;/a&gt;&lt;/code&gt; has been called
-before.&lt;/p&gt;"><sup>2</sup></a>
-</li>
-</ul>
-<p>The first argument to <code><a href="../reference/i_am.html">here::i_am()</a></code> should be the path to
-the current file, relative to the project root. The path can also be
-split into several arguments as for <code><a href="../reference/here.html">here()</a></code>, as in
-<code>here::i_am("prepare", "penguins.R")</code>. The
-<code>penguins.R</code> script uses:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"prepare/penguins.R"</span><span class="op">)</span></span>
+<p>With the project open, attach the package:</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; here() starts at /home/runner/work/_temp/Library/here/demo-project</span></span></code></pre></div>
-<p><code><a href="../reference/i_am.html">here::i_am()</a></code> displays the top-level directory of the
-current project. Because the project has a <code>prepare/</code>
-directory in its root that contains <code>penguins.R</code>, it is
-correctly inferred as the project root.</p>
-<p>After <code><a href="../reference/i_am.html">here::i_am()</a></code>, insert <code><a href="https://here.r-lib.org/">library(here)</a></code> to
-make the <code><a href="../reference/here.html">here()</a></code> function available:<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;&lt;code&gt;&lt;a href=&quot;https://here.r-lib.org/&quot;&gt;library(here)&lt;/a&gt;&lt;/code&gt; emits a message that may be
-confusing if followed by the message from &lt;code&gt;&lt;a href=&quot;../reference/i_am.html&quot;&gt;here::i_am()&lt;/a&gt;&lt;/code&gt;.&lt;/p&gt;"><sup>3</sup></a></p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span></code></pre></div>
-<p>The top-level directory is also returned from the <code><a href="../reference/here.html">here()</a></code>
-function:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>The message shows the project root that here has found. No further
+setup is needed. The <code><a href="../reference/here.html">here()</a></code> function returns the same
+directory:</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span></code></pre></div>
-<p>One important distinction from the working directory is that this
-remains stable even if the working directory is changed:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="st">"analysis"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/analysis"</span></span>
-<span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="st">".."</span><span class="op">)</span></span></code></pre></div>
-<p>(I suggest to steer clear from ever changing the working directory.
-This may not always be feasible, in particular if the working directory
-is changed by code that you do not control.)</p>
+<p>To use here without attaching it, call <code><a href="../reference/here.html">here::here()</a></code>. It
+returns the same paths without showing a message.</p>
 </div>
-<div class="section level3">
-<h3 id="use-project-relative-paths">Use project-relative paths<a class="anchor" aria-label="anchor" href="#use-project-relative-paths"></a>
-</h3>
-<p>You can build a path relative to the top-level directory in order to
-build the full path to a file:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="section level2">
+<h2 id="project-relative-paths">Project-relative paths<a class="anchor" aria-label="anchor" href="#project-relative-paths"></a>
+</h2>
+<p>Pass a path below the project root to <code><a href="../reference/here.html">here()</a></code> to get the
+full path to a file:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"penguins.csv"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"</span></span>
 <span><span class="fu">readr</span><span class="fu">::</span><span class="fu"><a href="https://readr.tidyverse.org/reference/read_delim.html" class="external-link">read_csv</a></span><span class="op">(</span></span>
@@ -192,85 +151,153 @@ build the full path to a file:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Adelie  Torgersen           39.5          17.4               186</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Adelie  Torgersen           40.3          18                 195</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># ℹ 3 more variables: body_mass_g &lt;dbl&gt;, sex &lt;chr&gt;, year &lt;dbl&gt;</span></span></span></code></pre></div>
-<p>This works regardless of where the associated source file lives
-inside your project. With <code><a href="../reference/here.html">here()</a></code>, the path will always be
-relative to the top-level project directory.</p>
+<p>The path is always relative to the project root, wherever the script
+or report that builds it lives inside the project.</p>
 <p><code><a href="../reference/here.html">here()</a></code> works very similarly to <code><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path()</a></code>
 or <code><a href="https://fs.r-lib.org/reference/path.html" class="external-link">fs::path()</a></code>, you can pass path components or entire
 subpaths:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data/penguins.csv"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"</span></span></code></pre></div>
 <p>Like <code><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path()</a></code> and unlike <code><a href="https://fs.r-lib.org/reference/path.html" class="external-link">fs::path()</a></code>,
-<code><a href="../reference/here.html">here()</a></code> takes the components as is, so an empty string such
-as in <code>here("data", "", "penguins.csv")</code> yields a doubled
+<code><a href="../reference/here.html">here()</a></code> takes the components as is. An empty string such as
+in <code>here("data", "", "penguins.csv")</code> yields a doubled
 separator.</p>
-<p>As seen above, <code><a href="../reference/here.html">here()</a></code> returns absolute paths (starting
-with <code>/</code>, <code>&lt;drive letter&gt;:\</code> or
-<code>\\</code>). This makes it safe to pass these paths to other
-functions, even if the working directory is changed along the way.</p>
-<p>As of version 1.0.0, absolute paths passed to <code><a href="../reference/here.html">here()</a></code> are
-returned unchanged. This means that you can safely use both absolute and
+<p><code><a href="../reference/here.html">here()</a></code> returns absolute paths. This makes it safe to
+pass these paths to other functions, even if the working directory is
+changed along the way.</p>
+<p>If the first argument to <code><a href="../reference/here.html">here()</a></code> is an absolute path
+(starting with <code>/</code>, <code>\</code>, <code>~</code>,
+<code>&lt;drive letter&gt;:/</code> or
+<code>&lt;drive letter&gt;:\</code>), it is returned unchanged with the
+remaining arguments appended, whereas a later argument is always
+appended as is. This means that you can safely use both absolute and
 project-relative paths in <code><a href="../reference/here.html">here()</a></code>.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="va">data_path</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data"</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="va">data_path</span>, <span class="st">"penguins.csv"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"</span></span></code></pre></div>
 </div>
+<div class="section level2">
+<h2 id="the-project-root">The project root<a class="anchor" aria-label="anchor" href="#the-project-root"></a>
+</h2>
+<div class="section level3">
+<h3 id="markers">Markers<a class="anchor" aria-label="anchor" href="#markers"></a>
+</h3>
+<p>When the package is loaded, here looks at the working directory and
+then at each of its parent directories in turn. It looks for a directory
+that satisfies at least one of the following conditions:</p>
+<ul>
+<li>contains a file <code>.here</code>
+</li>
+<li>contains a file matching <code>[.]Rproj$</code> with contents
+matching <code>^Version:</code> in the first line</li>
+<li>contains a file <code>.vscode/settings.json</code>
+</li>
+<li>contains a file <code>_quarto.yml</code>
+</li>
+<li>contains a file <code>renv.lock</code> with contents matching
+<code>"Packages":\s*\{</code>
+</li>
+<li>contains a file <code>DESCRIPTION</code> with contents matching
+<code>^Package:</code>
+</li>
+<li>contains a file <code>remake.yml</code>
+</li>
+<li>contains a file <code>.projectile</code>
+</li>
+<li>contains a directory <code>.git</code>
+</li>
+<li>contains a file <code>.git</code> with contents matching
+<code>^gitdir:</code>
+</li>
+<li>contains a directory <code>.svn</code>
+</li>
+</ul>
+<p>An RStudio project file is only one of these markers. A Git
+repository, an R package, a Quarto project or an renv project is found
+in the same way, with no <code>.Rproj</code> file. here looks for the
+markers itself, so it finds them whichever editor the project is open
+in: the <code>.Rproj</code> file marks the demo project in Positron and
+VS Code as well.</p>
+<p>The <code>.here</code> file is an exception: as of here 1.1.0, the
+nearest such file in the directory hierarchy defines the project root.
+The output of <code><a href="https://here.r-lib.org/">library(here)</a></code> and <code><a href="../reference/dr_here.html">dr_here()</a></code>
+indicates when that happens.</p>
+<p>If neither the working directory nor any of its parents has a marker,
+the working directory itself becomes the project root. This can happen
+with a folder that is opened in Positron or VS Code and is not also a
+Git repository, an R package or the like. Use <code><a href="../reference/set_here.html">set_here()</a></code> to
+mark the top of such a project, see <a href="declare-root.html#here-file">Mark the project with a
+<code>.here</code> file</a> in
+<code><a href="../articles/declare-root.html">vignette("declare-root")</a></code>.</p>
+</div>
+<div class="section level3">
+<h3 id="pinned-root">Pinned root<a class="anchor" aria-label="anchor" href="#pinned-root"></a>
+</h3>
+<p>here searches for the project root once, when the package is loaded,
+and does not look for it again. The package is loaded by its first use
+in the session: by <code><a href="https://here.r-lib.org/">library(here)</a></code>, by a call such as
+<code><a href="../reference/here.html">here::here()</a></code>, or by another package that uses it. Changing
+the working directory afterwards does not change the project root:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="st">"analysis"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project/analysis"</span></span>
+<span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="st">".."</span><span class="op">)</span></span></code></pre></div>
+<p>(I suggest steering clear of ever changing the working directory.
+This may not always be feasible, in particular if the working directory
+is changed by code that you do not control.)</p>
+<p>For the same reason, the project root stays the same if you move on
+to another project in the same session. This is by design: it keeps the
+interface as simple as possible, and it gently nudges you to start
+afresh when focusing on another project. <a href="https://rstats.wtf/source-and-blank-slates" class="external-link">Start a fresh R
+session</a> for each project. See <a href="declare-root.html#long-running-sessions">Long-running sessions</a>
+in <code><a href="../articles/declare-root.html">vignette("declare-root")</a></code> for an escape hatch.</p>
+</div>
 <div class="section level3">
 <h3 id="situation-report">Situation report<a class="anchor" aria-label="anchor" href="#situation-report"></a>
 </h3>
-<p>The <code><a href="../reference/dr_here.html">dr_here()</a></code> function explains the reasoning behind
-choosing the project root:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<p>The <code><a href="../reference/dr_here.html">dr_here()</a></code> function shows the project root and the
+marker that here has found there:</p>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/dr_here.html">dr_here</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; here() starts at /home/runner/work/_temp/Library/here/demo-project.</span></span>
-<span><span class="co">#&gt; - This directory contains a file 'prepare/penguins.R'</span></span>
+<span><span class="co">#&gt; - This directory contains a file matching '[.]Rproj$' with contents matching '^Version: ' in the first line</span></span>
 <span><span class="co">#&gt; - Initial working directory: /home/runner/work/_temp/Library/here/demo-project</span></span>
 <span><span class="co">#&gt; - Current working directory: /home/runner/work/_temp/Library/here/demo-project</span></span></code></pre></div>
 <p>The <code>show_reason</code> argument can be set to
 <code>FALSE</code> to reduce the output to one line:</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/dr_here.html">dr_here</a></span><span class="op">(</span>show_reason <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="co">#&gt; here() starts at /home/runner/work/_temp/Library/here/demo-project</span></span></code></pre></div>
+<p>Call <code><a href="../reference/dr_here.html">dr_here()</a></code> first if <code><a href="../reference/here.html">here()</a></code> returns a
+path that you do not expect.</p>
 </div>
 <div class="section level3">
-<h3 id="what-if-the-working-directory-is-wrong">What if the working directory is wrong?<a class="anchor" aria-label="anchor" href="#what-if-the-working-directory-is-wrong"></a>
+<h3 id="more-control">More control<a class="anchor" aria-label="anchor" href="#more-control"></a>
 </h3>
-<p>The declaration of the active file via <code><a href="../reference/i_am.html">here::i_am()</a></code> also
-protects against accidentally running the script from a working
-directory outside of your project. The example below calls
-<code><a href="../reference/i_am.html">here::i_am()</a></code> from the temporary directory, which is clearly
-outside our project:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">withr</span><span class="fu">::</span><span class="fu"><a href="https://withr.r-lib.org/reference/with_dir.html" class="external-link">with_dir</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="op">{</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"prepare/penguins.R"</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/RtmpiVkvJv"</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Could not find associated project in working directory or any parent directory.</span></span>
-<span><span class="co">#&gt; - Path in project: prepare/penguins.R</span></span>
-<span><span class="co">#&gt; - Current working directory: /tmp/RtmpiVkvJv</span></span>
-<span><span class="co">#&gt; Please open the project associated with this file and try again.</span></span></code></pre></div>
-<p>This can also happen when a file has been renamed or moved without
-updating the <code><a href="../reference/i_am.html">here::i_am()</a></code> call. In the future, a helper
-function will assist with installing and updating suitably formatted
-<code><a href="../reference/i_am.html">here::i_am()</a></code> calls in your scripts and reports.</p>
+<p><code><a href="../reference/here.html">here()</a></code> has no arguments that change how the project root
+is found. A script or a project can declare the project root instead of
+leaving it to the working directory, see
+<code><a href="../articles/declare-root.html">vignette("declare-root")</a></code>. A call to
+<code><a href="../reference/i_am.html">here::i_am()</a></code> in a script or report takes precedence over
+all markers. See <code><a href="../articles/nested-projects.html">vignette("nested-projects")</a></code> for a project
+that lives inside another one. For everything beyond that, use the
+rprojroot package, see <a href="#under-the-hood-rprojroot">below</a>.</p>
 </div>
 </div>
 <div class="section level2">
-<h2 id="extra-safety">Extra safety<a class="anchor" aria-label="anchor" href="#extra-safety"></a>
+<h2 id="conflicts-with-other-packages">Conflicts with other packages<a class="anchor" aria-label="anchor" href="#conflicts-with-other-packages"></a>
 </h2>
-<div class="section level3">
-<h3 id="conflicts-with-other-packages">Conflicts with other packages<a class="anchor" aria-label="anchor" href="#conflicts-with-other-packages"></a>
-</h3>
-<p>Other packages also export a <code><a href="../reference/here.html">here()</a></code> function. Loading
-these packages after loading here masks our <code><a href="../reference/here.html">here()</a></code>
-function:</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<p>A package that is attached after here can export a
+<code><a href="../reference/here.html">here()</a></code> function of its own, which then masks our
+<code><a href="../reference/here.html">here()</a></code> function. One example is <a href="https://github.com/hadley/plyr" class="external-link">plyr</a>:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="http://had.co.nz/plyr" class="external-link">plyr</a></span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Attaching package: 'plyr'</span></span>
@@ -282,13 +309,13 @@ function:</p>
 <span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> argument "f" is missing, with no default</span></span></code></pre></div>
 <p>One way to work around this problem is to use
 <code><a href="../reference/here.html">here::here()</a></code>:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span></code></pre></div>
 <p>The conflicted package offers an alternative: it detects that
 <code><a href="../reference/here.html">here()</a></code> is exported from more than one package and allows
 you to use neither until you indicate a preference.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://conflicted.r-lib.org/" class="external-link">conflicted</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
@@ -306,101 +333,9 @@ you to use neither until you indicate a preference.</p>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="specify-a-unique-identifier">Specify a unique identifier<a class="anchor" aria-label="anchor" href="#specify-a-unique-identifier"></a>
-</h3>
-<p>To eliminate potential confusion, <code><a href="../reference/i_am.html">here::i_am()</a></code> accepts a
-<code>uuid</code> argument. The idea is that each script and report
-calls <code><a href="../reference/i_am.html">here::i_am()</a></code> very early (in the first 100 lines) with
-a universally unique identifier. Even if a file location is reused
-across projects (e.g. two projects contain a “prepare/data.R” file), the
-files can be identified correctly if the <code>uuid</code> argument in
-the <code><a href="../reference/i_am.html">here::i_am()</a></code> call is different.</p>
-<p>If a <code>uuid</code> argument is passed to
-<code><a href="../reference/i_am.html">here::i_am()</a></code>:</p>
-<ul>
-<li>a project root that contains a file at the specified file path is
-searched</li>
-<li>the first 100 lines of that file are read</li>
-<li>for the correct file, the <code><a href="../reference/i_am.html">here::i_am()</a></code> call that passes
-this very <code>uuid</code> is among those 100 lines, and will be
-matched</li>
-<li>for the wrong file, <code>uuid</code> is not found in the text</li>
-</ul>
-<p>Use <code><a href="https://rdrr.io/pkg/uuid/man/UUIDgenerate.html" class="external-link">uuid::UUIDgenerate()</a></code> to create universally unique
-identifiers:</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">uuid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/uuid/man/UUIDgenerate.html" class="external-link">UUIDgenerate</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "89704b03-f45f-47b4-ad73-e5029177a0b2"</span></span></code></pre></div>
-<p>Ensure that the <code>uuid</code> arguments are actually unique
-across your files! In the future, a helper function will assist with
-installing and updating suitably formatted <code><a href="../reference/i_am.html">here::i_am()</a></code>
-calls in your scripts and reports.</p>
-</div>
-</div>
 <div class="section level2">
-<h2 id="beyond-here">Beyond here<a class="anchor" aria-label="anchor" href="#beyond-here"></a>
+<h2 id="under-the-hood-rprojroot">Under the hood: rprojroot<a class="anchor" aria-label="anchor" href="#under-the-hood-rprojroot"></a>
 </h2>
-<div class="section level3">
-<h3 id="change-project-root">Change project root<a class="anchor" aria-label="anchor" href="#change-project-root"></a>
-</h3>
-<p>It is advisable to <a href="https://rstats.wtf/source-and-blank-slates" class="external-link">start a fresh R
-session</a> as often as possible, especially before focusing on another
-project. There still may be legitimate cases when it is desirable to
-reset the project root.</p>
-<p>To start, let’s create a temporary project for demonstration:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">temp_project_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="va">temp_project_path</span><span class="op">)</span></span>
-<span><span class="va">scripts_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">temp_project_path</span>, <span class="st">"scripts"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/files2.html" class="external-link">dir.create</a></span><span class="op">(</span><span class="va">scripts_path</span><span class="op">)</span></span>
-<span><span class="va">script_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">scripts_path</span>, <span class="st">"script.R"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">'here::i_am("scripts/script.R")'</span>,</span>
-<span>    <span class="st">'print("Hello, world!")'</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  <span class="va">script_path</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_tree.html" class="external-link">dir_tree</a></span><span class="op">(</span><span class="va">temp_project_path</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpiVkvJv/file292537235292</span></span></span>
-<span><span class="co">#&gt; └── <span style="color: #0000BB; font-weight: bold;">scripts</span></span></span>
-<span><span class="co">#&gt;     └── <span style="color: #00BB00;">script.R</span></span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/writeLines.html" class="external-link">writeLines</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/readLines.html" class="external-link">readLines</a></span><span class="op">(</span><span class="va">script_path</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; here::i_am("scripts/script.R")</span></span>
-<span><span class="co">#&gt; print("Hello, world!")</span></span></code></pre></div>
-<p>The <code>script.R</code> file contains a call to
-<code><a href="../reference/i_am.html">here::i_am()</a></code> to declare its location. Running it from the
-current working directory will fail:</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="va">script_path</span>, echo <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; &gt; here::i_am("scripts/script.R")</span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;">:</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> Could not find associated project in working directory or any parent directory.</span></span>
-<span><span class="co">#&gt; - Path in project: scripts/script.R</span></span>
-<span><span class="co">#&gt; - Current working directory: /home/runner/work/_temp/Library/here/demo-project</span></span>
-<span><span class="co">#&gt; Please open the project associated with this file and try again.</span></span></code></pre></div>
-<p>To reset the project root mid-session, change the working directory
-with <code><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd()</a></code>. Now, the subsequent call to
-<code><a href="../reference/i_am.html">here::i_am()</a></code> from within <code>script.R</code> works:</p>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">setwd</a></span><span class="op">(</span><span class="va">temp_project_path</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="va">script_path</span>, echo <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; &gt; here::i_am("scripts/script.R")</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/RtmpiVkvJv/file292537235292</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; &gt; print("Hello, world!")</span></span>
-<span><span class="co">#&gt; [1] "Hello, world!"</span></span></code></pre></div>
-<p>To reiterate: a fresh session is almost always the better, cleaner,
-safer, and more robust solution. Use this approach only as a last
-resort.</p>
-</div>
-<div class="section level3">
-<h3 id="under-the-hood-rprojroot">Under the hood: rprojroot<a class="anchor" aria-label="anchor" href="#under-the-hood-rprojroot"></a>
-</h3>
 <p>The here package has a very simple and restricted interface, by
 design. The underlying logic is provided by the much more powerful
 rprojroot package. If the default behavior of here does not suit your
@@ -409,7 +344,7 @@ better alternative. It is also recommended to import rprojroot and not
 here from other packages.</p>
 <p>The following example shows how to find an RStudio project starting
 from a directory:</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rprojroot.r-lib.org/" class="external-link">rprojroot</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rprojroot.r-lib.org/reference/find_root.html" class="external-link">find_root</a></span><span class="op">(</span><span class="va">is_rstudio_project</span>, <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">project_path</span>, <span class="st">"analysis"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "/home/runner/work/_temp/Library/here/demo-project"</span></span></code></pre></div>
@@ -417,8 +352,6 @@ from a directory:</p>
 <code><a href="https://rprojroot.r-lib.org/articles/rprojroot.html" class="external-link">vignette("rprojroot", package = "rprojroot")</a></code> for an
 introduction.</p>
 </div>
-</div>
-
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>

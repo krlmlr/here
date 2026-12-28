@@ -10,23 +10,20 @@ the top-level directory of a project to easily build paths to files.
 
 here aims to:
 
-- Build paths from the top-level directory of your project, as a drop-in
+- Build paths from the top-level directory of your project with
+  [`here()`](https://here.r-lib.org/dev/reference/here.md), as a drop-in
   replacement for
   [`file.path()`](https://rdrr.io/r/base/file.path.html).
-- Let each script or report declare its own location with
-  [`i_am()`](https://here.r-lib.org/dev/reference/i_am.md), so that
-  running it from outside the project fails with a descriptive message
-  instead of reading the wrong file.
 - Explain how it arrived at a project root, with
   [`dr_here()`](https://here.r-lib.org/dev/reference/dr_here.md).
+- Offer [`i_am()`](https://here.r-lib.org/dev/reference/i_am.md) as the
+  step for more control: a script or report declares its own location,
+  so that running it from outside the project fails with a descriptive
+  message instead of reading the wrong file.
 - Stay a thin layer over rprojroot, its only dependency.
 
 It is explicitly not trying to:
 
-- Be used anywhere but in interactive work: use
-  [`rprojroot::has_file()`](https://rprojroot.r-lib.org/reference/root_criterion.html)
-  or the other functions in the rprojroot package for more control, or
-  for package development.
 - Offer a configurable root criterion: the interface is simple and
   restricted by design, and rprojroot is the more powerful alternative
   when that does not suit your workflow.
@@ -58,13 +55,14 @@ pak::pak("r-lib/here")
 
 ## Usage
 
-The here package creates paths relative to the top-level directory. The
-package displays the top-level of the current project on load or any
-time you call [`here()`](https://here.r-lib.org/dev/reference/here.md):
+The here package creates paths relative to the top-level directory. Open
+your project, attach the package, and call
+[`here()`](https://here.r-lib.org/dev/reference/here.md) to get this
+directory:
 
 ``` r
 
-here::i_am("README.Rmd")
+library(here)
 #> here() starts at /home/here
 here()
 #> [1] "/home/here"
@@ -88,3 +86,28 @@ an example.
 
 ![](https://raw.githubusercontent.com/allisonhorst/stats-illustrations/master/rstats-artwork/here.png)*Illustration
 by [Allison Horst](https://github.com/allisonhorst)*
+
+## Project root
+
+The project root is the nearest directory, starting from the working
+directory and walking up, that fulfills one of these conditions:
+
+- contains a file `.here`
+- contains a file matching `[.]Rproj$` with contents matching
+  `^Version:` in the first line
+- contains a file `.vscode/settings.json`
+- contains a file `_quarto.yml`
+- contains a file `renv.lock` with contents matching `"Packages":\s*\{`
+- contains a file `DESCRIPTION` with contents matching `^Package:`
+- contains a file `remake.yml`
+- contains a file `.projectile`
+- contains a directory `.git`
+- contains a file `.git` with contents matching `^gitdir:`
+- contains a directory `.svn`
+
+The only exception is a `.here` file, which as of here 1.1.0 takes
+precedence wherever it is found on the way up.
+
+The root is found once, when the package is loaded, and does not follow
+later changes of the working directory. If no directory fulfills any of
+the above conditions, the initial working directory is the root.

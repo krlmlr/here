@@ -1,10 +1,10 @@
 # here
 
-The here package enables easy file referencing by using the top-level
-directory of a file project to easily build file paths. This is in
-contrast to using [`setwd()`](https://rdrr.io/r/base/getwd.html), which
-is fragile and dependent on the way you order your files on your
-computer. Read more about project-oriented workflows:
+The here package helps build file paths that start at the top-level
+directory of a project. This is in contrast to using
+[`setwd()`](https://rdrr.io/r/base/getwd.html), which is fragile and
+dependent on the way you order your files on your computer. Read more
+about project-oriented workflows:
 
 - What They Forgot to Teach You About R: [“Project-oriented
   workflow”](https://rstats.wtf/projects.html) chapter by Jenny Bryan
@@ -18,7 +18,7 @@ computer. Read more about project-oriented workflows:
   projects”](https://r4ds.had.co.nz/workflow-projects.html) chapter by
   Hadley Wickham
 
-## Basic functionality
+## Basic usage
 
 For demonstration, this article uses a data analysis project that lives
 in `/home/runner/work/_temp/Library/here/demo-project` on my machine.
@@ -43,17 +43,13 @@ also download a copy.
 To start working on this project in RStudio, open the
 `demo-project.Rproj` file. This ensures that the [working
 directory](https://en.wikipedia.org/wiki/Working_directory) is set to
-`/home/runner/work/_temp/Library/here/demo-project`, the project root.
-Opening only the `.R` or the `.Rmd` file may be insufficient!
-
-Other development environments may have a different notion of a project.
-Either way, it is important that the working directory is set to the
-project root or a subdirectory of that path. You can check with:
-
-``` r
-
-setwd(project_path)
-```
+the project root. In Positron, or in VS Code with the R extension, open
+the `demo-project` folder instead, with “Open Folder”. An R session then
+starts in this folder by default. Other development environments may
+have a different notion of a project. Either way, here works once the
+project is open, which means that the working directory is the project
+root or a subdirectory of it. Opening only the `.R` or the `.Rmd` file
+may be insufficient! You can check with:
 
 ``` r
 
@@ -66,49 +62,17 @@ getwd()
 for an example where the working directory is set to a subdirectory on
 start.)
 
-### Declare the location of the current script
-
-The intended use is to add a call to
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) at the
-beginning of your script or in the first chunk of your rmarkdown
-report.[^1] This achieves the following:
-
-- The location of the current script or report within the project is
-  declared
-- The project root is initialized, consistent with the location of the
-  current script or report
-- An informative message is emitted.[^2]
-
-The first argument to
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) should be
-the path to the current file, relative to the project root. The path can
-also be split into several arguments as for
-[`here()`](https://here.r-lib.org/dev/reference/here.md), as in
-`here::i_am("prepare", "penguins.R")`. The `penguins.R` script uses:
-
-``` r
-
-here::i_am("prepare/penguins.R")
-#> here() starts at /home/runner/work/_temp/Library/here/demo-project
-```
-
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) displays
-the top-level directory of the current project. Because the project has
-a `prepare/` directory in its root that contains `penguins.R`, it is
-correctly inferred as the project root.
-
-After [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md),
-insert [`library(here)`](https://here.r-lib.org/) to make the
-[`here()`](https://here.r-lib.org/dev/reference/here.md) function
-available:[^3]
+With the project open, attach the package:
 
 ``` r
 
 library(here)
+#> here() starts at /home/runner/work/_temp/Library/here/demo-project
 ```
 
-The top-level directory is also returned from the
-[`here()`](https://here.r-lib.org/dev/reference/here.md) function:
+The message shows the project root that here has found. No further setup
+is needed. The [`here()`](https://here.r-lib.org/dev/reference/here.md)
+function returns the same directory:
 
 ``` r
 
@@ -116,27 +80,15 @@ here()
 #> [1] "/home/runner/work/_temp/Library/here/demo-project"
 ```
 
-One important distinction from the working directory is that this
-remains stable even if the working directory is changed:
+To use here without attaching it, call
+[`here::here()`](https://here.r-lib.org/dev/reference/here.md). It
+returns the same paths without showing a message.
 
-``` r
+## Project-relative paths
 
-setwd("analysis")
-getwd()
-#> [1] "/home/runner/work/_temp/Library/here/demo-project/analysis"
-here()
-#> [1] "/home/runner/work/_temp/Library/here/demo-project"
-setwd("..")
-```
-
-(I suggest to steer clear from ever changing the working directory. This
-may not always be feasible, in particular if the working directory is
-changed by code that you do not control.)
-
-### Use project-relative paths
-
-You can build a path relative to the top-level directory in order to
-build the full path to a file:
+Pass a path below the project root to
+[`here()`](https://here.r-lib.org/dev/reference/here.md) to get the full
+path to a file:
 
 ``` r
 
@@ -156,10 +108,8 @@ readr::read_csv(
 #> # ℹ 3 more variables: body_mass_g <dbl>, sex <chr>, year <dbl>
 ```
 
-This works regardless of where the associated source file lives inside
-your project. With
-[`here()`](https://here.r-lib.org/dev/reference/here.md), the path will
-always be relative to the top-level project directory.
+The path is always relative to the project root, wherever the script or
+report that builds it lives inside the project.
 
 [`here()`](https://here.r-lib.org/dev/reference/here.md) works very
 similarly to [`file.path()`](https://rdrr.io/r/base/file.path.html) or
@@ -175,19 +125,20 @@ here("data/penguins.csv")
 Like [`file.path()`](https://rdrr.io/r/base/file.path.html) and unlike
 [`fs::path()`](https://fs.r-lib.org/reference/path.html),
 [`here()`](https://here.r-lib.org/dev/reference/here.md) takes the
-components as is, so an empty string such as in
+components as is. An empty string such as in
 `here("data", "", "penguins.csv")` yields a doubled separator.
 
-As seen above, [`here()`](https://here.r-lib.org/dev/reference/here.md)
-returns absolute paths (starting with `/`, `<drive letter>:\` or `\\`).
-This makes it safe to pass these paths to other functions, even if the
-working directory is changed along the way.
+[`here()`](https://here.r-lib.org/dev/reference/here.md) returns
+absolute paths. This makes it safe to pass these paths to other
+functions, even if the working directory is changed along the way.
 
-As of version 1.0.0, absolute paths passed to
-[`here()`](https://here.r-lib.org/dev/reference/here.md) are returned
-unchanged. This means that you can safely use both absolute and
-project-relative paths in
-[`here()`](https://here.r-lib.org/dev/reference/here.md).
+If the first argument to
+[`here()`](https://here.r-lib.org/dev/reference/here.md) is an absolute
+path (starting with `/`, `\`, `~`, `<drive letter>:/` or
+`<drive letter>:\`), it is returned unchanged with the remaining
+arguments appended, whereas a later argument is always appended as is.
+This means that you can safely use both absolute and project-relative
+paths in [`here()`](https://here.r-lib.org/dev/reference/here.md).
 
 ``` r
 
@@ -198,16 +149,94 @@ here(data_path, "penguins.csv")
 #> [1] "/home/runner/work/_temp/Library/here/demo-project/data/penguins.csv"
 ```
 
+## The project root
+
+### Markers
+
+When the package is loaded, here looks at the working directory and then
+at each of its parent directories in turn. It looks for a directory that
+satisfies at least one of the following conditions:
+
+- contains a file `.here`
+- contains a file matching `[.]Rproj$` with contents matching
+  `^Version:` in the first line
+- contains a file `.vscode/settings.json`
+- contains a file `_quarto.yml`
+- contains a file `renv.lock` with contents matching `"Packages":\s*\{`
+- contains a file `DESCRIPTION` with contents matching `^Package:`
+- contains a file `remake.yml`
+- contains a file `.projectile`
+- contains a directory `.git`
+- contains a file `.git` with contents matching `^gitdir:`
+- contains a directory `.svn`
+
+An RStudio project file is only one of these markers. A Git repository,
+an R package, a Quarto project or an renv project is found in the same
+way, with no `.Rproj` file. here looks for the markers itself, so it
+finds them whichever editor the project is open in: the `.Rproj` file
+marks the demo project in Positron and VS Code as well.
+
+The `.here` file is an exception: as of here 1.1.0, the nearest such
+file in the directory hierarchy defines the project root. The output of
+[`library(here)`](https://here.r-lib.org/) and
+[`dr_here()`](https://here.r-lib.org/dev/reference/dr_here.md) indicates
+when that happens.
+
+If neither the working directory nor any of its parents has a marker,
+the working directory itself becomes the project root. This can happen
+with a folder that is opened in Positron or VS Code and is not also a
+Git repository, an R package or the like. Use
+[`set_here()`](https://here.r-lib.org/dev/reference/set_here.md) to mark
+the top of such a project, see [Mark the project with a `.here`
+file](https://here.r-lib.org/dev/articles/declare-root.html#here-file)
+in
+[`vignette("declare-root")`](https://here.r-lib.org/dev/articles/declare-root.md).
+
+### Pinned root
+
+here searches for the project root once, when the package is loaded, and
+does not look for it again. The package is loaded by its first use in
+the session: by [`library(here)`](https://here.r-lib.org/), by a call
+such as [`here::here()`](https://here.r-lib.org/dev/reference/here.md),
+or by another package that uses it. Changing the working directory
+afterwards does not change the project root:
+
+``` r
+
+setwd("analysis")
+getwd()
+#> [1] "/home/runner/work/_temp/Library/here/demo-project/analysis"
+here()
+#> [1] "/home/runner/work/_temp/Library/here/demo-project"
+setwd("..")
+```
+
+(I suggest steering clear of ever changing the working directory. This
+may not always be feasible, in particular if the working directory is
+changed by code that you do not control.)
+
+For the same reason, the project root stays the same if you move on to
+another project in the same session. This is by design: it keeps the
+interface as simple as possible, and it gently nudges you to start
+afresh when focusing on another project. [Start a fresh R
+session](https://rstats.wtf/source-and-blank-slates) for each project.
+See [Long-running
+sessions](https://here.r-lib.org/dev/articles/declare-root.html#long-running-sessions)
+in
+[`vignette("declare-root")`](https://here.r-lib.org/dev/articles/declare-root.md)
+for an escape hatch.
+
 ### Situation report
 
 The [`dr_here()`](https://here.r-lib.org/dev/reference/dr_here.md)
-function explains the reasoning behind choosing the project root:
+function shows the project root and the marker that here has found
+there:
 
 ``` r
 
 dr_here()
 #> here() starts at /home/runner/work/_temp/Library/here/demo-project.
-#> - This directory contains a file 'prepare/penguins.R'
+#> - This directory contains a file matching '[.]Rproj$' with contents matching '^Version: ' in the first line
 #> - Initial working directory: /home/runner/work/_temp/Library/here/demo-project
 #> - Current working directory: /home/runner/work/_temp/Library/here/demo-project
 ```
@@ -221,45 +250,30 @@ dr_here(show_reason = FALSE)
 #> here() starts at /home/runner/work/_temp/Library/here/demo-project
 ```
 
-### What if the working directory is wrong?
+Call [`dr_here()`](https://here.r-lib.org/dev/reference/dr_here.md)
+first if [`here()`](https://here.r-lib.org/dev/reference/here.md)
+returns a path that you do not expect.
 
-The declaration of the active file via
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) also
-protects against accidentally running the script from a working
-directory outside of your project. The example below calls
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) from the
-temporary directory, which is clearly outside our project:
+### More control
 
-``` r
+[`here()`](https://here.r-lib.org/dev/reference/here.md) has no
+arguments that change how the project root is found. A script or a
+project can declare the project root instead of leaving it to the
+working directory, see
+[`vignette("declare-root")`](https://here.r-lib.org/dev/articles/declare-root.md).
+A call to [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md)
+in a script or report takes precedence over all markers. See
+[`vignette("nested-projects")`](https://here.r-lib.org/dev/articles/nested-projects.md)
+for a project that lives inside another one. For everything beyond that,
+use the rprojroot package, see [below](#under-the-hood-rprojroot).
 
-withr::with_dir(tempdir(), {
-  print(getwd())
-  here::i_am("prepare/penguins.R")
-})
-#> [1] "/tmp/RtmpiVkvJv"
-#> Error:
-#> ! Could not find associated project in working directory or any parent directory.
-#> - Path in project: prepare/penguins.R
-#> - Current working directory: /tmp/RtmpiVkvJv
-#> Please open the project associated with this file and try again.
-```
+## Conflicts with other packages
 
-This can also happen when a file has been renamed or moved without
-updating the
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) call. In
-the future, a helper function will assist with installing and updating
-suitably formatted
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) calls in
-your scripts and reports.
-
-## Extra safety
-
-### Conflicts with other packages
-
-Other packages also export a
-[`here()`](https://here.r-lib.org/dev/reference/here.md) function.
-Loading these packages after loading here masks our
-[`here()`](https://here.r-lib.org/dev/reference/here.md) function:
+A package that is attached after here can export a
+[`here()`](https://here.r-lib.org/dev/reference/here.md) function of its
+own, which then masks our
+[`here()`](https://here.r-lib.org/dev/reference/here.md) function. One
+example is [plyr](https://github.com/hadley/plyr):
 
 ``` r
 
@@ -308,124 +322,7 @@ here()
 #> [1] "/home/runner/work/_temp/Library/here/demo-project"
 ```
 
-### Specify a unique identifier
-
-To eliminate potential confusion,
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) accepts a
-`uuid` argument. The idea is that each script and report calls
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) very
-early (in the first 100 lines) with a universally unique identifier.
-Even if a file location is reused across projects (e.g. two projects
-contain a “prepare/data.R” file), the files can be identified correctly
-if the `uuid` argument in the
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) call is
-different.
-
-If a `uuid` argument is passed to
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md):
-
-- a project root that contains a file at the specified file path is
-  searched
-- the first 100 lines of that file are read
-- for the correct file, the
-  [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) call
-  that passes this very `uuid` is among those 100 lines, and will be
-  matched
-- for the wrong file, `uuid` is not found in the text
-
-Use
-[`uuid::UUIDgenerate()`](https://rdrr.io/pkg/uuid/man/UUIDgenerate.html)
-to create universally unique identifiers:
-
-``` r
-
-uuid::UUIDgenerate()
-#> [1] "89704b03-f45f-47b4-ad73-e5029177a0b2"
-```
-
-Ensure that the `uuid` arguments are actually unique across your files!
-In the future, a helper function will assist with installing and
-updating suitably formatted
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) calls in
-your scripts and reports.
-
-## Beyond here
-
-### Change project root
-
-It is advisable to [start a fresh R
-session](https://rstats.wtf/source-and-blank-slates) as often as
-possible, especially before focusing on another project. There still may
-be legitimate cases when it is desirable to reset the project root.
-
-To start, let’s create a temporary project for demonstration:
-
-``` r
-
-temp_project_path <- tempfile()
-dir.create(temp_project_path)
-scripts_path <- file.path(temp_project_path, "scripts")
-dir.create(scripts_path)
-script_path <- file.path(scripts_path, "script.R")
-writeLines(
-  c(
-    'here::i_am("scripts/script.R")',
-    'print("Hello, world!")'
-  ),
-  script_path
-)
-fs::dir_tree(temp_project_path)
-#> /tmp/RtmpiVkvJv/file292537235292
-#> └── scripts
-#>     └── script.R
-writeLines(readLines(script_path))
-#> here::i_am("scripts/script.R")
-#> print("Hello, world!")
-```
-
-The `script.R` file contains a call to
-[`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) to
-declare its location. Running it from the current working directory will
-fail:
-
-``` r
-
-source(script_path, echo = TRUE)
-#> 
-#> > here::i_am("scripts/script.R")
-#> Error:
-#> ! Could not find associated project in working directory or any parent directory.
-#> - Path in project: scripts/script.R
-#> - Current working directory: /home/runner/work/_temp/Library/here/demo-project
-#> Please open the project associated with this file and try again.
-```
-
-To reset the project root mid-session, change the working directory with
-[`setwd()`](https://rdrr.io/r/base/getwd.html). Now, the subsequent call
-to [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) from
-within `script.R` works:
-
-``` r
-
-setwd(temp_project_path)
-```
-
-``` r
-
-source(script_path, echo = TRUE)
-#> 
-#> > here::i_am("scripts/script.R")
-#> here() starts at /tmp/RtmpiVkvJv/file292537235292
-#> 
-#> > print("Hello, world!")
-#> [1] "Hello, world!"
-```
-
-To reiterate: a fresh session is almost always the better, cleaner,
-safer, and more robust solution. Use this approach only as a last
-resort.
-
-### Under the hood: rprojroot
+## Under the hood: rprojroot
 
 The here package has a very simple and restricted interface, by design.
 The underlying logic is provided by the much more powerful rprojroot
@@ -447,16 +344,3 @@ find_root(is_rstudio_project, file.path(project_path, "analysis"))
 Arbitrary criteria can be defined. See
 [`vignette("rprojroot", package = "rprojroot")`](https://rprojroot.r-lib.org/articles/rprojroot.html)
 for an introduction.
-
-[^1]: Prior to version 1.0.0, it was recommended to attach the here
-    package via [`library(here)`](https://here.r-lib.org/). This still
-    works, but is no longer the recommended approach.
-
-[^2]: [`library(here)`](https://here.r-lib.org/) no longer emits an
-    informative message if
-    [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md) has
-    been called before.
-
-[^3]: [`library(here)`](https://here.r-lib.org/) emits a message that
-    may be confusing if followed by the message from
-    [`here::i_am()`](https://here.r-lib.org/dev/reference/i_am.md).
