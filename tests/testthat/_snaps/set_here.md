@@ -12,11 +12,11 @@
 # set_here() messages for another directory
 
     Code
-      set_here("sub")
+      set_here(other)
     Message
       Created file .here in <directory> . To use it, start a new R session in that directory, or call `setwd("<directory>")` and then `here::i_am(".here")` in this session.
     Code
-      set_here("sub")
+      set_here(other)
     Message
       File .here already exists in <directory> . To use it, start a new R session in that directory, or call `setwd("<directory>")` and then `here::i_am(".here")` in this session.
 

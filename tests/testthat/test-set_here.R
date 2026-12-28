@@ -361,7 +361,14 @@ test_that("set_here() fails if .here is a directory", {
   expect_identical(list.files(sub, all.files = TRUE, no.. = TRUE), ".here")
   expect_identical(list.files(file.path(sub, ".here"), all.files = TRUE, no.. = TRUE), character())
 
-  # A directory is not a marker, `here::i_am(".here")` looks for a file
+  # A directory is not a marker, `here::i_am(".here")` looks for a file.
+  # A `.here` file above the temporary directory would make the call succeed.
+  # Without a marker above, the project root is the directory where the search starts.
+  local_here(sub)
+  skip_if_not(
+    identical(normalizePath(here(), winslash = "/"), normalizePath(sub, winslash = "/")),
+    "A marker above the temporary directory"
+  )
   withr::local_dir(sub)
   expect_error(here::i_am(".here"), "Could not find associated project")
 })
@@ -385,17 +392,16 @@ test_that("set_here() messages for another directory", {
   skip_if_not_installed("withr")
 
   dir <- withr::local_tempdir()
-  sub <- file.path(dir, "sub")
-  dir.create(sub)
+  other <- withr::local_tempdir()
   # To reset later on
   local_here(tempdir())
   withr::local_dir(dir)
 
-  expect_snapshot(transform = scrub_dir(sub), {
-    set_here("sub")
-    set_here("sub")
+  expect_snapshot(transform = scrub_dir(other), {
+    set_here(other)
+    set_here(other)
   })
-  expect_identical(file.size(file.path(sub, ".here")), 0)
+  expect_identical(file.size(file.path(other, ".here")), 0)
 })
 
 test_that("set_here() messages for the project root of this session", {
@@ -432,7 +438,8 @@ test_that("set_here() prints nothing with `verbose = FALSE`", {
   dir <- withr::local_tempdir()
   withr::local_dir(dir)
 
-  expect_snapshot({
+  # Nothing is printed, the transform is there in case that changes
+  expect_snapshot(transform = scrub_dir(dir), {
     set_here(verbose = FALSE)
     set_here(verbose = FALSE)
   })
