@@ -53,13 +53,13 @@ dir.create(project)
 old <- setwd(project)
 
 set_here()
-#> Created file .here in /tmp/RtmpTtulcc/project2a66a315e7a . Please start a new R session in the new project directory.
+#> Created file .here in /tmp/RtmprXWZ9D/project2a9411300a67 . Please start a new R session in the new project directory.
 list.files(all.files = TRUE, no.. = TRUE)
 #> [1] ".here"
 
 # An existing file is kept.
 set_here()
-#> File .here already exists in /tmp/RtmpTtulcc/project2a66a315e7a
+#> File .here already exists in /tmp/RtmprXWZ9D/project2a9411300a67
 
 # Cleanup
 setwd(old)
