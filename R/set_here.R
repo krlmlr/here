@@ -17,7 +17,7 @@
 #' Call [dr_here()] to see which marker was used.
 #'
 #' @param path `[character(1)]`\cr
-#'   Directory where to create `.here` file, defaults to the current directory.
+#'   Existing directory where to create `.here` file, defaults to the current directory.
 #' @param verbose `[logical(1)]`\cr
 #'   Verbose output, defaults to `TRUE`.
 #' @return The absolute path of the `.here` file, a character scalar, invisibly.
@@ -43,6 +43,7 @@
 #' }
 #' @export
 set_here <- function(path = ".", verbose = TRUE) {
+  check_dir_path(path)
   path <- normalizePath(path)
   file_path <- file.path(path, ".here")
 
@@ -67,6 +68,14 @@ set_here <- function(path = ".", verbose = TRUE) {
   }
 
   invisible(file_path)
+}
+
+# Runs before `normalizePath()`, which returns `""` for `""`: `file.path("", ".here")` is in the root of the file system.
+check_dir_path <- function(path) {
+  check_path_component(path, "`path`")
+  if (!nzchar(path) || !dir.exists(path)) {
+    stop("`path` is not an existing directory: ", encodeString(path, quote = "\""), call. = FALSE)
+  }
 }
 
 set_here_hint <- function(path) {

@@ -458,3 +458,99 @@ test_that("set_here() does not change the project root", {
   suppressMessages(set_here())
   expect_identical(here(), root)
 })
+
+test_that("set_here() fails if path does not exist", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  msg <- "`path` is not an existing directory: \"no-such-directory\""
+  expect_no_warning(expect_error(set_here("no-such-directory"), msg, fixed = TRUE))
+  expect_no_warning(expect_error(set_here("no-such-directory", verbose = FALSE), msg, fixed = TRUE))
+  expect_identical(list.files(dir, all.files = TRUE, no.. = TRUE), character())
+})
+
+test_that("set_here() fails if path is a file", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  writeLines("1", "file.txt")
+
+  msg <- "`path` is not an existing directory: \"file.txt\""
+  expect_no_warning(expect_error(set_here("file.txt"), msg, fixed = TRUE))
+  expect_identical(list.files(dir, all.files = TRUE, no.. = TRUE), "file.txt")
+  expect_identical(readLines("file.txt"), "1")
+})
+
+test_that("set_here() rejects an empty path", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  # Only the check is called: if it let `""` pass, `set_here("")` would write into the root of the file system.
+  # The other tests show that `set_here()` runs the check before it writes.
+  expect_no_warning(expect_error(check_dir_path(""), "`path` is not an existing directory: \"\"", fixed = TRUE))
+  expect_identical(list.files(dir, all.files = TRUE, no.. = TRUE), character())
+})
+
+test_that("set_here() fails if path is not a single string", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, "sub"))
+  withr::local_dir(dir)
+
+  msg <- "`path` must be a character vector of length one and not `NA`."
+  for (path in list(NA_character_, NULL, character(), c(".", "sub"), 1)) {
+    expect_no_warning(expect_error(set_here(path), msg, fixed = TRUE))
+  }
+  expect_identical(list.files(dir, all.files = TRUE, recursive = TRUE, include.dirs = TRUE, no.. = TRUE), "sub")
+})
+
+test_that("set_here() messages for an invalid path", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+
+  expect_snapshot(error = TRUE, transform = scrub_dir(dir), {
+    set_here("no-such-directory")
+  })
+  expect_snapshot(error = TRUE, transform = scrub_dir(dir), {
+    set_here(NA_character_)
+  })
+  expect_identical(list.files(dir, all.files = TRUE, no.. = TRUE), character())
+})
+
+test_that("set_here() accepts relative and absolute paths, with and without a trailing slash", {
+  skip_if_not_installed("withr")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(sub)
+  withr::local_dir(dir)
+  file_path <- file.path(normalizePath(sub), ".here")
+
+  for (path in c("sub", "sub/", normalizePath(sub), paste0(normalizePath(sub, winslash = "/"), "/"))) {
+    expect_identical(set_here(path, verbose = FALSE), file_path)
+    expect_true(file.exists(file_path))
+    unlink(file_path)
+  }
+})
+
+test_that("set_here() accepts a symbolic link to a directory", {
+  skip_if_not_installed("withr")
+  skip_on_os("windows")
+
+  dir <- withr::local_tempdir()
+  sub <- file.path(dir, "sub")
+  dir.create(sub)
+  withr::local_dir(dir)
+  skip_if_not(file.symlink("sub", "link"), "Symbolic links")
+
+  expect_identical(set_here("link", verbose = FALSE), file.path(normalizePath(sub), ".here"))
+  expect_true(file.exists(file.path(sub, ".here")))
+})

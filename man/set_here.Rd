@@ -8,7 +8,7 @@ set_here(path = ".", verbose = TRUE)
 }
 \arguments{
 \item{path}{\verb{[character(1)]}\cr
-Directory where to create \code{.here} file, defaults to the current directory.}
+Existing directory where to create \code{.here} file, defaults to the current directory.}
 
 \item{verbose}{\verb{[logical(1)]}\cr
 Verbose output, defaults to \code{TRUE}.}
