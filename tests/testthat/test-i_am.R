@@ -213,7 +213,7 @@ test_that("i_am() overrides a `.here` file and drops its note", {
   expect_message(here::i_am("posts/first.qmd"), paste0("here() starts at ", root, "/website"), fixed = TRUE)
 
   expect_identical(here(), file.path(root, "website"))
-  expect_null(.root_env$root$overridden_dir)
+  expect_null(.root_env$root$overridden)
   expect_identical(
     format_dr_here(show_reason = TRUE),
     paste0(
@@ -224,4 +224,26 @@ test_that("i_am() overrides a `.here` file and drops its note", {
     )
   )
   expect_null(startup_message())
+})
+
+test_that("i_am() records the reason when it is called", {
+  root <- local_tree("analysis/report.R")
+  local_here(root)
+  withr::local_dir(root)
+  # Without a final newline, reading the file gives a warning
+  cat("some-identifier", file = "analysis/report.R")
+
+  suppressWarnings(
+    expect_message(here::i_am("analysis/report.R", uuid = "some-identifier"), "starts at")
+  )
+  dr <- format_dr_here(show_reason = TRUE)
+  expect_match(
+    dr,
+    "\n- This directory contains a file 'analysis/report.R' with contents 'some-identifier'",
+    fixed = TRUE
+  )
+
+  unlink("analysis/report.R")
+
+  expect_identical(format_dr_here(show_reason = TRUE), dr)
 })

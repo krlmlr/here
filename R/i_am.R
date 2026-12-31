@@ -71,7 +71,7 @@ i_am <- function(..., uuid = NULL) {
   )
 
   set_root_crit(criterion)
-  set_fix_fun(root_fun, i_am = TRUE)
+  set_fix_fun(root_fun, i_am = TRUE, reason = root_desc_or_null(criterion, root_fun()))
   dr_here(show_reason = FALSE)
   invisible()
 }

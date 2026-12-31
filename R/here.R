@@ -58,38 +58,52 @@ do_refresh_here <- function(path) {
     # A `.here` file that the search finds takes precedence over the other markers, also over nearer ones.
     # The search is rprojroot's, which gives up after 100 levels.
     # The nearest marker is in the same directory or below it.
-    # The directory of a marker below it is remembered for `dr_here()` and for the startup message.
-    overridden_dir <- NULL
-    if (!is.null(by_any_marker) && by_any_marker$dir != by_here_file$dir) {
-      overridden_dir <- by_any_marker$dir
+    # A marker below it is recorded for `dr_here()` and for the startup message.
+    overridden <- NULL
+    if (!is.null(by_any_marker) && by_any_marker$dir != by_here_file$dir && !is.null(by_any_marker$desc)) {
+      overridden <- by_any_marker[c("dir", "desc")]
     }
-    set_fix_fun(by_here_file$f, i_am = FALSE, overridden_dir = overridden_dir)
+    set_fix_fun(by_here_file$f, i_am = FALSE, reason = by_here_file$desc, overridden = overridden)
   } else if (!is.null(by_any_marker)) {
-    set_fix_fun(by_any_marker$f, i_am = FALSE)
+    set_fix_fun(by_any_marker$f, i_am = FALSE, reason = by_any_marker$desc)
   } else {
     set_fix_fun(from_wd$make_fix_file(path = path), i_am = FALSE)
   }
 }
 
 # The nearest directory that satisfies `criterion`, starting at `path` and walking up, as a list:
-# the function that builds paths below it (`f`) and its path (`dir`).
+# the function that builds paths below it (`f`), its path (`dir`),
+# and the description of its marker (`desc`, see `root_desc_or_null()`).
 # Returns `NULL` if there is no such directory.
 find_root_or_null <- function(criterion, path) {
   tryCatch(
     {
       f <- criterion$make_fix_file(path = path)
-      list(f = f, dir = f())
+      dir <- f()
+      list(f = f, dir = dir, desc = root_desc_or_null(criterion, dir))
     },
     error = function(e) NULL
   )
 }
 
-set_fix_fun <- function(f, i_am, overridden_dir = NULL) {
+# The description of the first marker in `dir` that satisfies `criterion`, or `NULL` if it cannot be determined.
+# A failure here must not lose the root that was found.
+# The search has read the same files just before, so their warnings are not shown a second time.
+root_desc_or_null <- function(criterion, dir) {
+  suppressWarnings(
+    tryCatch(get_root_desc(criterion, dir), error = function(e) NULL)
+  )
+}
+
+# Records the root and what the messages say about it, as of the time when the root is determined.
+# `reason` describes the marker of the root, `NULL` if the working directory is the root for lack of one.
+# `overridden` holds `dir` and `desc` of a nearer directory that a `.here` file took precedence over, or is `NULL`.
+set_fix_fun <- function(f, i_am, reason = NULL, overridden = NULL) {
   force(f)
   force(i_am)
   .root_env$root$f <- f
   .root_env$root$wd <- getwd()
   .root_env$root$i_am <- i_am
-  # The nearer directory that a `.here` file took precedence over, unset by `NULL`.
-  .root_env$root$overridden_dir <- overridden_dir
+  .root_env$root$reason <- reason
+  .root_env$root$overridden <- overridden
 }
