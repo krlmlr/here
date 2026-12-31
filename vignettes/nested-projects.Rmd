@@ -11,15 +11,18 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
+  error = FALSE
 )
+
+# Suggested packages may be missing.
+# The chunks that need one are then not run, in full or in part.
+has_fs <- requireNamespace("fs", quietly = TRUE)
 
 # here finds the project root when it is loaded.
 # Unloading it makes the chunks that follow behave like a new R session that starts in `path`.
 # After unloading, `library(here)` and `here::` load the first copy on the library path.
 # A copy that is loaded from elsewhere, such as a development version loaded by `pkgload::load_all()`,
 # would be replaced by that copy or by none, so the article stops rather than show the output of other code.
-# The hidden chunks set `error = FALSE`, so that the article also stops if here cannot be unloaded.
 here_loaded <- normalizePath(find.package("here"))
 here_installed <- normalizePath(find.package("here", .libPaths(), quiet = TRUE))
 if (!identical(here_loaded, here_installed)) {
@@ -72,14 +75,14 @@ each with an added `.git` directory, because a package cannot contain hidden fil
 
 A repository holds data and a Quarto site that reads the data:
 
-```{r echo = FALSE}
+```{r echo = FALSE, eval = has_fs}
 fs::dir_tree(study_path, all = TRUE)
 ```
 
 Quarto renders `index.qmd` with `site/` as the working directory.
 The nearest marker is `site/_quarto.yml`, so the paths start at the site and not at the repository:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 new_session(file.path(study_path, "site"))
 ```
 
@@ -98,7 +101,7 @@ here::set_here(study_path)
 
 A new session in `site/` starts at the repository, and the message names the marker that was passed over:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 new_session(file.path(study_path, "site"))
 ```
 
@@ -111,7 +114,7 @@ here("data", "answers.csv")
 
 Without a `.here` file, a call to `here::i_am()` at the top of each script or report does the same, with the path as seen from the repository:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 # The example that follows is for a repository without a `.here` file.
 unlink(file.path(study_path, ".here"))
 new_session(file.path(study_path, "site"))
@@ -128,14 +131,14 @@ A call to `here::i_am()` in each script or report is the alternative, because it
 
 An app lives in a subdirectory of a repository, is developed from the top of the repository, and is deployed alone:
 
-```{r echo = FALSE}
+```{r echo = FALSE, eval = has_fs}
 fs::dir_tree(dashboard_path, all = TRUE)
 ```
 
 here looks at the working directory and above, never below.
 A session that starts in `dashboard/` has its project root there, and the path to the data lacks `app/`:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 new_session(dashboard_path)
 ```
 
@@ -151,7 +154,7 @@ Run in the console of a session in `dashboard/`, the call fails and the project 
 For that case, change the working directory to `app/` before the call,
 see [Change the project root](declare-root.html#change-the-project-root) in `vignette("declare-root")`.
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 # The same session: Shiny changes the working directory, and here stays loaded.
 knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
 ```
@@ -164,7 +167,7 @@ here("data", "sales.csv")
 
 The same call works in a copy of `app/` alone, where no directory has a marker:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 new_session(file.path(server_path, "app"))
 ```
 
@@ -183,7 +186,7 @@ It contains a set of prebuilt _root criteria_ that separate the logic of detecti
 Each criterion makes a function that works like `here()`, with a root that is found once, when the function is created.
 This one starts at the Git repository, in a session that starts in `dashboard/app/`:
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 knitr::opts_knit$set(root.dir = file.path(dashboard_path, "app"))
 ```
 

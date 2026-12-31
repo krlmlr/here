@@ -11,8 +11,12 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  error = !identical(Sys.getenv("IN_PKGDOWN"), "true")
+  error = FALSE
 )
+
+# Suggested packages may be missing.
+# The chunks that need one are then not run, in full or in part.
+has_fs <- requireNamespace("fs", quietly = TRUE)
 
 project_path <- system.file("demo-project", package = "here")
 
@@ -50,7 +54,7 @@ The path will most likely be different on your machine, the here package helps d
 
 The project has the following structure:
 
-```{r echo = FALSE}
+```{r echo = FALSE, eval = has_fs}
 fs::dir_tree(project_path)
 ```
 
@@ -60,7 +64,7 @@ When `report.Rmd` is rendered, the working directory is internally set to `<proj
 setwd(file.path(project_path, "analysis"))
 ```
 
-```{r include = FALSE, error = FALSE}
+```{r include = FALSE}
 knitr::opts_knit$set(root.dir = file.path(project_path, "analysis"))
 ```
 
