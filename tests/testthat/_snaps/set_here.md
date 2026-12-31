@@ -46,3 +46,19 @@
       set_here(verbose = FALSE)
       set_here(verbose = FALSE)
 
+# set_here() messages for an invalid path
+
+    Code
+      set_here("no-such-directory")
+    Condition
+      Error:
+      ! `path` is not an existing directory: "no-such-directory"
+
+---
+
+    Code
+      set_here(NA_character_)
+    Condition
+      Error:
+      ! `path` must be a character vector of length one and not `NA`.
+
