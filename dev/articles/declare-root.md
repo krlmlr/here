@@ -28,7 +28,7 @@ folder_path <- file.path(tempfile(), "folder")
 dir.create(file.path(folder_path, "scripts"), recursive = TRUE)
 writeLines('print("Hello, world!")', file.path(folder_path, "scripts", "script.R"))
 fs::dir_tree(folder_path)
-#> /tmp/RtmpmNRmDj/file2b8c775f4186/folder
+#> /tmp/RtmpQ2kZQ8/file213b566fdc7/folder
 #> └── scripts
 #>     └── script.R
 ```
@@ -39,7 +39,7 @@ any project, and falls back to the working directory:
 ``` r
 
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c775f4186/folder/scripts
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b566fdc7/folder/scripts
 ```
 
 Use [`set_here()`](https://here.r-lib.org/dev/reference/set_here.md) to
@@ -48,9 +48,9 @@ define the project root:
 ``` r
 
 here::set_here(folder_path)
-#> Created file .here in /tmp/RtmpmNRmDj/file2b8c775f4186/folder . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
+#> Created file .here in /tmp/RtmpQ2kZQ8/file213b566fdc7/folder . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 fs::dir_tree(folder_path, all = TRUE)
-#> /tmp/RtmpmNRmDj/file2b8c775f4186/folder
+#> /tmp/RtmpQ2kZQ8/file213b566fdc7/folder
 #> ├── .here
 #> └── scripts
 #>     └── script.R
@@ -61,7 +61,7 @@ A new session that starts in `scripts/` finds the file:
 ``` r
 
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c775f4186/folder
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b566fdc7/folder
 ```
 
 As of here 1.1.0, the file also takes precedence over the other markers
@@ -76,9 +76,9 @@ survey_path <- file.path(tempfile(), "survey")
 dir.create(file.path(survey_path, "report"), recursive = TRUE)
 writeLines(character(), file.path(survey_path, "report", "_quarto.yml"))
 here::set_here(survey_path)
-#> Created file .here in /tmp/RtmpmNRmDj/file2b8c235af9cd/survey . To use it, start a new R session in that directory, or call `setwd("/tmp/RtmpmNRmDj/file2b8c235af9cd/survey")` and then `here::i_am(".here")` in this session.
+#> Created file .here in /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey . To use it, start a new R session in that directory, or call `setwd("/tmp/RtmpQ2kZQ8/file213b1e14bd14/survey")` and then `here::i_am(".here")` in this session.
 fs::dir_tree(survey_path, all = TRUE)
-#> /tmp/RtmpmNRmDj/file2b8c235af9cd/survey
+#> /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey
 #> ├── .here
 #> └── report
 #>     └── _quarto.yml
@@ -89,12 +89,12 @@ A new session that starts in `survey/` finds the file:
 ``` r
 
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c235af9cd/survey
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey
 dr_here()
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c235af9cd/survey.
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey.
 #> - This directory contains a file '.here'
-#> - Initial working directory: /tmp/RtmpmNRmDj/file2b8c235af9cd/survey
-#> - Current working directory: /tmp/RtmpmNRmDj/file2b8c235af9cd/survey
+#> - Initial working directory: /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey
+#> - Current working directory: /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey
 ```
 
 The file decides even when a directory nearer to the working directory
@@ -104,8 +104,8 @@ over `_quarto.yml`, with an explicit message:
 ``` r
 
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c235af9cd/survey
-#> - The '.here' file in this directory takes precedence over /tmp/RtmpmNRmDj/file2b8c235af9cd/survey/report, which contains a file '_quarto.yml'
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey
+#> - The '.here' file in this directory takes precedence over /tmp/RtmpQ2kZQ8/file213b1e14bd14/survey/report, which contains a file '_quarto.yml'
 ```
 
 [`dr_here()`](https://here.r-lib.org/dev/reference/dr_here.md) shows the
@@ -147,11 +147,11 @@ project:
 ``` r
 
 getwd()
-#> [1] "/tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project"
+#> [1] "/tmp/RtmpQ2kZQ8/file213b62c7066a/other-project"
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 here("data", "penguins.csv")
-#> [1] "/tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project/data/penguins.csv"
+#> [1] "/tmp/RtmpQ2kZQ8/file213b62c7066a/other-project/data/penguins.csv"
 ```
 
 The path points into the other project, without any error or warning. A
@@ -192,7 +192,7 @@ here::i_am("prepare/penguins.R")
 #> Error:
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: prepare/penguins.R
-#> - Current working directory: /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> - Current working directory: /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 #> Please open the project associated with this file and try again.
 ```
 
@@ -264,7 +264,7 @@ project root:
 ``` r
 
 here::i_am("prepare/penguins.R")
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 ```
 
 The `uuid` argument guards against a different file at the same path,
@@ -288,7 +288,7 @@ here::i_am("prepare/penguins.R", uuid = "115147ca-fedd-42ca-8650-2cb3dad0aebc")
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: prepare/penguins.R
 #> - File must contain: 115147ca-fedd-42ca-8650-2cb3dad0aebc
-#> - Current working directory: /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> - Current working directory: /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 #> Please open the project associated with this file and try again.
 ```
 
@@ -299,7 +299,7 @@ to create a universally unique identifier:
 ``` r
 
 uuid::UUIDgenerate()
-#> [1] "4f1a4a81-8c5b-4bc2-89ca-d55bb4c1ea2b"
+#> [1] "094b013f-90b6-4baa-a234-a0e3a125fe84"
 ```
 
 Each file needs an identifier of its own: create a new one when you save
@@ -335,7 +335,7 @@ writeLines(
   script_path
 )
 fs::dir_tree(temp_project_path)
-#> /tmp/RtmpmNRmDj/file2b8c29998e64
+#> /tmp/RtmpQ2kZQ8/file213b41383d95
 #> └── scripts
 #>     └── script.R
 writeLines(readLines(script_path))
@@ -356,7 +356,7 @@ source(script_path, echo = TRUE)
 #> Error:
 #> ! Could not find associated project in working directory or any parent directory.
 #> - Path in project: scripts/script.R
-#> - Current working directory: /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> - Current working directory: /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 #> Please open the project associated with this file and try again.
 ```
 
@@ -375,7 +375,7 @@ setwd(temp_project_path)
 source(script_path, echo = TRUE)
 #> 
 #> > here::i_am("scripts/script.R")
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c29998e64
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b41383d95
 #> 
 #> > print("Hello, world!")
 #> [1] "Hello, world!"
@@ -402,7 +402,7 @@ to a new directory:
 ``` r
 
 library(here)
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b62c7066a/other-project
 new_path <- file.path(tempfile(), "new-project")
 dir.create(new_path, recursive = TRUE)
 ```
@@ -411,13 +411,13 @@ dir.create(new_path, recursive = TRUE)
 
 setwd(new_path)
 here()
-#> [1] "/tmp/RtmpmNRmDj/file2b8c6fbc69a6/other-project"
+#> [1] "/tmp/RtmpQ2kZQ8/file213b62c7066a/other-project"
 here::set_here()
-#> Created file .here in /tmp/RtmpmNRmDj/file2b8c773cb23e/new-project . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
+#> Created file .here in /tmp/RtmpQ2kZQ8/file213b76ea5217/new-project . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 here::i_am(".here")
-#> here() starts at /tmp/RtmpmNRmDj/file2b8c773cb23e/new-project
+#> here() starts at /tmp/RtmpQ2kZQ8/file213b76ea5217/new-project
 here()
-#> [1] "/tmp/RtmpmNRmDj/file2b8c773cb23e/new-project"
+#> [1] "/tmp/RtmpQ2kZQ8/file213b76ea5217/new-project"
 ```
 
 These lines are for the console only: a script or report declares its

@@ -16,7 +16,7 @@ The examples use copies of the two example projects in
 
 A repository holds data and a Quarto site that reads the data:
 
-    #> /tmp/Rtmpck6X7P/file2c1579cf2b35/study
+    #> /tmp/RtmpJnizeY/file21c6560ccf24/study
     #> ├── .git
     #> ├── data
     #> │   └── answers.csv
@@ -31,9 +31,9 @@ not at the repository:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study/site
+#> here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study/site
 here("data", "answers.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c1579cf2b35/study/site/data/answers.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c6560ccf24/study/site/data/answers.csv"
 ```
 
 As of here 1.1.0, one `.here` file at the top of the repository changes
@@ -46,7 +46,7 @@ path of the repository shown above:
 ``` r
 
 here::set_here(study_path)
-#> Created file .here in /tmp/Rtmpck6X7P/file2c1579cf2b35/study . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
+#> Created file .here in /tmp/RtmpJnizeY/file21c6560ccf24/study . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 ```
 
 A new session in `site/` starts at the repository, and the message names
@@ -55,10 +55,10 @@ the marker that was passed over:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study
-#> - The '.here' file in this directory takes precedence over /tmp/Rtmpck6X7P/file2c1579cf2b35/study/site, which contains a file '_quarto.yml'
+#> here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study
+#> - The '.here' file in this directory takes precedence over /tmp/RtmpJnizeY/file21c6560ccf24/study/site, which contains a file '_quarto.yml'
 here("data", "answers.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c1579cf2b35/study/data/answers.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c6560ccf24/study/data/answers.csv"
 ```
 
 [`here::here()`](https://here.r-lib.org/dev/reference/here.md) gives the
@@ -73,7 +73,7 @@ the repository:
 ``` r
 
 here::i_am("site/index.qmd")
-#> here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study
+#> here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study
 ```
 
 An unwanted `.here` file further up loses to a `.here` file in the
@@ -86,7 +86,7 @@ script or report is the alternative, because it overrides all markers.
 An app lives in a subdirectory of a repository, is developed from the
 top of the repository, and is deployed alone:
 
-    #> /tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard
+    #> /tmp/RtmpJnizeY/file21c66dc7714c/dashboard
     #> ├── .git
     #> └── app
     #>     ├── app.R
@@ -100,9 +100,9 @@ the data lacks `app/`:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard
+#> here() starts at /tmp/RtmpJnizeY/file21c66dc7714c/dashboard
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/data/sales.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/data/sales.csv"
 ```
 
 Shiny runs an app with the directory of the app as the working
@@ -119,11 +119,11 @@ in
 ``` r
 
 getwd()
-#> [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app"
+#> [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app"
 here::i_am("app.R")
-#> here() starts at /tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app
+#> here() starts at /tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app/data/sales.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app/data/sales.csv"
 ```
 
 The same call works in a copy of `app/` alone, where no directory has a
@@ -132,12 +132,12 @@ marker:
 ``` r
 
 getwd()
-#> [1] "/tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app"
+#> [1] "/tmp/RtmpJnizeY/file21c620dce9c6/server/app"
 here::i_am("app.R")
-#> here() starts at /tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app
+#> here() starts at /tmp/RtmpJnizeY/file21c620dce9c6/server/app
 library(here)
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app/data/sales.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c620dce9c6/server/app/data/sales.csv"
 ```
 
 ## Build your own `here()`
@@ -159,7 +159,7 @@ my_here <- rprojroot::is_git_root$make_fix_file()
 formals(my_here)
 #> $...
 my_here("app", "data", "sales.csv")
-#> [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app/data/sales.csv"
+#> [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app/data/sales.csv"
 ```
 
 [`rprojroot::is_r_package`](https://rprojroot.r-lib.org/reference/criteria.html)

@@ -65,7 +65,7 @@
       <h1>Projects inside other projects</h1>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/r-lib/here/blob/main/vignettes/nested-projects.Rmd" class="external-link"><code>vignettes/nested-projects.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/r-lib/here/blob/claude/release-1.1.0/vignettes/nested-projects.Rmd" class="external-link"><code>vignettes/nested-projects.Rmd</code></a></small>
       <div class="d-none name"><code>nested-projects.Rmd</code></div>
     </div>
 
@@ -85,7 +85,7 @@ hidden files.</p>
 <h2 id="the-root-is-above-a-nearer-marker">The root is above a nearer marker<a class="anchor" aria-label="anchor" href="#the-root-is-above-a-nearer-marker"></a>
 </h2>
 <p>A repository holds data and a Quarto site that reads the data:</p>
-<pre><code><span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpck6X7P/file2c1579cf2b35/study</span></span></span>
+<pre><code><span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpJnizeY/file21c6560ccf24/study</span></span></span>
 <span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">.git</span></span></span>
 <span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">data</span></span></span>
 <span><span class="co">#&gt; │   └── answers.csv</span></span>
@@ -97,9 +97,9 @@ working directory. The nearest marker is <code>site/_quarto.yml</code>,
 so the paths start at the site and not at the repository:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study/site</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study/site</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"answers.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c1579cf2b35/study/site/data/answers.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c6560ccf24/study/site/data/answers.csv"</span></span></code></pre></div>
 <p>As of here 1.1.0, one <code>.here</code> file at the top of the
 repository changes this for all scripts and reports below it. Commit the
 file with the project, because a clone without it falls back to the
@@ -108,15 +108,15 @@ that it is given, and <code>study_path</code> holds the path of the
 repository shown above:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/set_here.html">set_here</a></span><span class="op">(</span><span class="va">study_path</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Created file .here in /tmp/Rtmpck6X7P/file2c1579cf2b35/study . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.</span></span></code></pre></div>
+<span><span class="co">#&gt; Created file .here in /tmp/RtmpJnizeY/file21c6560ccf24/study . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.</span></span></code></pre></div>
 <p>A new session in <code>site/</code> starts at the repository, and the
 message names the marker that was passed over:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study</span></span>
-<span><span class="co">#&gt; - The '.here' file in this directory takes precedence over /tmp/Rtmpck6X7P/file2c1579cf2b35/study/site, which contains a file '_quarto.yml'</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study</span></span>
+<span><span class="co">#&gt; - The '.here' file in this directory takes precedence over /tmp/RtmpJnizeY/file21c6560ccf24/study/site, which contains a file '_quarto.yml'</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"answers.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c1579cf2b35/study/data/answers.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c6560ccf24/study/data/answers.csv"</span></span></code></pre></div>
 <p><code><a href="../reference/here.html">here::here()</a></code> gives the same paths and shows no such
 message when the package is used without attaching it.</p>
 <p>Without a <code>.here</code> file, a call to
@@ -124,7 +124,7 @@ message when the package is used without attaching it.</p>
 same, with the path as seen from the repository:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"site/index.qmd"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c1579cf2b35/study</span></span></code></pre></div>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c6560ccf24/study</span></span></code></pre></div>
 <p>An unwanted <code>.here</code> file further up loses to a
 <code>.here</code> file in the project itself, because the nearest one
 decides. A call to <code><a href="../reference/i_am.html">here::i_am()</a></code> in each script or report is
@@ -135,7 +135,7 @@ the alternative, because it overrides all markers.</p>
 </h2>
 <p>An app lives in a subdirectory of a repository, is developed from the
 top of the repository, and is deployed alone:</p>
-<pre><code><span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard</span></span></span>
+<pre><code><span><span class="co">#&gt; <span style="color: #0000BB; font-weight: bold;">/tmp/RtmpJnizeY/file21c66dc7714c/dashboard</span></span></span>
 <span><span class="co">#&gt; ├── <span style="color: #0000BB; font-weight: bold;">.git</span></span></span>
 <span><span class="co">#&gt; └── <span style="color: #0000BB; font-weight: bold;">app</span></span></span>
 <span><span class="co">#&gt;     ├── <span style="color: #00BB00;">app.R</span></span></span>
@@ -146,9 +146,9 @@ that starts in <code>dashboard/</code> has its project root there, and
 the path to the data lacks <code>app/</code>:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c66dc7714c/dashboard</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"sales.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/data/sales.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/data/sales.csv"</span></span></code></pre></div>
 <p>Shiny runs an app with the directory of the app as the working
 directory. A call to <code>here::i_am("app.R")</code> at the top of
 <code>app.R</code> therefore finds the file right there, and declares
@@ -160,21 +160,21 @@ stays as it is. For that case, change the working directory to
 root</a> in <code><a href="../articles/declare-root.html">vignette("declare-root")</a></code>.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app"</span></span>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app"</span></span>
 <span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"app.R"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"sales.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app/data/sales.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app/data/sales.csv"</span></span></code></pre></div>
 <p>The same call works in a copy of <code>app/</code> alone, where no
 directory has a marker:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/getwd.html" class="external-link">getwd</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app"</span></span>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c620dce9c6/server/app"</span></span>
 <span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"app.R"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app</span></span>
+<span><span class="co">#&gt; here() starts at /tmp/RtmpJnizeY/file21c620dce9c6/server/app</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"sales.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c1510d5e0ca/server/app/data/sales.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c620dce9c6/server/app/data/sales.csv"</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="build-your-own-here">Build your own <code>here()</code><a class="anchor" aria-label="anchor" href="#build-your-own-here"></a>
@@ -192,7 +192,7 @@ that starts in <code>dashboard/app/</code>:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/formals.html" class="external-link">formals</a></span><span class="op">(</span><span class="va">my_here</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $...</span></span>
 <span><span class="fu">my_here</span><span class="op">(</span><span class="st">"app"</span>, <span class="st">"data"</span>, <span class="st">"sales.csv"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "/tmp/Rtmpck6X7P/file2c153b9c7fc5/dashboard/app/data/sales.csv"</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] "/tmp/RtmpJnizeY/file21c66dc7714c/dashboard/app/data/sales.csv"</span></span></code></pre></div>
 <p><code><a href="https://rprojroot.r-lib.org/reference/criteria.html" class="external-link">rprojroot::is_r_package</a></code> and the other criteria in
 <code><a href="https://rprojroot.r-lib.org/reference/criteria.html" class="external-link">?rprojroot::criteria</a></code> work in the same way.</p>
 <p>The downside of this approach is that the somewhat awkward

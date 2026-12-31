@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/r-lib/here/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/r-lib/here/blob/claude/release-1.1.0/DESCRIPTION)
 
 Müller K (2026). *here: A Simpler Way to Find Your Files*. R package
 version 1.0.2.9026, <https://here.r-lib.org/>.
