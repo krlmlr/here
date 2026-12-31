@@ -22,6 +22,13 @@ here(...)
   string containing one or more path components separated by a forward
   slash `"/"`.
 
+## Value
+
+A character vector of paths, built with
+[`file.path()`](https://rdrr.io/r/base/file.path.html) from the project
+root and the components in `...`. The project root is not prepended if
+the first component is an absolute path.
+
 ## Details
 
 The path components are taken as is. Relative components are joined to

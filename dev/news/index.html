@@ -36,54 +36,344 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/r-lib/here/blob/claude/release-1.1.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/r-lib/here/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.1.0" id="here-110-2027-01-04">here 1.1.0 (2027-01-04)<a class="anchor" aria-label="anchor" href="#here-110-2027-01-04"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.2.9026" id="here-1029026-2026-12-08">here 1.0.2.9026 (2026-12-08)<a class="anchor" aria-label="anchor" href="#here-1029026-2026-12-08"></a></h2>
 <div class="section level3">
-<h3 id="breaking-changes-1-1-0">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-1-0"></a></h3>
+<h3 id="features-1-0-2-9026">Features<a class="anchor" aria-label="anchor" href="#features-1-0-2-9026"></a></h3>
+<div class="section level4">
+<h4 id="ci-1-0-2-9026">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9026"></a></h4>
 <ul><li>
-<p>A <code>.here</code> file in the working directory or in a parent directory now takes precedence over all other root markers, also over one in a nearer directory, so the project root changes for sessions that start in or below a nested project, such as a Quarto site or an R package, with a <code>.here</code> file further up. In that case, the startup message and <code><a href="../reference/dr_here.html">dr_here()</a></code> name the overridden directory, but <code><a href="../reference/here.html">here::here()</a></code> without attaching the package changes the root silently. To keep the old root, remove the <code>.here</code> file if you do not need it, call <code><a href="../reference/i_am.html">here::i_am()</a></code> in your scripts and reports, or create a <code>.here</code> file in the intended root.</p>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Session started in study/website/, with study/.here and study/website/_quarto.yml</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://here.r-lib.org/">here</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; here() starts at /path/to/study</span></span>
-<span><span class="co">#&gt; - The '.here' file in this directory takes precedence over /path/to/study/website, which contains a file '_quarto.yml'</span></span>
-<span></span>
-<span><span class="co"># Make study/website/ the project root again, from the next session on</span></span>
-<span><span class="fu"><a href="../reference/set_here.html">set_here</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Created file .here in /path/to/study/website . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.</span></span></code></pre></div>
+<p>Delete a PR’s head branch once the PR is closed (<a href="https://github.com/cynkra/cynkratemplate/issues/169" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/169</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/70dc358d85e0353c36d4b9c1eb74d76a9bb1622f</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/df03a0d50348886add2de6c228eab20bc882f659" class="external-link uri">https://github.com/krlmlr/here/commit/df03a0d50348886add2de6c228eab20bc882f659</a></p>
 </li>
 </ul></div>
+<div class="section level4">
+<h4 id="ci-1-0-2-9026-1">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9026-1"></a></h4>
+<ul><li>
+<p>Build the source tarball once per check run, check that file, and upload it (<a href="https://github.com/cynkra/cynkratemplate/issues/162" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/162</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/68604c08be50ce55d9323a04535c58e20ce48e2f</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/349e7271c3e1065a9f832a93af3f5a0ca8d47629" class="external-link uri">https://github.com/krlmlr/here/commit/349e7271c3e1065a9f832a93af3f5a0ca8d47629</a></p>
+</li>
+</ul></div>
+<div class="section level4">
+<h4 id="ci-1-0-2-9026-2">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9026-2"></a></h4>
+<ul><li>
+<p>Render the README by default, with <code>false</code> to opt out (<a href="https://github.com/cynkra/cynkratemplate/issues/153" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/153</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/c2f5a4897aefe3c549aa0339dd8f2e6eb264c164</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/9fa5e0400e1f0ff36a2474e7c273a95b2d34201d" class="external-link uri">https://github.com/krlmlr/here/commit/9fa5e0400e1f0ff36a2474e7c273a95b2d34201d</a></p>
+</li>
+</ul></div>
+</div>
 <div class="section level3">
-<h3 id="features-1-1-0">Features<a class="anchor" aria-label="anchor" href="#features-1-1-0"></a></h3>
-<ul><li><p><code><a href="../reference/dr_here.html">dr_here()</a></code> returns the text of its message invisibly (<a href="https://github.com/r-lib/here/issues/159" class="external-link">#159</a>).</p></li>
+<h3 id="chore-1-0-2-9026">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9026"></a></h3>
+<ul><li>
+<p>Declare every vignette builder in DESCRIPTION.</p>
+<ul><li>chore: Tidy DESCRIPTION with usethis::use_tidy_description()</li>
+</ul><p>Co-Authored-By: Claude Opus 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X" class="external-link uri">https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X</a></p>
+<ul><li>chore: Declare every vignette builder in DESCRIPTION</li>
+</ul><p>Co-Authored-By: Claude Opus 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X" class="external-link uri">https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X</a></p>
+</li>
 <li>
-<p><code><a href="../reference/i_am.html">i_am()</a></code> accepts the path of the current script or report as several components, like <code><a href="../reference/here.html">here()</a></code>; a single argument named <code>path</code> still works (<a href="https://github.com/r-lib/here/issues/67" class="external-link">#67</a>).</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># These two calls declare the same file</span></span>
-<span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"analysis"</span>, <span class="st">"report.Rmd"</span><span class="op">)</span></span>
-<span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="../reference/i_am.html">i_am</a></span><span class="op">(</span><span class="st">"analysis/report.Rmd"</span><span class="op">)</span></span></code></pre></div>
+<p>Tidy DESCRIPTION with usethis::use_tidy_description().</p>
+<p>Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X" class="external-link uri">https://claude.ai/code/session_01Hr1rd66LQMzkECnwuMqg3X</a></p>
+<p>Staged-in: <a href="https://github.com/krlmlr/here/pull/12" class="external-link uri">https://github.com/krlmlr/here/pull/12</a></p>
 </li>
-<li><p><code><a href="../reference/set_here.html">set_here()</a></code> is again a supported way to mark the project root, and its help page explains how the <code>.here</code> file works and has an example.</p></li>
-<li><p><code><a href="../reference/set_here.html">set_here()</a></code> says how to use the <code>.here</code> file in a new or in the running R session.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-1-1-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
-<ul><li><p><code><a href="../reference/dr_here.html">dr_here()</a></code> gives the reason that applied when the project root was determined, even if marker files have changed since.</p></li>
-<li><p><code><a href="../reference/set_here.html">set_here()</a></code> gives a clear error if <code>path</code> is not an existing directory, also for <code>set_here("")</code>, which previously tried to create <code>.here</code> in the root of the file system.</p></li>
-<li><p><code><a href="../reference/set_here.html">set_here()</a></code> stops with an error if <code>.here</code> in the target directory is a directory.</p></li>
+<h3 id="continuous-integration-1-0-2-9026">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9026"></a></h3>
+<ul><li>
+<p>Accept snapshots even when the package masks base functions (<a href="https://github.com/cynkra/cynkratemplate/issues/174" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/174</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/20697980d741596fe7d02d1baf9563dc96f85130</a>.</p>
+<p>Co-Authored-By: Claude Opus 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/9f71a1ddac07a921ce89c2cbfc9f63e69cbb1cc4" class="external-link uri">https://github.com/krlmlr/here/commit/9f71a1ddac07a921ce89c2cbfc9f63e69cbb1cc4</a></p>
+</li>
+<li>
+<p>Remove reverse dependencies recursively before checking (<a href="https://github.com/cynkra/cynkratemplate/issues/173" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/173</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/a97b3a52619ab1f64149ec33eb4b11ec282526e5</a>.</p>
+<p>Co-Authored-By: Claude Opus 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/2e412e9178cd8bed3cd9d7b303eab52dfcae7144" class="external-link uri">https://github.com/krlmlr/here/commit/2e412e9178cd8bed3cd9d7b303eab52dfcae7144</a></p>
+</li>
+<li>
+<p>Move the common actions to their latest major versions (<a href="https://github.com/cynkra/cynkratemplate/issues/171" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/171</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/57432b7ee34e2950bae656e165b26b96236a200d</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/6e5c511f5ec199d95af75df7a43240bfe862953d" class="external-link uri">https://github.com/krlmlr/here/commit/6e5c511f5ec199d95af75df7a43240bfe862953d</a></p>
+</li>
+<li>
+<p>Call the shared tarball actions at <code>@main</code> (<a href="https://github.com/cynkra/cynkratemplate/issues/167" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/167</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/c476eb732f3b9d2dc386cacff76aecd055c6ecef</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/e963d41b4f2a4a7913ca9536a91106d8b0d930e9" class="external-link uri">https://github.com/krlmlr/here/commit/e963d41b4f2a4a7913ca9536a91106d8b0d930e9</a></p>
+</li>
+<li>
+<p>Skip checks for documentation-only pull requests (<a href="https://github.com/cynkra/cynkratemplate/issues/101" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/101</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/f9a6eea8eda08c44621cd2df1ebd90f5a69cd1c8</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/a5f7517ab52bdc7d2d1f54016c62878d3721fdf2" class="external-link uri">https://github.com/krlmlr/here/commit/a5f7517ab52bdc7d2d1f54016c62878d3721fdf2</a></p>
+</li>
+<li>
+<p>Check pull requests against release branches (<a href="https://github.com/cynkra/cynkratemplate/issues/163" class="external-link uri">https://github.com/cynkra/cynkratemplate/issues/163</a>).</p>
+<p>From <a href="https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4" class="external-link uri">https://github.com/cynkra/cynkratemplate/commit/f158c527768fd1218518def0d550c926d924eff4</a>.</p>
+<p>Co-Authored-By: Claude Sonnet 5.5 <a href="mailto:noreply@anthropic.com" class="email">noreply@anthropic.com</a> Claude-Session: <a href="https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq" class="external-link uri">https://claude.ai/code/session_01Hr1rd3asJu3Hf5g1358trq</a> Staged-in: <a href="https://github.com/krlmlr/here/commit/c71fe292bdb3474686311f6510559806d0d41976" class="external-link uri">https://github.com/krlmlr/here/commit/c71fe292bdb3474686311f6510559806d0d41976</a></p>
+</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9025" id="here-1029025-2026-12-03">here 1.0.2.9025 (2026-12-03)<a class="anchor" aria-label="anchor" href="#here-1029025-2026-12-03"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9025">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9025"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/210" class="external-link">#210</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9024" id="here-1029024-2026-10-11">here 1.0.2.9024 (2026-10-11)<a class="anchor" aria-label="anchor" href="#here-1029024-2026-10-11"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9024">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9024"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/208" class="external-link">#208</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9023" id="here-1029023-2026-09-29">here 1.0.2.9023 (2026-09-29)<a class="anchor" aria-label="anchor" href="#here-1029023-2026-09-29"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9023">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9023"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/207" class="external-link">#207</a>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="documentation-1-1-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-1-0"></a></h3>
-<ul><li><p>The README states the goals and non-goals of the package (<a href="https://github.com/r-lib/here/issues/200" class="external-link">#200</a>).</p></li>
-<li><p>The README lists the files and directories that mark the project root.</p></li>
-<li><p>The README shows how to install the development version with <code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> (<a href="https://github.com/r-lib/here/issues/190" class="external-link">#190</a>).</p></li>
-<li><p>The vignettes describe how to use here in Positron and VS Code, next to RStudio.</p></li>
-<li><p><code><a href="../reference/here.html">?here</a></code>, <code><a href="../reference/i_am.html">?i_am</a></code>, the README, and the vignettes present <code><a href="../reference/here.html">here()</a></code> as the starting point and <code><a href="../reference/i_am.html">i_am()</a></code> as an optional step for more control, and the new <code><a href="../articles/declare-root.html">vignette("declare-root")</a></code> and <code><a href="../articles/nested-projects.html">vignette("nested-projects")</a></code> cover declaring the project root and projects inside other projects (<a href="https://github.com/r-lib/here/issues/132" class="external-link">#132</a>).</p></li>
-<li><p><code><a href="../reference/here.html">?here</a></code> explains that path components are taken as is, without normalization or checks (<a href="https://github.com/r-lib/here/issues/95" class="external-link">#95</a>).</p></li>
-<li><p><code><a href="../reference/i_am.html">?i_am</a></code> consistently calls the <code>uuid</code> argument by its name, where it said <code>nonce</code> in places (<a href="https://github.com/r-lib/here/issues/127" class="external-link">#127</a>).</p></li>
+<h3 id="continuous-integration-1-0-2-9023">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9023"></a></h3>
+<ul><li><p>Add xml2 for covr, print testthat results (<a href="https://github.com/r-lib/here/issues/118" class="external-link">#118</a>).</p></li>
+<li><p>Run coverage checks after pkgdown push.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9022" id="here-1029022-2026-09-26">here 1.0.2.9022 (2026-09-26)<a class="anchor" aria-label="anchor" href="#here-1029022-2026-09-26"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9022">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9022"></a></h3>
+<ul><li><p>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/145" class="external-link">#145</a>).</p></li>
+<li><p>Update <code>@rstudio.com</code> author email to <code>@posit.co</code> (<a href="https://github.com/r-lib/here/issues/191" class="external-link">#191</a>).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-1-0-2-9022">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-0-2-9022"></a></h3>
+<ul><li><p>Break lines at meaning boundaries (<a href="https://github.com/r-lib/here/issues/199" class="external-link">#199</a>).</p></li>
+<li><p>Drop the branch from the coverage badge (<a href="https://github.com/r-lib/here/issues/198" class="external-link">#198</a>).</p></li>
+<li><p>Harmonize README and pkgdown front page rendering (<a href="https://github.com/r-lib/here/issues/193" class="external-link">#193</a>).</p></li>
+<li><p>Add a <code><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak::pak()</a></code> development install to the README (<a href="https://github.com/r-lib/here/issues/190" class="external-link">#190</a>).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="testing-1-0-2-9022">Testing<a class="anchor" aria-label="anchor" href="#testing-1-0-2-9022"></a></h3>
+<ul><li><p>Snapshot updates for R-CMD-check-dev ({“package”:“testthat”}) (<a href="https://github.com/r-lib/here/issues/141" class="external-link">#141</a>).</p></li>
+<li><p>Snapshot updates for rcc-full ({“os”:“macos-latest”,“r”:“4.5”}) (<a href="https://github.com/r-lib/here/issues/139" class="external-link">#139</a>).</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="fledge-1-0-2-9022">fledge<a class="anchor" aria-label="anchor" href="#fledge-1-0-2-9022"></a></h3>
+<ul><li><p>CRAN release v1.0.2 (<a href="https://github.com/r-lib/here/issues/149" class="external-link">#149</a>).</p></li>
+<li><p>Bump version to 1.0.1.9035 (<a href="https://github.com/r-lib/here/issues/146" class="external-link">#146</a>).</p></li>
+<li><p>Bump version to 1.0.1.9034 (<a href="https://github.com/r-lib/here/issues/144" class="external-link">#144</a>).</p></li>
+<li><p>Bump version to 1.0.2.9000 (<a href="https://github.com/r-lib/here/issues/150" class="external-link">#150</a>).</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9021" id="here-1029021-2026-09-13">here 1.0.2.9021 (2026-09-13)<a class="anchor" aria-label="anchor" href="#here-1029021-2026-09-13"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9021">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9021"></a></h3>
+<ul><li>Remove Copilot setup steps.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9021">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9021"></a></h3>
+<ul><li><p>Always use <code>_R_CHECK_FORCE_SUGGESTS_=false</code> (<a href="https://github.com/r-lib/here/issues/121" class="external-link">#121</a>).</p></li>
+<li><p>Correct installation of xml2 (<a href="https://github.com/r-lib/here/issues/120" class="external-link">#120</a>).</p></li>
+<li><p>Explain (<a href="https://github.com/r-lib/here/issues/119" class="external-link">#119</a>).</p></li>
+<li><p>Fix (<a href="https://github.com/r-lib/here/issues/117" class="external-link">#117</a>).</p></li>
+<li><p>Avoid failure in fledge workflow if no changes (<a href="https://github.com/r-lib/here/issues/114" class="external-link">#114</a>).</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9020" id="here-1029020-2026-09-13">here 1.0.2.9020 (2026-09-13)<a class="anchor" aria-label="anchor" href="#here-1029020-2026-09-13"></a></h2>
+<div class="section level3">
+<h3 id="features-1-0-2-9020">Features<a class="anchor" aria-label="anchor" href="#features-1-0-2-9020"></a></h3>
+<div class="section level4">
+<h4 id="ci-1-0-2-9020">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9020"></a></h4>
+<ul><li>Align the <code>revdep2</code>, <code>revdep4</code> and <code>revdepx</code> subsystems with <code>rigraph</code>.</li>
+</ul></div>
+</div>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9020">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9020"></a></h3>
+<ul><li><p>Survive an archived CRAN package, cache revdep compiles (<a href="https://github.com/krlmlr" class="external-link">@krlmlr</a>, <a href="https://github.com/r-lib/here/issues/189" class="external-link">#189</a>).</p></li>
+<li><p>Latest changes (<a href="https://github.com/r-lib/here/issues/111" class="external-link">#111</a>).</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9019" id="here-1029019-2026-09-05">here 1.0.2.9019 (2026-09-05)<a class="anchor" aria-label="anchor" href="#here-1029019-2026-09-05"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-0-2-9019">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-2-9019"></a></h3>
+<div class="section level4">
+<h4 id="ci-1-0-2-9019">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9019"></a></h4>
+<ul><li>Backport kit fixes from <code>rigraph</code>, <code>duckdb-r</code> and <code>dm</code>.</li>
+</ul></div>
+</div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9018" id="here-1029018-2026-08-08">here 1.0.2.9018 (2026-08-08)<a class="anchor" aria-label="anchor" href="#here-1029018-2026-08-08"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9018">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9018"></a></h3>
+<ul><li><p>Wrap the commit status update into an action.</p></li>
+<li><p>Route ccache through one-word compiler wrappers on Unix.</p></li>
+<li><p>Name every step and restore the log entry <code>setup-pandoc</code> swallows.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9017" id="here-1029017-2026-08-06">here 1.0.2.9017 (2026-08-06)<a class="anchor" aria-label="anchor" href="#here-1029017-2026-08-06"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9017">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9017"></a></h3>
+<ul><li>Add sharded <code>revdep2</code> workflow.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="uncategorized-1-0-2-9017">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-1-0-2-9017"></a></h3>
+<ul><li><p>Ci: Harden <code>workflow_run</code> workflows against untrusted pull requests (<a href="https://github.com/r-lib/here/issues/106" class="external-link">#106</a>).</p></li>
+<li><p>Ci: Pin third-party actions to commits and let Renovate keep them pinned (<a href="https://github.com/r-lib/here/issues/105" class="external-link">#105</a>).</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9016" id="here-1029016-2026-08-05">here 1.0.2.9016 (2026-08-05)<a class="anchor" aria-label="anchor" href="#here-1029016-2026-08-05"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9016">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9016"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/184" class="external-link">#184</a>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9016">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9016"></a></h3>
+<ul><li>Remove unused pr-commands workflow.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="uncategorized-1-0-2-9016">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-1-0-2-9016"></a></h3>
+<ul><li>Ci: Pass workflow context through the environment, not into script text (<a href="https://github.com/r-lib/here/issues/102" class="external-link">#102</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9015" id="here-1029015-2026-07-28">here 1.0.2.9015 (2026-07-28)<a class="anchor" aria-label="anchor" href="#here-1029015-2026-07-28"></a></h2>
+<ul><li><p>Ci: Apply matrix <code>env</code> vars in the workflow, not in custom actions (<a href="https://github.com/r-lib/here/issues/95" class="external-link">#95</a>).</p></li>
+<li><p>Ci: Link the responsible workflow run in snapshot update PRs (<a href="https://github.com/r-lib/here/issues/96" class="external-link">#96</a>).</p></li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9014" id="here-1029014-2026-07-25">here 1.0.2.9014 (2026-07-25)<a class="anchor" aria-label="anchor" href="#here-1029014-2026-07-25"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9014">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9014"></a></h3>
+<ul><li>Lock down <code>format-suggest</code> egress (audit → block).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9013" id="here-1029013-2026-07-24">here 1.0.2.9013 (2026-07-24)<a class="anchor" aria-label="anchor" href="#here-1029013-2026-07-24"></a></h2>
+<div class="section level3">
+<h3 id="bug-fixes-1-0-2-9013">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-0-2-9013"></a></h3>
+<div class="section level4">
+<h4 id="ci-1-0-2-9013">ci<a class="anchor" aria-label="anchor" href="#ci-1-0-2-9013"></a></h4>
+<ul><li>Emit empty package matrix when there are no (rev)deps.</li>
+</ul></div>
+</div>
+<div class="section level3">
+<h3 id="uncategorized-1-0-2-9013">Uncategorized<a class="anchor" aria-label="anchor" href="#uncategorized-1-0-2-9013"></a></h3>
+<ul><li>Ci: Harden <code>format-suggest</code> against <code>pull_request_target</code> pwn requests (<a href="https://github.com/r-lib/here/issues/93" class="external-link">#93</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9012" id="here-1029012-2026-07-22">here 1.0.2.9012 (2026-07-22)<a class="anchor" aria-label="anchor" href="#here-1029012-2026-07-22"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9012">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9012"></a></h3>
+<ul><li><p>Run on Ubuntu 26.04.</p></li>
+<li><p>Align workflows with template.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9011" id="here-1029011-2026-05-24">here 1.0.2.9011 (2026-05-24)<a class="anchor" aria-label="anchor" href="#here-1029011-2026-05-24"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9011">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9011"></a></h3>
+<ul><li><p>Update ccache-action reference.</p></li>
+<li><p>Bump action version.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9010" id="here-1029010-2026-05-16">here 1.0.2.9010 (2026-05-16)<a class="anchor" aria-label="anchor" href="#here-1029010-2026-05-16"></a></h2>
+<ul><li>Ci: Unify fledge.yaml across cynkratemplate and fledge (<a href="https://github.com/r-lib/here/issues/86" class="external-link">#86</a>).</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9009" id="here-1029009-2026-05-13">here 1.0.2.9009 (2026-05-13)<a class="anchor" aria-label="anchor" href="#here-1029009-2026-05-13"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9009">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9009"></a></h3>
+<ul><li>Add ccache to <code>.gitignore</code> and <code>.Rbuildignore</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9009">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9009"></a></h3>
+<ul><li><p>Create snapshot update PR against correct branch.</p></li>
+<li><p>Add reference to <code>/apply-patch</code> workflow in commit message.</p></li>
+<li><p>Clarify rationale for not deploying on schedule.</p></li>
+<li><p>Only run fledge on pushes to main.</p></li>
+<li><p>Tweak fledge workflow and ccache action.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9008" id="here-1029008-2026-05-06">here 1.0.2.9008 (2026-05-06)<a class="anchor" aria-label="anchor" href="#here-1029008-2026-05-06"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9008">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9008"></a></h3>
+<ul><li><p>Cosmetics.</p></li>
+<li><p>Bump action versions.</p></li>
+<li><p>Install clang-format-21.</p></li>
+<li><p>Align fledge workflow.</p></li>
+<li><p>Harmonize.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9007" id="here-1029007-2026-05-04">here 1.0.2.9007 (2026-05-04)<a class="anchor" aria-label="anchor" href="#here-1029007-2026-05-04"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9007">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9007"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/170" class="external-link">#170</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9006" id="here-1029006-2026-03-12">here 1.0.2.9006 (2026-03-12)<a class="anchor" aria-label="anchor" href="#here-1029006-2026-03-12"></a></h2>
+<div class="section level3">
+<h3 id="chore-1-0-2-9006">Chore<a class="anchor" aria-label="anchor" href="#chore-1-0-2-9006"></a></h3>
+<ul><li>Auto-update from GitHub Actions (<a href="https://github.com/r-lib/here/issues/167" class="external-link">#167</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9005" id="here-1029005-2026-01-14">here 1.0.2.9005 (2026-01-14)<a class="anchor" aria-label="anchor" href="#here-1029005-2026-01-14"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9005">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9005"></a></h3>
+<ul><li><p>Fix comment (<a href="https://github.com/r-lib/here/issues/165" class="external-link">#165</a>).</p></li>
+<li><p>Tweaks (<a href="https://github.com/r-lib/here/issues/164" class="external-link">#164</a>).</p></li>
+<li><p>Test all R versions on branches that start with cran- (<a href="https://github.com/r-lib/here/issues/163" class="external-link">#163</a>).</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9004" id="here-1029004-2025-11-17">here 1.0.2.9004 (2025-11-17)<a class="anchor" aria-label="anchor" href="#here-1029004-2025-11-17"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9004">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9004"></a></h3>
+<ul><li>Install binaries from r-universe for dev workflow (<a href="https://github.com/r-lib/here/issues/161" class="external-link">#161</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9003" id="here-1029003-2025-11-12">here 1.0.2.9003 (2025-11-12)<a class="anchor" aria-label="anchor" href="#here-1029003-2025-11-12"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9003">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9003"></a></h3>
+<ul><li>Fix reviewdog and add commenting workflow (<a href="https://github.com/r-lib/here/issues/158" class="external-link">#158</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9002" id="here-1029002-2025-11-10">here 1.0.2.9002 (2025-11-10)<a class="anchor" aria-label="anchor" href="#here-1029002-2025-11-10"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9002">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9002"></a></h3>
+<ul><li>Use workflows for fledge (<a href="https://github.com/r-lib/here/issues/156" class="external-link">#156</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9001" id="here-1029001-2025-11-08">here 1.0.2.9001 (2025-11-08)<a class="anchor" aria-label="anchor" href="#here-1029001-2025-11-08"></a></h2>
+<div class="section level3">
+<h3 id="continuous-integration-1-0-2-9001">Continuous integration<a class="anchor" aria-label="anchor" href="#continuous-integration-1-0-2-9001"></a></h3>
+<ul><li>Sync (<a href="https://github.com/r-lib/here/issues/154" class="external-link">#154</a>).</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.2.9000" id="here-1029000-2025-09-15">here 1.0.2.9000 (2025-09-15)<a class="anchor" aria-label="anchor" href="#here-1029000-2025-09-15"></a></h2>
+<div class="section level3">
+<h3 id="fledge-1-0-2-9000">fledge<a class="anchor" aria-label="anchor" href="#fledge-1-0-2-9000"></a></h3>
+<ul><li>CRAN release v1.0.2 (<a href="https://github.com/r-lib/here/issues/149" class="external-link">#149</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">
