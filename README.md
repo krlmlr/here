@@ -74,7 +74,7 @@ These relative paths work regardless of where the associated source file lives i
 like analysis projects with data and reports in different subdirectories.
 See the included [demo project](https://github.com/r-lib/here/tree/main/inst/demo-project) for an example.
 
-![Furry creatures leave a dark tangle of broken file paths for a sunny, flower-lined road to a city labeled here.](https://raw.githubusercontent.com/allisonhorst/stats-illustrations/master/rstats-artwork/here.png)
+![Furry creatures leave a dark tangle of broken file paths for a sunny, flower-lined road to a city labeled HERE.](https://raw.githubusercontent.com/allisonhorst/stats-illustrations/master/rstats-artwork/here.png)
 *Illustration by [Allison Horst](https://github.com/allisonhorst)*
 
 ## Project root

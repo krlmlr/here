@@ -32,8 +32,7 @@
 #'   Path components below the project root.
 #'   Call `here()` without arguments to get the project root itself.
 #'   Each argument should be a string containing one or more path components separated by a forward slash `"/"`.
-#' @return A character vector of paths that [file.path()] builds from the project root and the components in `...`,
-#'   with the length that `file.path()` gives.
+#' @return A character vector of paths, built with [file.path()] from the project root and the components in `...`.
 #'   The project root is not prepended if the first component is an absolute path.
 #' @export
 #' @examples
