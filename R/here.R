@@ -96,7 +96,9 @@ root_desc_or_null <- function(criterion, dir) {
 }
 
 # Records the root and what the messages say about it, as of the time when the root is determined.
-# `reason` describes the marker of the root, `NULL` if the working directory is the root for lack of one.
+# `reason` describes the marker of the root.
+# It is `NULL` if the working directory is the root because no marker was found or the search failed with an error,
+# and if a root was found but the description of its marker could not be computed.
 # `overridden` holds `dir` and `desc` of a nearer directory that a `.here` file took precedence over, or is `NULL`.
 set_fix_fun <- function(f, i_am, reason = NULL, overridden = NULL) {
   force(f)

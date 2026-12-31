@@ -134,6 +134,22 @@ test_that("the note on a `.here` file names the marker that the nearer directory
   expect_identical(format_overridden(), note)
 })
 
+test_that("the note on a `.here` file names the first of several markers of the nearer directory", {
+  root <- local_tree(c(".here", "website/_quarto.yml", "website/.git/"))
+  local_here(file.path(root, "website"))
+
+  note <- paste0(
+    "\n- The '.here' file in this directory takes precedence over ", root, "/website, ",
+    "which contains a file '_quarto.yml'"
+  )
+  expect_identical(.root_env$root$overridden$desc, "contains a file '_quarto.yml'")
+  expect_identical(format_overridden(), note)
+
+  # A marker that comes earlier in the list is added after the root was determined
+  writeLines("Version: 1.0", file.path(root, "website", "website.Rproj"))
+  expect_identical(format_overridden(), note)
+})
+
 test_that("the note on a `.here` file stays when the nearer directory gets its own `.here` file", {
   root <- local_tree(c(".here", "website/_quarto.yml"))
   local_here(file.path(root, "website"))
@@ -277,6 +293,15 @@ test_that("the nearest marker wins without a `.here` file", {
     )
   )
   expect_identical(format_dr_here(show_reason = FALSE), paste0("here() starts at ", root, "/website"))
+})
+
+test_that("the reason names the first of several markers of the root", {
+  root <- local_tree(c("website/_quarto.yml", "website/.git/"))
+  local_here(file.path(root, "website"))
+
+  expect_identical(here(), file.path(root, "website"))
+  expect_identical(.root_env$root$reason, "contains a file '_quarto.yml'")
+  expect_identical(format_reason(), "contains a file '_quarto.yml'")
 })
 
 test_that("a `.here` file next to another marker gives no note", {
