@@ -12,6 +12,10 @@ Path components below the project root.
 Call \code{here()} without arguments to get the project root itself.
 Each argument should be a string containing one or more path components separated by a forward slash \code{"/"}.}
 }
+\value{
+A character vector of paths, built with \code{\link[=file.path]{file.path()}} from the project root and the components in \code{...}.
+The project root is not prepended if the first component is an absolute path.
+}
 \description{
 \code{here()} uses reasonable heuristics to find your project's files,
 based on the current working directory at the time when the package is loaded.
