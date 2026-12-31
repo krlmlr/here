@@ -4,7 +4,7 @@
 
 ## Breaking changes
 
-- A `.here` file in the working directory or in a parent directory now takes precedence over all other root markers, also over one in a nearer directory, so the project root changes for sessions that start in or below a nested project, such as a Quarto site or an R package, with a `.here` file further up. In that case, the startup message and `dr_here()` name the overridden directory, but `here::here()` without attaching the package changes the root silently. To keep the old root, remove the `.here` file if you do not need it, call `here::i_am()` in your scripts and reports, or create a `.here` file in the intended root.
+- A `.here` file in the working directory or in a parent directory now takes precedence over all other root markers, also over one in a nearer directory, so the project root changes for sessions that start in or below a nested project, such as a Quarto site or an R package, with a `.here` file further up. In that case, `library(here)` and `dr_here()` name the overridden directory. To keep the old root, remove the `.here` file if you do not need it, call `here::i_am()` in your scripts and reports, or create a `.here` file in the intended root.
 
   ```r
   # Session started in study/website/, with study/.here and study/website/_quarto.yml
@@ -37,25 +37,19 @@
 
 - `dr_here()` gives the reason that applied when the project root was determined, even if marker files have changed since.
 
-- `set_here()` gives a clear error if `path` is not an existing directory, also for `set_here("")`, which previously tried to create `.here` in the root of the file system.
-
-- `set_here()` stops with an error if `.here` in the target directory is a directory.
+- `set_here()` gives a clear error if `path` is not an existing directory, also for `set_here("")`, which previously tried to create `.here` in the root of the file system, and stops with an error if `.here` in the target directory is a directory.
 
 ## Documentation
 
-- The README states the goals and non-goals of the package (#200).
+- The README states the goals and non-goals of the package (#200) and lists the files and directories that mark the project root.
 
-- The README lists the files and directories that mark the project root.
-
-- The README shows how to install the development version with `pak::pak()` (#190).
-
-- The vignettes describe how to use here in Positron and VS Code, next to RStudio.
+- The vignettes describe how to use here in Positron and VS Code.
 
 - `?here`, `?i_am`, the README, and the vignettes present `here()` as the starting point and `i_am()` as an optional step for more control, and the new `vignette("declare-root")` and `vignette("nested-projects")` cover declaring the project root and projects inside other projects (#132).
 
 - `?here` explains that path components are taken as is, without normalization or checks (#95).
 
-- `?i_am` consistently calls the `uuid` argument by its name, where it said `nonce` in places (#127).
+- `?i_am` consistently calls the `uuid` argument by its name (#127).
 
 
 # here 1.0.2 (2025-09-14)
