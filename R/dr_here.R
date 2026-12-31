@@ -21,6 +21,7 @@ format_dr_here <- function(show_reason) {
       paste0(
         ".",
         "\n- This directory ", format_reason(),
+        format_overridden(hint = TRUE),
         "\n- Initial working directory: ", .root_env$root$wd,
         "\n- Current working directory: ", getwd(),
         NULL
@@ -29,10 +30,11 @@ format_dr_here <- function(show_reason) {
   )
 }
 
+# Why the root was chosen, as recorded when it was determined.
 format_reason <- function() {
-  root <- .root_env$root$f()
-  if (any(vapply(.root_env$root$crit$testfun, function(f) f(root), logical(1L)))) {
-    get_root_desc(.root_env$root$crit, .root_env$root$f())
+  reason <- .root_env$root$reason
+  if (!is.null(reason)) {
+    reason
   } else {
     paste0(
       "and its parents do not satisfy any of the following criteria:\n",
@@ -40,4 +42,26 @@ format_reason <- function() {
       "! Call `here::i_am()` in your scripts and reports, or use `set_here()` to create a `.here` file"
     )
   }
+}
+
+# The line on the nearer directory that the `.here` file took precedence over, with a leading newline,
+# or `NULL` if there is no such directory.
+# It describes the files as they were when the root was determined.
+# The file name is quoted like in the reason given by `format_reason()`, which this line follows in `dr_here()`.
+# With `hint = TRUE`, a second line says how to make the nearer directory the root, worded like the hint in `format_reason()`.
+format_overridden <- function(hint = FALSE) {
+  overridden <- .root_env$root$overridden
+  if (is.null(overridden)) {
+    return(NULL)
+  }
+
+  paste0(
+    "\n- The '.here' file in this directory takes precedence over ", overridden$dir, ", which ", overridden$desc,
+    if (hint) {
+      paste0(
+        "\n! To use that directory as the project root, call `here::i_am()` in your scripts and reports, ",
+        "or create a `.here` file in that directory"
+      )
+    }
+  )
 }
