@@ -15,8 +15,8 @@ set_here(path = ".", verbose = TRUE)
 - path:
 
   `[character(1)]`  
-  Directory where to create `.here` file, defaults to the current
-  directory.
+  Existing directory where to create `.here` file, defaults to the
+  current directory.
 
 - verbose:
 
@@ -53,13 +53,13 @@ dir.create(project)
 old <- setwd(project)
 
 set_here()
-#> Created file .here in /tmp/RtmprXWZ9D/project2a9411300a67 . Please start a new R session in the new project directory.
+#> Created file .here in /tmp/RtmpnG4CuQ/project29a98d7fd51 . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 list.files(all.files = TRUE, no.. = TRUE)
 #> [1] ".here"
 
 # An existing file is kept.
 set_here()
-#> File .here already exists in /tmp/RtmprXWZ9D/project2a9411300a67
+#> File .here already exists in /tmp/RtmpnG4CuQ/project29a98d7fd51 . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 
 # Cleanup
 setwd(old)

@@ -16,7 +16,7 @@ The examples use copies of the two example projects in
 
 A repository holds data and a Quarto site that reads the data:
 
-    #> /tmp/Rtmp4qMBDk/file2c607f95c03b/study
+    #> /tmp/RtmpNMjjcd/file2b752958ea67/study
     #> ├── .git
     #> ├── data
     #> │   └── answers.csv
@@ -31,9 +31,9 @@ not at the repository:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmp4qMBDk/file2c607f95c03b/study/site
+#> here() starts at /tmp/RtmpNMjjcd/file2b752958ea67/study/site
 here("data", "answers.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c607f95c03b/study/site/data/answers.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b752958ea67/study/site/data/answers.csv"
 ```
 
 As of here 1.1.0, one `.here` file at the top of the repository changes
@@ -46,7 +46,7 @@ path of the repository shown above:
 ``` r
 
 here::set_here(study_path)
-#> Created file .here in /tmp/Rtmp4qMBDk/file2c607f95c03b/study . Please start a new R session in the new project directory.
+#> Created file .here in /tmp/RtmpNMjjcd/file2b752958ea67/study . To use it, start a new R session in that directory, or call `here::i_am(".here")` in this session.
 ```
 
 A new session in `site/` starts at the repository, and the message names
@@ -55,9 +55,9 @@ the marker that was passed over:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmp4qMBDk/file2c607f95c03b/study/site
+#> here() starts at /tmp/RtmpNMjjcd/file2b752958ea67/study/site
 here("data", "answers.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c607f95c03b/study/site/data/answers.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b752958ea67/study/site/data/answers.csv"
 ```
 
 [`here::here()`](https://here.r-lib.org/dev/reference/here.md) gives the
@@ -72,7 +72,7 @@ the repository:
 ``` r
 
 here::i_am("site/index.qmd")
-#> here() starts at /tmp/Rtmp4qMBDk/file2c607f95c03b/study
+#> here() starts at /tmp/RtmpNMjjcd/file2b752958ea67/study
 ```
 
 An unwanted `.here` file further up loses to a `.here` file in the
@@ -85,7 +85,7 @@ script or report is the alternative, because it overrides all markers.
 An app lives in a subdirectory of a repository, is developed from the
 top of the repository, and is deployed alone:
 
-    #> /tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard
+    #> /tmp/RtmpNMjjcd/file2b753cd42c70/dashboard
     #> ├── .git
     #> └── app
     #>     ├── app.R
@@ -99,9 +99,9 @@ the data lacks `app/`:
 ``` r
 
 library(here)
-#> here() starts at /tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard
+#> here() starts at /tmp/RtmpNMjjcd/file2b753cd42c70/dashboard
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard/data/sales.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b753cd42c70/dashboard/data/sales.csv"
 ```
 
 Shiny runs an app with the directory of the app as the working
@@ -118,11 +118,11 @@ in
 ``` r
 
 getwd()
-#> [1] "/tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard/app"
+#> [1] "/tmp/RtmpNMjjcd/file2b753cd42c70/dashboard/app"
 here::i_am("app.R")
-#> here() starts at /tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard/app
+#> here() starts at /tmp/RtmpNMjjcd/file2b753cd42c70/dashboard/app
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard/app/data/sales.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b753cd42c70/dashboard/app/data/sales.csv"
 ```
 
 The same call works in a copy of `app/` alone, where no directory has a
@@ -131,12 +131,12 @@ marker:
 ``` r
 
 getwd()
-#> [1] "/tmp/Rtmp4qMBDk/file2c601805b014/server/app"
+#> [1] "/tmp/RtmpNMjjcd/file2b753b176009/server/app"
 here::i_am("app.R")
-#> here() starts at /tmp/Rtmp4qMBDk/file2c601805b014/server/app
+#> here() starts at /tmp/RtmpNMjjcd/file2b753b176009/server/app
 library(here)
 here("data", "sales.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c601805b014/server/app/data/sales.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b753b176009/server/app/data/sales.csv"
 ```
 
 ## Build your own `here()`
@@ -158,7 +158,7 @@ my_here <- rprojroot::is_git_root$make_fix_file()
 formals(my_here)
 #> $...
 my_here("app", "data", "sales.csv")
-#> [1] "/tmp/Rtmp4qMBDk/file2c601d6d2a11/dashboard/app/data/sales.csv"
+#> [1] "/tmp/RtmpNMjjcd/file2b753cd42c70/dashboard/app/data/sales.csv"
 ```
 
 [`rprojroot::is_r_package`](https://rprojroot.r-lib.org/reference/criteria.html)
