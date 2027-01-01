@@ -20,3 +20,14 @@
       - Current working directory: <working directory>
       Please open the project associated with this file and try again.
 
+# i_am() shows the joined path if the project is not found
+
+    Code
+      here::i_am("prepare", "penguins.R")
+    Condition
+      Error:
+      ! Could not find associated project in working directory or any parent directory.
+      - Path in project: prepare/penguins.R
+      - Current working directory: <working directory>
+      Please open the project associated with this file and try again.
+
