@@ -8,15 +8,15 @@ Authors@R: c(
     person("Jennifer", "Bryan", , "jenny@posit.co", role = "ctb",
            comment = c(ORCID = "0000-0002-6983-2759"))
   )
-Description: Constructs paths to your project's files.  Declare the
-    relative path of a file within your project with 'i_am()'.  Use the
-    'here()' function as a drop-in replacement for 'file.path()', it will
-    always locate the files relative to your project root.
+Description: Constructs paths to your project's files.  Use the 'here()'
+    function as a drop-in replacement for 'file.path()' to
+    locate the files relative to your project root.  Declare the location
+    of a script or report with 'i_am()' for more control.
 License: MIT + file LICENSE
 URL: https://here.r-lib.org/, https://github.com/r-lib/here
 BugReports: https://github.com/r-lib/here/issues
 Imports:
-    rprojroot (>= 2.1.0)
+    rprojroot (>= 2.1.1)
 Suggests:
     conflicted,
     covr,
@@ -37,4 +37,5 @@ Config/Needs/website: tidyverse/tidytemplate
 Config/roxygen2/version: 8.1.2.9000
 Config/testthat/edition: 3
 Encoding: UTF-8
+Language: en-US
 Roxygen: list(markdown = TRUE)

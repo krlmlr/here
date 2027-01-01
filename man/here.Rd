@@ -8,17 +8,31 @@ here(...)
 }
 \arguments{
 \item{...}{\verb{[character]}\cr
-Path components below the project root, can be empty.
+Path components below the project root.
+Call \code{here()} without arguments to get the project root itself.
 Each argument should be a string containing one or more path components separated by a forward slash \code{"/"}.}
+}
+\value{
+A character vector of paths, built with \code{\link[=file.path]{file.path()}} from the project root and the components in \code{...}.
+The project root is not prepended if the first component is an absolute path.
 }
 \description{
 \code{here()} uses reasonable heuristics to find your project's files,
 based on the current working directory at the time when the package is loaded.
-Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}},
-it will always locate the files relative to your project root.
+Use it as a drop-in replacement for \code{\link[=file.path]{file.path()}}
+to locate the files relative to your project root.
 }
 \details{
-This package is intended for interactive use only.
+The path components are taken as is.
+Relative components are joined to the project root with \code{\link[=file.path]{file.path()}} and are neither normalized nor checked.
+An empty string yields a doubled separator: \code{here("a", "", "b")} ends in \verb{a//b}.
+A zero-length argument such as \code{NULL} yields \code{character(0)}.
+A longer vector gives one path per element, and only arguments of length one are recycled.
+Drop empty components before the call.
+On the result, \code{fs::path_tidy()} collapses repeated separators and drops a trailing one,
+and \code{fs::path_norm()} also resolves \code{..}.
+
+This package is intended for interactive use.
 Use \code{\link[rprojroot:has_file]{rprojroot::has_file()}} or the other functions in
 the \pkg{rprojroot} package for more control,
 or for package development.
@@ -38,13 +52,10 @@ here("some/path/below/your/project/root.txt")
 }
 }
 \section{Project root}{
-The project root is established with a call to \verb{here::}\code{\link[=i_am]{i_am()}}.
-Although not recommended, it can be changed by calling \code{here::i_am()} again.
-
-In the absence of such a call (e.g. for a new project),
-starting with the current working directory during package load time,
-the directory hierarchy is walked upwards
-until a directory with at least one of the following conditions is found:
+The project root is determined once, when the package is loaded,
+starting from the working directory at that time.
+It is the nearest directory, the working directory or one of its parents,
+that satisfies at least one of the following conditions:
 \itemize{
 \item contains a file \code{.here}
 \item contains a file matching \verb{[.]Rproj$} with contents matching \verb{^Version: } in the first line
@@ -59,6 +70,13 @@ until a directory with at least one of the following conditions is found:
 \item contains a directory \code{.svn}
 }
 
-In either case, \code{here()} appends its arguments as path components
-to the root directory.
+The \code{.here} file is special: if one exists in the working directory or in a parent directory,
+the other conditions are ignored.
+If no directory satisfies a condition, the working directory is the project root.
+
+A call to \verb{here::}\code{\link[=i_am]{i_am()}} in a script or report declares the project root instead,
+and takes precedence over all of the above.
+Although not recommended, the project root can be changed by calling \code{here::i_am()} again.
+
+\code{\link[=dr_here]{dr_here()}} shows the project root and the reason why it was chosen.
 }
